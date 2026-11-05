@@ -66,7 +66,7 @@ O Cypress fica fora do `verify` de propósito: ele precisa de um servidor e de u
 
 ## Variáveis de ambiente
 
-Veja `.env.example`. A função de contato usa `RESEND_API_KEY`, `RESEND_FROM` (remetente), `CONTACT_TO` (destino da notificação) e, opcionalmente, `MAILGUN_HOST` para a região EU. Sem a chave, a função responde sucesso sem enviar nada, o que serve para desenvolvimento e testes.
+Veja `.env.example`. A função de contato usa `RESEND_API_KEY`, `RESEND_FROM` (remetente), `CONTACT_TO` (destino da notificação). O encaminhamento de `*@thomasdev.xyz` (`functions/inbound.mjs`) usa `RESEND_INBOUND_API_KEY`, `RESEND_WEBHOOK_SECRET`, `FORWARD_TO` (padrão `thomas.groch@gmail.com`) e `FORWARD_FROM`. Sem a chave, a função responde sucesso sem enviar nada, o que serve para desenvolvimento e testes.
 
 ## Peso
 

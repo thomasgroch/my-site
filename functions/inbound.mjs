@@ -48,8 +48,12 @@ function validSignature(headers, body) {
 }
 
 async function forward(emailId) {
-  const { RESEND_INBOUND_API_KEY, FORWARD_TO, FORWARD_FROM = 'contact@thomasdev.xyz' } = process.env
-  if (!RESEND_INBOUND_API_KEY || !FORWARD_TO) throw new Error('RESEND_INBOUND_API_KEY ou FORWARD_TO ausente')
+  const {
+    RESEND_INBOUND_API_KEY,
+    FORWARD_TO = 'thomas.groch@gmail.com',
+    FORWARD_FROM = 'contact@thomasdev.xyz',
+  } = process.env
+  if (!RESEND_INBOUND_API_KEY) throw new Error('RESEND_INBOUND_API_KEY ausente')
 
   const api = async (path, init = {}) => {
     const response = await fetch(`${API}${path}`, {
@@ -61,6 +65,9 @@ async function forward(emailId) {
   }
 
   const email = await api(`/emails/receiving/${emailId}`)
+  // Encaminhamento que volta ao domínio (bounce, auto-resposta) viraria loop.
+  if (String(email.from ?? '').toLowerCase().includes(FORWARD_FROM.toLowerCase())) return
+
   const { data: attachments = [] } = await api(`/emails/receiving/${emailId}/attachments`)
   // Endereço no nome de exibição parece falsificação para o Gmail: fica só o nome.
   const sender = String(email.from ?? '').replace(/<.*>/, '').replace(/@.*/, '').replace(/[^\p{L}\p{N}.+\- ]/gu, ' ').replace(/\s+/g, ' ').trim() || 'Contato'
