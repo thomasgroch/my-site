@@ -7,20 +7,39 @@
   "files_touched": [
     "README.md",
     "netlify.toml",
+    "package-lock.json",
+    "package.json",
     "public/admin/config.yml",
+    "src/components/atoms/Monogram.astro",
     "src/components/molecules/ProjectCard.astro",
+    "src/components/molecules/SectionHeading.astro",
+    "src/components/organisms/Article.astro",
+    "src/components/organisms/PostList.astro",
     "src/components/organisms/ProjectBrowser.astro",
     "src/components/organisms/TopMenu.astro",
+    "src/components/organisms/sections/AboutSection.astro",
+    "src/components/organisms/sections/ContactSection.astro",
+    "src/components/organisms/sections/HeroSection.astro",
+    "src/components/organisms/sections/StackSection.astro",
     "src/components/substances/AboutRoute.astro",
+    "src/components/substances/ContactRoute.astro",
     "src/components/substances/HomeRoute.astro",
     "src/components/substances/Layout.astro",
+    "src/components/substances/OnePage.astro",
     "src/components/substances/ProjectRoute.astro",
+    "src/components/substances/ProjectsRoute.astro",
+    "src/components/substances/StackRoute.astro",
     "src/components/substances/TechRoute.astro",
     "src/content.config.js",
+    "src/lib/sections.js",
     "src/lib/technologies.js",
+    "src/lib/themes.js",
     "src/locales/general.en.json",
     "src/locales/general.pt.json",
     "src/pages/[...route].astro",
+    "src/styles/base.css",
+    "src/styles/components.css",
+    "src/styles/tokens.css",
     "test/dist.test.js"
   ],
   "sessions": [
@@ -29,7 +48,7 @@
       "transcript": "/0/full.jsonl",
       "compact_transcript": "/0/transcript.jsonl",
       "content_hash": "/0/content_hash.txt",
-      "prompt": "/0/prompt.txt"
+      "prompt": ""
     },
     {
       "metadata": "/1/metadata.json",
@@ -82,18 +101,11 @@
     }
   ],
   "token_usage": {
-    "input_tokens": 74932,
-    "cache_creation_tokens": 117646,
-    "cache_read_tokens": 4302946,
-    "output_tokens": 36306,
-    "api_call_count": 41,
-    "subagent_tokens": {
-      "input_tokens": 8,
-      "cache_creation_tokens": 10522,
-      "cache_read_tokens": 13311,
-      "output_tokens": 3214,
-      "api_call_count": 3
-    }
+    "input_tokens": 74870,
+    "cache_creation_tokens": 2000,
+    "cache_read_tokens": 341943,
+    "output_tokens": 7226,
+    "api_call_count": 10
   },
   "redaction": {
     "replacements": 23,
