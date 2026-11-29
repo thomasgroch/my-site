@@ -1,9 +1,10 @@
 ---
 import { LOCALES, LOCALE_NAMES, LOCALE_TAGS, createTranslator, localePath } from '@/i18n'
-import { THEMES } from '@/lib/themes.js'
+import { SECTIONS } from '@/lib/sections.js'
 
-// Barra de status no topo, como a do nullclaw: estado, marca, navegação,
-// idioma e tema numa faixa só. É a mesma em todas as páginas.
+// Barra de vidro flutuante no topo, igual em todas as páginas. Os itens das
+// seções da página única levam data-section: na home, o script de OnePage
+// rola até a seção em vez de recarregar, e marca o item da seção visível.
 //
 // O blog é só em inglês e não tem versão por idioma (alternates=false), mas
 // o menu segue o idioma do resto do site: sai em português e cada item leva
@@ -16,20 +17,16 @@ const t = createTranslator(menuLocale)
 const en = createTranslator('en')
 
 const pages = [
-  { to: '/projetos', key: 'nav_projects' },
-  { to: '/stack', key: 'nav_stack' },
+  ...SECTIONS.filter((s) => s.path !== '/').map((s) => ({ to: s.path, key: s.nav, section: s.id })),
   // O blog não tem prefixo de idioma.
   { to: '/blog', key: 'nav_blog', fixed: true },
-  { to: '/sobre', key: 'nav_about' },
-  { to: '/contato', key: 'nav_contact' },
 ]
 const href = (code, page) => (page.fixed ? page.to : localePath(code, page.to))
 const langPath = alternates ? (path === '/404' ? '/' : path) : '/'
 ---
-<header class="top hud">
-  <a href={localePath(menuLocale, '/')} data-en-href={alternates ? undefined : localePath('en', '/')} class="brand">
-    <span class="dot" aria-hidden="true">●</span>
-    <span>sys@thomas</span>
+<header class="top glass">
+  <a href={localePath(menuLocale, '/')} data-en-href={alternates ? undefined : localePath('en', '/')} data-section="inicio" class="brand">
+    <span class="gradient">Thomas</span><span class="muted">.dev</span>
   </a>
 
   <button type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false" class="burger">
@@ -45,6 +42,7 @@ const langPath = alternates ? (path === '/404' ? '/' : path) : '/'
       return (
         <a
           href={href(menuLocale, page)}
+          data-section={page.section}
           data-en-href={alternates ? undefined : href('en', page)}
           data-en-label={alternates ? undefined : en(`general.${page.key}`)}
           aria-current={active ? 'page' : undefined}
@@ -55,63 +53,44 @@ const langPath = alternates ? (path === '/404' ? '/' : path) : '/'
     })}
   </nav>
 
-  <div class="tools">
-    <a
-      href={localePath(other, langPath)}
-      data-en-href={alternates ? undefined : localePath('pt', '/')}
-      data-en-label={alternates ? undefined : 'PT'}
-      hreflang={LOCALE_TAGS[other]}
-      lang={LOCALE_TAGS[other]}
-      title={LOCALE_NAMES[other]}
-      class="lang"
-    >
-      {other.toUpperCase()}
-    </a>
-    <label>
-      <span class="visually-hidden">{t('general.theme_toggle')}</span>
-      <select data-theme-select>
-        {THEMES.map((name) => <option value={name}>{name}</option>)}
-      </select>
-    </label>
-  </div>
+  <a
+    href={localePath(other, langPath)}
+    data-en-href={alternates ? undefined : localePath('pt', '/')}
+    data-en-label={alternates ? undefined : 'PT'}
+    hreflang={LOCALE_TAGS[other]}
+    lang={LOCALE_TAGS[other]}
+    title={LOCALE_NAMES[other]}
+    class="lang"
+  >
+    {other.toUpperCase()}
+  </a>
 </header>
 
 <style>
   .top {
     position: sticky;
-    inset-block-start: 0;
+    inset-block-start: var(--space-4);
     z-index: 50;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2) var(--space-4);
-    margin-block-end: var(--space-4);
-    border-block-end: 1px solid var(--color-line);
-    padding: var(--space-2) var(--space-3);
-    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
-    backdrop-filter: blur(6px);
-    font-size: 0.875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    margin-block: var(--space-4);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5);
+    background: rgb(15 23 42 / 0.55);
+    font-size: var(--text-xs);
   }
   .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
+    font-size: var(--text-md);
     font-weight: 700;
-    color: var(--color-accent);
+    letter-spacing: -0.02em;
     text-decoration: none;
-  }
-  .dot {
-    animation: pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    50% { opacity: 0.35; }
   }
   .burger {
     margin-inline-start: auto;
     padding: var(--space-1);
-    color: var(--color-accent);
+    color: var(--color-text);
     background: none;
     cursor: pointer;
     > svg {
@@ -125,51 +104,44 @@ const langPath = alternates ? (path === '/404' ? '/' : path) : '/'
     order: 3;
     inline-size: 100%;
     flex-direction: column;
+    padding-block-end: var(--space-2);
     &[data-open] {
       display: flex;
     }
     a {
-      border: 1px solid transparent;
-      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-full);
+      padding: var(--space-2) var(--space-4);
       color: var(--color-text-muted);
       text-decoration: none;
+      transition: color 150ms, background 150ms;
       &:hover {
-        border-color: var(--color-line);
-        color: var(--color-accent);
+        color: var(--color-text);
+        background: rgb(255 255 255 / 0.06);
       }
       &[aria-current] {
-        background: var(--color-accent);
-        color: var(--color-bg);
-        text-shadow: none;
-        box-shadow: 0 0 16px var(--color-glow);
+        color: var(--color-text);
+        background: rgb(255 255 255 / 0.1);
       }
     }
   }
-  .tools {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-  .lang,
-  select {
-    border: 1px solid var(--color-line);
-    padding: var(--space-1) var(--space-2);
-    font: inherit;
-    color: var(--color-accent);
-    background: var(--color-surface);
+  .lang {
+    border: var(--glass-border);
+    border-radius: var(--radius-full);
+    padding: var(--space-1) var(--space-3);
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--glass-bg);
     text-decoration: none;
-    text-transform: uppercase;
-    cursor: pointer;
     &:hover {
-      border-color: var(--color-accent);
+      border-color: var(--color-line-strong);
+      background: rgb(255 255 255 / 0.1);
     }
   }
-  /* Em telas largas: três colunas iguais nas pontas e o menu no centro. As
-     larguras não dependem do conteúdo da página, então a barra não se mexe. */
   @media (min-width: 52em) {
     .top {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
+      border-radius: var(--radius-full);
     }
     .burger {
       display: none;
@@ -180,14 +152,10 @@ const langPath = alternates ? (path === '/404' ? '/' : path) : '/'
       inline-size: auto;
       flex-direction: row;
       gap: var(--space-1);
+      padding: 0;
     }
-    .tools {
+    .lang {
       justify-self: end;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .dot {
-      animation: none;
     }
   }
 </style>

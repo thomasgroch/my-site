@@ -7,15 +7,8 @@ const { title, description, id } = Astro.props
 
 <style>
   .heading {
-    font-size: 0.875rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    &::before {
-      content: '$ ';
-      color: var(--color-accent);
-    }
+    font-size: var(--text-lg);
     margin-block-end: var(--space-2);
-    color: var(--color-text-muted);
   }
   .description {
     /* Em telas largas a linha de apoio não passa de ~70 caracteres. */

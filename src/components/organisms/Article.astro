@@ -4,10 +4,9 @@
 // leitura. Slots: "meta" (no cabeçalho, abaixo da descrição), "before"
 // (entre o cabeçalho e o corpo) e "after" (depois do corpo).
 const { title, description, back, lang } = Astro.props
-const path = `~${Astro.url.pathname.replace(/\/$/, '') || '/'}`
 ---
 <article class="post">
-  <header class="stack window" data-title={path}>
+  <header class="stack glass">
     {back && <p class="back"><a href={back.href}>{back.label}</a></p>}
     <h1>{title}</h1>
     {description && <p>{description}</p>}
@@ -36,7 +35,10 @@ const path = `~${Astro.url.pathname.replace(/\/$/, '') || '/'}`
     }
     header {
       --gap: var(--space-3);
-      padding: var(--space-5);
+      padding: var(--space-6);
+      > :global(h1) {
+        font-size: var(--text-2xl);
+      }
     }
   }
 

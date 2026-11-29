@@ -1,0 +1,117 @@
+---
+import Layout from '@/components/substances/Layout.astro'
+import HeroSection from '@/components/organisms/sections/HeroSection.astro'
+import ProjectBrowser from '@/components/organisms/ProjectBrowser.astro'
+import AboutSection from '@/components/organisms/sections/AboutSection.astro'
+import StackSection from '@/components/organisms/sections/StackSection.astro'
+import ContactSection from '@/components/organisms/sections/ContactSection.astro'
+import { SECTIONS } from '@/lib/sections.js'
+import { createTranslator, localePath } from '@/i18n'
+
+// A página única: todas as seções, uma abaixo da outra. Cada URL de seção
+// (/, /projetos, /sobre, /stack, /contato) gera esta mesma página, com título,
+// descrição e canonical da seção, e abre já rolada até ela. Rolar a página
+// troca a URL (history.replaceState) e o item marcado no menu; clicar num item
+// do menu rola até a seção em vez de recarregar.
+const { locale, section = 'inicio' } = Astro.props
+const t = createTranslator(locale)
+const current = SECTIONS.find((s) => s.id === section)
+const siteName = t('general.site_name')
+const meta = {
+  inicio: { title: t('general.role_profile'), description: t('general.meta_description_home') },
+  projetos: { title: t('general.nav_projects'), description: t('general.meta_description_projects') },
+  sobre: { title: t('general.nav_about'), description: t('general.meta_description_about') },
+  stack: { title: t('general.nav_stack'), description: t('general.meta_description_stack') },
+  contato: { title: t('general.nav_contact'), description: t('general.meta_description_contact') },
+}
+const spy = SECTIONS.map((s) => ({
+  id: s.id,
+  url: localePath(locale, s.path),
+  title: meta[s.id].title ? `${meta[s.id].title} | ${siteName}` : siteName,
+}))
+const Parts = { inicio: HeroSection, projetos: ProjectBrowser, sobre: AboutSection, stack: StackSection, contato: ContactSection }
+---
+<Layout locale={locale} path={current.path} title={meta[section].title} description={meta[section].description}>
+  {SECTIONS.map((s) => {
+    const Part = Parts[s.id]
+    return (
+      <section id={s.id} class:list={['part', { reveal: s.id !== SECTIONS[0].id }]} data-spy>
+        <Part locale={locale} />
+      </section>
+    )
+  })}
+
+  <script is:inline define:vars={{ spy, start: section }}>
+    ;(function () {
+      var byId = {}
+      spy.forEach(function (s) { byId[s.id] = s })
+      var links = document.querySelectorAll('.top [data-section]')
+      var mark = function (id) {
+        links.forEach(function (a) {
+          if (a.dataset.section === id) a.setAttribute('aria-current', 'page')
+          else a.removeAttribute('aria-current')
+        })
+      }
+      var show = function (id) {
+        var s = byId[id]
+        if (!s) return
+        mark(id)
+        document.title = s.title
+        if (location.pathname !== s.url) history.replaceState({ section: id }, '', s.url + location.hash)
+      }
+
+      // Abriu numa URL de seção: vai direto para ela, sem animação.
+      if (start !== 'inicio' && !location.hash) {
+        var target = document.getElementById(start)
+        if (target) {
+          target.setAttribute('data-visible', '')
+          document.documentElement.style.scrollBehavior = 'auto'
+          target.scrollIntoView()
+          document.documentElement.style.scrollBehavior = ''
+        }
+      }
+
+      // Menu: rola até a seção e grava no histórico.
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest('a[data-section]')
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
+        var s = byId[link.dataset.section]
+        var el = s && document.getElementById(s.id)
+        if (!el) return
+        event.preventDefault()
+        history.pushState({ section: s.id }, '', s.url)
+        el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+        var nav = document.getElementById('main-nav')
+        if (nav) nav.removeAttribute('data-open')
+      })
+      addEventListener('popstate', function (event) {
+        var id = (event.state && event.state.section) || spy.filter(function (s) { return s.url === location.pathname })[0]?.id
+        var el = id && document.getElementById(id)
+        if (el) el.scrollIntoView()
+      })
+
+      // A seção que cruza o meio da tela é a atual.
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) show(entry.target.id)
+          })
+        }, { rootMargin: '-45% 0px -50% 0px' })
+        document.querySelectorAll('[data-spy]').forEach(function (el) { io.observe(el) })
+      }
+    })()
+  </script>
+</Layout>
+
+<style>
+  .part {
+    scroll-margin-block-start: 6rem;
+    padding-block: var(--space-7);
+    &:first-child {
+      padding-block: 0;
+    }
+    > :global(h2) {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+    }
+  }
+</style>

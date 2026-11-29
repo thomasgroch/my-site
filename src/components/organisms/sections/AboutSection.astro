@@ -1,0 +1,81 @@
+---
+import { createTranslator } from '@/i18n'
+
+// Sobre: o texto num painel de vidro, histórico e formação em linhas do tempo.
+const { locale } = Astro.props
+const t = createTranslator(locale)
+// Uma linha por parágrafo; "## Título" abre um bloco.
+const lines = t('general.about.text').split('\n').filter(Boolean)
+// "quando | o quê", uma linha por item.
+const rows = (key) => t(key).split('\n').filter(Boolean).map((line) => line.split(' | '))
+const lists = [
+  { title: t('general.about.timeline_title'), rows: rows('general.about.timeline') },
+  { title: t('general.about.education_title'), rows: rows('general.about.education') },
+]
+---
+<h2 class="gradient">{t('general.nav_about')}</h2>
+<p class="lead">{t('general.about.subtitle')}</p>
+
+<div class="glass text stack">
+  {lines.map((line) => (line.startsWith('## ') ? <h3>{line.slice(3)}</h3> : <p>{line}</p>))}
+</div>
+
+<div class="grid timelines">
+  {lists.map((list) => (
+    <div class="glass list">
+      <h3>{list.title}</h3>
+      <ol role="list">
+        {list.rows.map(([when, what]) => (
+          <li><span class="chip">{when}</span><p>{what}</p></li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</div>
+
+<style>
+  .lead {
+    max-inline-size: 42rem;
+    margin-block: var(--space-2) var(--space-6);
+    color: var(--color-text-muted);
+  }
+  .text {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    color: color-mix(in srgb, var(--color-text) 85%, transparent);
+    h3 {
+      margin-block-start: var(--space-6);
+    }
+  }
+  .timelines {
+    --min: 20rem;
+    gap: var(--space-5);
+    margin-block-start: var(--space-5);
+  }
+  .list {
+    padding: var(--space-6);
+    ol {
+      margin: var(--space-4) 0 0;
+      padding: 0 0 0 var(--space-4);
+      border-inline-start: 1px solid var(--color-line-strong);
+      list-style: none;
+    }
+    li {
+      position: relative;
+      padding-block-end: var(--space-4);
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block-start: 0.45em;
+        inset-inline-start: calc(-1 * var(--space-4) - 5px);
+        inline-size: 9px;
+        block-size: 9px;
+        border-radius: 50%;
+        background: var(--gradient-brand);
+      }
+      p {
+        margin-block-start: var(--space-1);
+        color: var(--color-text-muted);
+      }
+    }
+  }
+</style>

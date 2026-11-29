@@ -1,14 +1,10 @@
 ---
+import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import '@/styles/index.css'
 import TopMenu from '@/components/organisms/TopMenu.astro'
 import Footer from '@/components/organisms/Footer.astro'
 import { LOCALES, LOCALE_TAGS, OG_LOCALES, createTranslator, localePath } from '@/i18n'
-import { THEMES } from '@/lib/themes.js'
-
-// Estilo das janelas de terminal: 'mac' (barra com três botões) ou 'tui'
-// (borda dupla com o título na borda). Ver .window em components.css.
-const FRAME = 'tui'
 
 // `path` é o caminho sem prefixo de idioma ('/', '/stack'...). O layout monta
 // canonical, hreflang e os links de troca de idioma a partir dele.
@@ -25,7 +21,7 @@ const absolute = (l) => new URL(localePath(l, path), Astro.site).href
 const canonical = alternates ? absolute(locale) : new URL(path, Astro.site).href
 ---
 <!doctype html>
-<html lang={lang} data-frame={FRAME}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,22 +56,9 @@ const canonical = alternates ? absolute(locale) : new URL(path, Astro.site).href
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0f172a" />
 
-    <script is:inline define:vars={{ themes: THEMES }}>
-      // Tema: escolha salva > preferência do sistema. Roda antes da pintura.
-      // Os valores antigos (dark/light) viram matrix/light. Todo tema que não
-      // é o light é escuro: a classe dark liga os efeitos de CRT e a chuva.
-      ;(function () {
-        var theme
-        try { theme = localStorage.getItem('color-theme') } catch (e) {}
-        if (theme === 'dark') theme = 'matrix'
-        if (themes.indexOf(theme) < 0) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'matrix' : 'light'
-        document.documentElement.dataset.theme = theme
-        document.documentElement.classList.toggle('dark', theme !== 'light')
-      })()
-    </script>
+    <script is:inline>document.documentElement.classList.add('js')</script>
     {locale === 'pt' ? (
       <script is:inline define:vars={{ path }}>
         // Primeira visita: segue o idioma do navegador. Qualquer visita a /en
@@ -111,7 +94,8 @@ const canonical = alternates ? absolute(locale) : new URL(path, Astro.site).href
       <Footer locale={locale} path={path} alternates={alternates} />
     </div>
 
-    <canvas class="rain" aria-hidden="true"></canvas>
+    <!-- Manchas de cor desfocadas atrás do vidro. -->
+    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 
     <script is:inline>
       // Delegação de eventos: um listener para o site inteiro, sem re-bind.
@@ -133,69 +117,19 @@ const canonical = alternates ? absolute(locale) : new URL(path, Astro.site).href
         }
       } catch (e) {}
 
-      // Seletor de tema da barra de status.
-      var select = document.querySelector('[data-theme-select]')
-      if (select) {
-        select.value = document.documentElement.dataset.theme
-        select.addEventListener('change', function () {
-          document.documentElement.dataset.theme = select.value
-          document.documentElement.classList.toggle('dark', select.value !== 'light')
-          try { localStorage.setItem('color-theme', select.value) } catch (e) {}
-        })
-      }
-
-      var still = matchMedia('(prefers-reduced-motion: reduce)').matches
-
-      // Título da página digitado letra por letra. O texto completo fica no
-      // aria-label, então leitores de tela não ouvem a digitação.
-      var title = document.querySelector('main h1:not(.visually-hidden)')
-      if (title && !still && title.children.length === 0) {
-        var text = title.textContent
-        title.setAttribute('aria-label', text)
-        title.textContent = ''
-        var i = 0
-        var type = setInterval(function () {
-          title.textContent = text.slice(0, ++i)
-          if (i >= text.length) {
-            clearInterval(type)
-            title.removeAttribute('aria-label')
-          }
-        }, 45)
-      }
-
-      // Chuva de código no fundo, na cor de destaque do tema. Some no tema
-      // claro e com movimento reduzido (o CSS esconde o canvas).
-      var rain = document.querySelector('.rain')
-      if (rain && !still) {
-        var ctx = rain.getContext('2d')
-        var size = 18
-        var glyphs = 'アイウエオカキクケコサシスセソ0123456789ABCDEF<>/{}[]=+*'
-        var drops = []
-        var resize = function () {
-          rain.width = innerWidth
-          rain.height = innerHeight
-          drops = Array.from({ length: Math.ceil(innerWidth / size) }, function () { return Math.random() * -50 })
-        }
-        resize()
-        addEventListener('resize', resize)
-        var last = 0
-        var frame = function (now) {
-          requestAnimationFrame(frame)
-          if (now - last < 60 || !document.documentElement.classList.contains('dark') || document.hidden) return
-          last = now
-          var styles = getComputedStyle(document.documentElement)
-          ctx.fillStyle = styles.getPropertyValue('--color-bg')
-          ctx.globalAlpha = 0.12
-          ctx.fillRect(0, 0, rain.width, rain.height)
-          ctx.globalAlpha = 1
-          ctx.fillStyle = styles.getPropertyValue('--color-accent')
-          ctx.font = size + 'px monospace'
-          drops.forEach(function (y, x) {
-            ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], x * size, y * size)
-            drops[x] = y * size > rain.height && Math.random() > 0.975 ? 0 : y + 1
+      // Entrada suave das seções ao aparecerem na tela.
+      if ('IntersectionObserver' in window) {
+        var seen = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute('data-visible', '')
+              seen.unobserve(entry.target)
+            }
           })
-        }
-        requestAnimationFrame(frame)
+        }, { threshold: 0.08 })
+        document.querySelectorAll('.reveal').forEach(function (el) { seen.observe(el) })
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.setAttribute('data-visible', '') })
       }
     </script>
   </body>
@@ -205,14 +139,60 @@ const canonical = alternates ? absolute(locale) : new URL(path, Astro.site).href
   /* A página ocupa a tela toda, com respiro lateral que cresce com ela
      (--gutter). Textos longos limitam a própria coluna (Article, .center). */
   .shell {
-    --measure: 100%;
-    inline-size: calc(100% - 2 * var(--gutter));
+    --measure: 72rem;
+    inline-size: min(calc(100% - 2 * var(--gutter)), var(--measure));
     /* Página curta: o conteúdo cresce e o rodapé fica no fim da tela. */
     display: flex;
     flex-direction: column;
     min-block-size: 100dvh;
     > main {
       flex: 1;
+    }
+  }
+
+  /* Fundo: três manchas grandes, desfocadas, presas à tela. */
+  .blobs {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    > i {
+      position: absolute;
+      inline-size: 40vmax;
+      block-size: 40vmax;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      animation: drift 24s ease-in-out infinite alternate;
+    }
+    > i:nth-child(1) {
+      inset-block-start: -10vmax;
+      inset-inline-start: -10vmax;
+      background: #3b82f6;
+    }
+    > i:nth-child(2) {
+      inset-block-start: 30vh;
+      inset-inline-end: -15vmax;
+      background: #8b5cf6;
+      animation-delay: -8s;
+    }
+    > i:nth-child(3) {
+      inset-block-end: -15vmax;
+      inset-inline-start: 20vw;
+      background: #10b981;
+      opacity: 0.25;
+      animation-delay: -16s;
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translate(6vw, 4vh) scale(1.1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blobs > i {
+      animation: none;
     }
   }
 

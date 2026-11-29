@@ -3,6 +3,7 @@ import Layout from '@/components/substances/Layout.astro'
 import Article from '@/components/organisms/Article.astro'
 import { render } from 'astro:content'
 import { LOCALE_TAGS, createTranslator, localePath } from '@/i18n'
+import { techSlug } from '@/lib/technologies.js'
 
 // Página de um projeto: um post na moldura comum. O cabeçalho vem do
 // frontmatter e o corpo, o estudo de caso em português, do MDX.
@@ -16,7 +17,7 @@ const repo = website?.startsWith('https://github.com/')
   <Article title={company} description={summary[locale]} lang={LOCALE_TAGS.pt} back={{ href: localePath(locale, '/projetos'), label: t('general.project.back') }}>
     <Fragment slot="meta">
       <p class="muted">{position[locale]} · {t(`general.project.type_${type}`)} · <time datetime={startDate}>{startDate}</time></p>
-      {stack && <ul class="cluster tags">{stack.map((name) => <li class="chip">{name}</li>)}</ul>}
+      {stack && <ul class="cluster tags">{stack.map((name) => <li><a class="chip" href={localePath(locale, `/projetos/stack/${techSlug(name)}`)}>{name}</a></li>)}</ul>}
     </Fragment>
 
     <Content />

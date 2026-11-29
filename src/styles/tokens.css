@@ -1,27 +1,30 @@
 /* Decisões visuais do site, em um lugar só (docs/convencoes.md). Semânticos:
-   o nome diz o papel, não a cor. O tema vem de `color-scheme` (base.css):
-   light-dark() escolhe o valor, sem `html.dark .x`. */
-/* Paleta do tema do nullclaw: o escuro é o "matrix" e o claro, o "light". */
+   o nome diz o papel, não a cor. Um tema só: escuro, em ardósia, com painéis
+   de vidro (glassmorfismo) sobre manchas de cor desfocadas no fundo. */
 :root {
-  --color-bg: light-dark(#e4e2de, #030a05);
-  --color-surface: light-dark(#f2f1ee, #04140a);
-  --color-text: light-dark(#2b2b2b, #00ff41);
-  --color-text-muted: light-dark(#5c5c5c, #00aa2a);
-  --color-accent: light-dark(#00702a, #00ff41);
-  --color-accent-strong: light-dark(#004b1c, #00ff41);
-  --color-accent-soft: light-dark(#cfe0d3, #08301a);
-  --color-line: light-dark(rgb(0 0 0 / 0.15), rgb(0 255 65 / 0.3));
-  --color-glow: light-dark(rgb(0 112 42 / 0.2), rgb(0 255 65 / 0.5));
-  /* Fundo das janelas de terminal: preto nos temas escuros. */
-  --color-window: light-dark(var(--color-surface), #000);
-  --color-ok: light-dark(#00702a, #00ff41);
-  --color-error: light-dark(#a40e26, #ff2a2a);
-  --color-info: light-dark(#0b5cad, #3fd0ff);
-  --color-warning: light-dark(#9a6700, #ffaa00);
-  --color-warning-soft: light-dark(#f3e3bd, #2e1f00);
-  /* Brilho dos títulos: só no escuro (abaixo). light-dark() só aceita cores,
-     então o valor vem pela classe dark. */
-  --text-glow: none;
+  --color-bg: #0f172a;
+  --color-surface: rgb(255 255 255 / 0.03);
+  --color-surface-strong: rgb(255 255 255 / 0.06);
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-accent: #60a5fa;
+  --color-accent-strong: #93c5fd;
+  --color-accent-soft: rgb(96 165 250 / 0.12);
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-ok: #34d399;
+  --color-error: #f87171;
+  --color-info: #60a5fa;
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgb(251 191 36 / 0.12);
+
+  /* Gradiente dos títulos: azul, verde e violeta. */
+  --gradient-brand: linear-gradient(135deg, #60a5fa 0%, #34d399 50%, #a78bfa 100%);
+
+  /* Vidro: fundo quase transparente, desfoque e borda clara. */
+  --glass-bg: var(--color-surface);
+  --glass-blur: blur(10px);
+  --glass-border: 1px solid var(--color-line);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -29,11 +32,12 @@
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
+  --space-7: 4rem;
 
-  /* Cantos retos, como o terminal. */
-  --radius-sm: 0;
-  --radius-md: 2px;
-  --radius-lg: 2px;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-full: 999px;
 
   /* Escala de texto: base é o corpo do site. */
   --text-xs: 0.875rem;
@@ -42,88 +46,15 @@
   --text-lg: 1.5rem;
   --text-xl: 1.875rem;
   --text-2xl: 2.25rem;
-  --text-3xl: 3rem;
+  --text-3xl: clamp(3rem, 7vw, 4.5rem);
 
-  /* O site inteiro é monoespaçado, como o terminal. --font-sans fica como
-     apelido para quem já usa o nome. */
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, Consolas, monospace;
-  --font-sans: var(--font-mono);
+  /* Inter no texto; monoespaçada só em código e etiquetas. */
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
   /* Respiro lateral da página: cresce com a tela, de 1rem a 4rem. */
   --gutter: clamp(1rem, 4vw, 4rem);
 
   /* Largura de leitura: ~70 caracteres por linha. */
   --measure: 70ch;
-}
-
-html.dark {
-  --text-glow: 0 0 5px rgb(0 255 65 / 0.4);
-}
-
-/* Os outros temas escuros do nullclaw. matrix e light são o padrão acima
-   (light-dark); estes sobrescrevem as cores quando escolhidos no seletor da
-   barra de status (Layout.astro grava a escolha em data-theme). */
-html[data-theme='dracula'] {
-  --color-bg: #282a36;
-  --color-surface: #2f3241;
-  --color-text: #f8f8f2;
-  --color-text-muted: #bbbbbb;
-  --color-accent: #bd93f9;
-  --color-accent-strong: #ff79c6;
-  --color-accent-soft: #44475a;
-  --color-line: rgb(189 147 249 / 0.4);
-  --color-glow: rgb(189 147 249 / 0.6);
-  --color-error: #ff5555;
-  --color-warning: #f1fa8c;
-  --color-warning-soft: #44475a;
-  --color-ok: #50fa7b;
-  --text-glow: 0 0 5px rgb(189 147 249 / 0.3);
-}
-html[data-theme='synthwave'] {
-  --color-bg: #1a0b2e;
-  --color-surface: #22103b;
-  --color-text: #00ffff;
-  --color-text-muted: #36c5c5;
-  --color-accent: #ff00ff;
-  --color-accent-strong: #ff66ff;
-  --color-accent-soft: #36175e;
-  --color-line: rgb(255 0 255 / 0.4);
-  --color-glow: rgb(255 0 255 / 0.6);
-  --color-error: #ff3366;
-  --color-warning: #f7e018;
-  --color-warning-soft: #36175e;
-  --color-ok: #00ffff;
-  --text-glow: 0 0 6px rgb(255 0 255 / 0.5);
-}
-html[data-theme='amber'] {
-  --color-bg: #1c0f00;
-  --color-surface: #261500;
-  --color-text: #ffb000;
-  --color-text-muted: #cc8d00;
-  --color-accent: #ffb000;
-  --color-accent-strong: #ffc840;
-  --color-accent-soft: #422000;
-  --color-line: rgb(255 176 0 / 0.35);
-  --color-glow: rgb(255 176 0 / 0.55);
-  --color-error: #ff4400;
-  --color-warning: #ffea00;
-  --color-warning-soft: #422000;
-  --color-ok: #ffb000;
-  --text-glow: 0 0 5px rgb(255 176 0 / 0.4);
-}
-html[data-theme='ars'] {
-  --color-bg: hsl(0 0% 8%);
-  --color-surface: hsl(0 0% 10%);
-  --color-text: hsl(0 0% 95%);
-  --color-text-muted: hsl(0 0% 70%);
-  --color-accent: hsl(217 91% 60%);
-  --color-accent-strong: hsl(217 91% 70%);
-  --color-accent-soft: hsl(217 40% 20%);
-  --color-line: hsl(0 0% 18%);
-  --color-glow: transparent;
-  --color-error: hsl(0 84% 60%);
-  --color-warning: hsl(42 87% 62%);
-  --color-warning-soft: hsl(42 40% 18%);
-  --color-ok: hsl(142 70% 50%);
-  --text-glow: none;
 }

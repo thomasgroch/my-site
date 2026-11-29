@@ -10,7 +10,7 @@ Site pessoal de Thomas Dev. Estático, em português e inglês, sem framework no
 - **CSS nativo**, sem framework: `src/styles/` com `@layer`, tokens semânticos e `light-dark()`. Tema claro/escuro por `color-scheme`, com a preferência do sistema como padrão (regras em [`docs/convencoes.md`](docs/convencoes.md)).
 - **[htmx 4](https://htmx.org/)** envia o formulário de contato e troca a resposta HTML da função no lugar. Sem JavaScript o formulário continua funcionando por redirect.
 - **Netlify Functions** (`functions/contact.mjs`, API v2, zero dependências) valida, aplica honeypot e limite por IP e envia a notificação pela API REST do Resend.
-- **Rotas**: `/`, `/stack`, `/projetos` e `/contato` no menu, mais `/meta`, que documenta o que constrói o site e fica fora da navegação.
+- **Rotas**: `/` (com os projetos logo abaixo do texto), `/stack` e `/contato` no menu, mais as páginas de cada projeto em `/projetos/<id>`, mais `/meta`, que documenta o que constrói o site e fica fora da navegação.
 - **i18n por prefixo de URL**: `/` é pt-BR e `/en/` inglês. Textos em `src/locales/`, tradutor em `src/i18n/`. A primeira visita segue o idioma do navegador. `/jp/*` redireciona para `/en/*`.
 
 ## Onde cada coisa fica

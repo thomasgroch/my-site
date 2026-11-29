@@ -123,15 +123,17 @@ describe('detecção de idioma no primeiro acesso', () => {
 })
 
 describe('orçamento e higiene das páginas', () => {
-  const rotas = ['/index.html', '/en/index.html', '/stack/index.html', '/projetos/index.html', '/contato/index.html', '/meta/index.html', '/404.html']
+  const rotas = ['/index.html', '/en/index.html', '/stack/index.html', '/contato/index.html', '/meta/index.html', '/404.html']
 
   it('nenhuma página carrega framework de JavaScript', () => {
     for (const rota of rotas) {
       const externos = [...page(rota).querySelectorAll('script[src]')]
         .map((s) => s.getAttribute('src'))
         .filter((src) => !src.includes('umami') && !src.includes('challenges.cloudflare.com'))
-      // Só a página de contato tem JavaScript próprio, o htmx.
-      expect(externos.length, rota).toBe(rota.includes('contato') ? 1 : 0)
+      // Só a página única (que inclui o formulário de contato) tem
+      // JavaScript próprio, o htmx.
+      const unica = ['/index.html', '/en/index.html', '/stack/index.html', '/contato/index.html'].includes(rota)
+      expect(externos.length, rota).toBe(unica ? 1 : 0)
     }
   })
 
@@ -152,6 +154,56 @@ describe('orçamento e higiene das páginas', () => {
       titulos.add(page(rota).title)
     }
     expect(titulos.size).toBe(rotas.length)
+  })
+})
+
+describe('projetos por tecnologia', () => {
+  const docker = () => page('/projetos/stack/docker/index.html')
+
+  it('cada tecnologia tem página própria nos dois idiomas, com h1, canonical e hreflang', () => {
+    expect(existsSync(`${DIST}/en/projetos/stack/docker/index.html`)).toBe(true)
+    expect(docker().querySelectorAll('h1').length).toBe(1)
+    expect(docker().querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://thomasdev.xyz/projetos/stack/docker')
+    expect(docker().querySelectorAll('link[hreflang]').length).toBe(3)
+  })
+
+  it('lista só projetos com a tecnologia e marca o filtro ativo', () => {
+    expect(docker().querySelectorAll('.pf-item').length).toBeGreaterThan(0)
+    expect(docker().querySelector('.side a[aria-current="page"]').getAttribute('href')).toBe('/projetos/stack/docker')
+  })
+
+  it('as etiquetas do projeto levam às páginas de tecnologia, que estão no sitemap', () => {
+    expect(page('/projetos/hero99/index.html').querySelector('a[href="/projetos/stack/docker"]')).not.toBeNull()
+    expect(readFileSync(`${DIST}/sitemap-0.xml`, 'utf8')).toContain('/projetos/stack/docker')
+  })
+
+  it('nomes diferentes da mesma tecnologia viram uma página só', () => {
+    expect(existsSync(`${DIST}/projetos/stack/kubernetes/index.html`)).toBe(true)
+    expect(existsSync(`${DIST}/projetos/stack/k3s/index.html`)).toBe(false)
+  })
+})
+
+describe('página única', () => {
+  const urls = ['/index.html', '/projetos/index.html', '/sobre/index.html', '/stack/index.html', '/contato/index.html']
+
+  it('cada URL de seção traz todas as seções, com título e canonical próprios', () => {
+    for (const url of urls) {
+      for (const id of ['inicio', 'projetos', 'sobre', 'stack', 'contato']) {
+        expect(page(url).querySelector(`section#${id}[data-spy]`), `${url} #${id}`).not.toBeNull()
+      }
+    }
+    expect(page('/sobre/index.html').querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://thomasdev.xyz/sobre')
+    expect(new Set(urls.map((u) => page(u).title)).size).toBe(urls.length)
+  })
+
+  it('o menu leva às URLs das seções', () => {
+    const hrefs = [...page('/en/index.html').querySelectorAll('#main-nav a[data-section]')].map((a) => a.getAttribute('href'))
+    expect(hrefs).toEqual(['/en/projetos', '/en/sobre', '/en/stack', '/en/contato'])
+  })
+
+  it('não sobrou nada do tema de terminal', () => {
+    const html = readFileSync(`${DIST}/index.html`, 'utf8')
+    for (const marca of ['data-frame', 'data-theme', 'class="rain"', 'window"']) expect(html, marca).not.toContain(marca)
   })
 })
 

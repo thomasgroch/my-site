@@ -12,6 +12,7 @@
 import { defineCollection } from 'astro:content'
 import { file, glob } from 'astro/loaders'
 import { z } from 'astro/zod'
+import { canonicalTech } from './lib/technologies.js'
 
 // Campo vazio pode chegar como '' ou null. Os dois contam como ausente.
 const blank = (value) => (value === '' || value === null ? undefined : value)
@@ -37,7 +38,21 @@ const projects = defineCollection({
       website: optional(url),
       image: z.preprocess(blank, image().optional()),
       summary: translated,
-      stack: z.preprocess(blank, z.array(text).optional()),
+      // Grafias diferentes viram o nome do catálogo (src/lib/technologies.js);
+      // nome fora do catálogo derruba o build.
+      stack: z.preprocess(
+        blank,
+        z
+          .array(
+            text.transform((name, ctx) => {
+              const canonical = canonicalTech(name)
+              if (!canonical) ctx.addIssue({ code: 'custom', message: `"${name}" não está em src/lib/technologies.js` })
+              return canonical ?? name
+            })
+          )
+          .transform((names) => [...new Set(names)])
+          .optional()
+      ),
       // Desempate entre projetos do mesmo ano: menor aparece antes.
       order,
     }),

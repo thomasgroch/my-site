@@ -157,7 +157,7 @@ collections:
         fields:
           - { name: pt, label: Português, widget: text }
           - { name: en, label: English, widget: text }
-      - { name: stack, label: Tecnologias, widget: list, required: false }
+      - { name: stack, label: Tecnologias, widget: list, required: false, hint: 'Use os nomes de src/lib/technologies.js; tecnologia nova entra lá primeiro.' }
       - { name: order, label: Ordem, widget: number, value_type: int, default: 0, required: false, hint: 'Desempate entre projetos do mesmo ano: menor aparece antes.' }
       # Só o modo raw: o rich text reescreveria o MDX.
       - name: body
@@ -210,13 +210,12 @@ collections:
           - { name: site_name, widget: string, i18n: true }
           - { name: meta_description_home, widget: string, i18n: true }
           - { name: meta_description_stack, widget: string, i18n: true }
-          - { name: meta_description_projects, widget: text, i18n: true }
           - { name: meta_description_contact, widget: string, i18n: true }
+          - { name: meta_description_projects, widget: string, i18n: true }
           - { name: meta_title, widget: string, i18n: true }
           - { name: meta_intro, widget: text, i18n: true }
           - { name: meta_description_meta, widget: text, i18n: true }
           - { name: skip_to_content, widget: string, i18n: true }
-          - { name: theme_toggle, widget: string, i18n: true }
           - { name: language, widget: string, i18n: true }
           - { name: nav_about, widget: string, i18n: true }
           - { name: nav_stack, widget: string, i18n: true }
@@ -224,8 +223,12 @@ collections:
           - { name: nav_contact, widget: string, i18n: true }
           - { name: nav_blog, widget: string, i18n: true }
           - { name: nav_open_menu, widget: string, i18n: true }
+          - { name: nav_home, widget: string, i18n: true }
           - { name: role_profile, widget: string, i18n: true }
           - { name: profile_description, widget: text, i18n: true }
+          - { name: hero_kicker, widget: string, i18n: true }
+          - { name: hero_cta_projects, widget: string, i18n: true }
+          - { name: hero_cta_contact, widget: string, i18n: true }
           - { name: stack_intro, widget: text, i18n: true }
           - { name: stack_back, widget: string, i18n: true }
           - { name: stack_front, widget: string, i18n: true }
@@ -252,6 +255,15 @@ collections:
               - { name: stack, widget: string, i18n: true }
               - { name: repo, widget: string, i18n: true }
               - { name: site, widget: string, i18n: true }
+              - { name: filters, widget: string, i18n: true }
+              - { name: filter_stack, widget: string, i18n: true }
+              - { name: filter_clear, widget: string, i18n: true }
+              - { name: empty, widget: string, i18n: true }
+              - { name: filter_hint, widget: string, i18n: true }
+              - { name: tech_title, widget: string, i18n: true }
+              - { name: tech_description, widget: string, i18n: true }
+              - { name: all, widget: string, i18n: true }
+              - { name: others, widget: string, i18n: true }
           - { name: nothing_here, widget: string, i18n: true }
           - { name: goto_site, widget: string, i18n: true }
           - { name: footer_build_with_node, widget: string, i18n: true }

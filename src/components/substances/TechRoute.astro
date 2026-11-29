@@ -1,0 +1,17 @@
+---
+import Layout from '@/components/substances/Layout.astro'
+import ProjectBrowser from '@/components/organisms/ProjectBrowser.astro'
+import { createTranslator } from '@/i18n'
+import { techSlug } from '@/lib/technologies.js'
+import { getCollection } from 'astro:content'
+
+// Página de uma tecnologia: os projetos que a usam, com título e descrição
+// próprios para buscadores. A mesma lista da home, com a barra em modo link.
+const { locale, tech } = Astro.props
+const t = createTranslator(locale)
+const count = (await getCollection('projects')).filter((p) => p.data.stack?.includes(tech)).length
+const title = t('general.project.tech_title', { name: tech })
+---
+<Layout locale={locale} path={`/projetos/stack/${techSlug(tech)}`} title={title} description={t('general.project.tech_description', { name: tech, count })}>
+  <ProjectBrowser locale={locale} tech={tech} title={title} />
+</Layout>

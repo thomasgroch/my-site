@@ -1,0 +1,55 @@
+---
+import SocialLinks from '@/components/molecules/SocialLinks.astro'
+import { getEntry } from 'astro:content'
+import { createTranslator, localePath } from '@/i18n'
+
+// Abertura da página única: ocupa a tela, com o nome em gradiente.
+const { locale } = Astro.props
+const t = createTranslator(locale)
+const { data: basics } = await getEntry('resume', 'basics')
+const bio = t('general.profile_description').split('\n').map((s) => s.trim()).filter(Boolean)
+---
+<div class="hero">
+  <p class="kicker">{t('general.hero_kicker')}</p>
+  <h1 class="gradient">{basics.name}</h1>
+  <p class="role">
+    {t('general.role_profile')} · <span class="chip">{basics.label}</span>
+  </p>
+  <div class="bio stack">
+    {bio.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  <p class="cluster ctas">
+    <a class="btn" data-variant="primary" href={localePath(locale, '/projetos')} data-section="projetos">{t('general.hero_cta_projects')}</a>
+    <a class="btn" href={localePath(locale, '/contato')} data-section="contato">{t('general.hero_cta_contact')}</a>
+  </p>
+  <SocialLinks profiles={basics.profiles} />
+</div>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    min-block-size: calc(100dvh - 7rem);
+    padding-block: var(--space-7);
+    text-align: center;
+  }
+  .kicker {
+    letter-spacing: 0.2em;
+  }
+  .role {
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+  }
+  .bio {
+    max-inline-size: 42rem;
+    color: var(--color-text-muted);
+  }
+  .ctas {
+    --gap: var(--space-3);
+    justify-content: center;
+    margin-block-start: var(--space-4);
+  }
+</style>

@@ -54,6 +54,17 @@
   to = "/en/:splat"
   status = 301
 
+# A lista de projetos virou uma seção da home em 2026-11.
+[[redirects]]
+  from = "/projetos"
+  to = "/#projetos"
+  status = 301
+
+[[redirects]]
+  from = "/en/projetos"
+  to = "/en/#projetos"
+  status = 301
+
 # Assets do Astro têm hash no nome: cache agressivo é seguro.
 [[headers]]
   for = "/_astro/*"
