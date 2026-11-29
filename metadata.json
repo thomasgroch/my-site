@@ -3,7 +3,7 @@
   "checkpoint_id": "01M8JFMPFFK3VEJZX0X0HK2F6K",
   "strategy": "manual-commit",
   "branch": "feat/conteudo-projetos-sobre",
-  "checkpoints_count": 2,
+  "checkpoints_count": 3,
   "files_touched": [
     "README.md",
     "netlify.toml",
@@ -34,6 +34,13 @@
       "compact_transcript": "/1/transcript.jsonl",
       "content_hash": "/1/content_hash.txt",
       "prompt": "/1/prompt.txt"
+    },
+    {
+      "metadata": "/2/metadata.json",
+      "transcript": "/2/full.jsonl",
+      "compact_transcript": "/2/transcript.jsonl",
+      "content_hash": "/2/content_hash.txt",
+      "prompt": "/2/prompt.txt"
     }
   ],
   "token_usage": {
@@ -41,7 +48,7 @@
     "cache_creation_tokens": 117646,
     "cache_read_tokens": 4276322,
     "output_tokens": 30562,
-    "api_call_count": 34,
+    "api_call_count": 35,
     "subagent_tokens": {
       "input_tokens": 8,
       "cache_creation_tokens": 10522,

@@ -1,0 +1,94 @@
+{
+  "info": {
+    "id": "ses_ddb28091fffeer8UX3CIREFvoc",
+    "slug": "kind-circuit",
+    "projectID": "1d1896974dfbed9527fbd958c7b54756843b4d01",
+    "directory": "/Volumes/life/code/pro/my-site",
+    "path": "",
+    "title": "Detalhes técnicos do modelo",
+    "agent": "grande",
+    "model": {
+      "id": "qwen3.8-27b",
+      "providerID": "llamampere"
+    },
+    "version": "1.19.6",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1795914462945,
+      "updated": 1795914463552
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1795914462990
+        },
+        "agent": "grande",
+        "model": {
+          "providerID": "llamampere",
+          "modelID": "qwen3.8-27b"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_224d7f70e00110b88lmMWYqon4",
+        "sessionID": "ses_ddb28091fffeer8UX3CIREFvoc"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Que modelo você é? Quero detalhes tecnicos",
+          "id": "prt_224d7f70f001TSQJ5zV1517v5o",
+          "sessionID": "ses_ddb28091fffeer8UX3CIREFvoc",
+          "messageID": "msg_224d7f70e00110b88lmMWYqon4"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_224d7f70e00110b88lmMWYqon4",
+        "role": "assistant",
+        "mode": "grande",
+        "agent": "grande",
+        "path": {
+          "cwd": "/Volumes/life/code/pro/my-site",
+          "root": "/Volumes/life/code/pro/my-site"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "modelID": "qwen3.8-27b",
+        "providerID": "llamampere",
+        "time": {
+          "created": 1795914463441
+        },
+        "id": "msg_224d7f8d1001TQD7mcRfL3zpEx",
+        "sessionID": "ses_ddb28091fffeer8UX3CIREFvoc"
+      },
+      "parts": []
+    }
+  ]
+}
