@@ -3,18 +3,21 @@
   "checkpoint_id": "01M8JFMPFFK3VEJZX0X0HK2F6K",
   "strategy": "manual-commit",
   "branch": "feat/conteudo-projetos-sobre",
-  "checkpoints_count": 3,
+  "checkpoints_count": 5,
   "files_touched": [
     "README.md",
     "netlify.toml",
     "public/admin/config.yml",
     "src/components/molecules/ProjectCard.astro",
+    "src/components/organisms/ProjectBrowser.astro",
     "src/components/organisms/TopMenu.astro",
     "src/components/substances/AboutRoute.astro",
     "src/components/substances/HomeRoute.astro",
     "src/components/substances/Layout.astro",
     "src/components/substances/ProjectRoute.astro",
+    "src/components/substances/TechRoute.astro",
     "src/content.config.js",
+    "src/lib/technologies.js",
     "src/locales/general.en.json",
     "src/locales/general.pt.json",
     "src/pages/[...route].astro",
@@ -41,6 +44,13 @@
       "compact_transcript": "/2/transcript.jsonl",
       "content_hash": "/2/content_hash.txt",
       "prompt": "/2/prompt.txt"
+    },
+    {
+      "metadata": "/3/metadata.json",
+      "transcript": "/3/full.jsonl",
+      "compact_transcript": "/3/transcript.jsonl",
+      "content_hash": "/3/content_hash.txt",
+      "prompt": "/3/prompt.txt"
     }
   ],
   "token_usage": {
@@ -48,7 +58,7 @@
     "cache_creation_tokens": 117646,
     "cache_read_tokens": 4276322,
     "output_tokens": 30562,
-    "api_call_count": 35,
+    "api_call_count": 36,
     "subagent_tokens": {
       "input_tokens": 8,
       "cache_creation_tokens": 10522,
