@@ -240,7 +240,6 @@ collections:
           - { name: stack_desc_db, widget: string, i18n: true, required: false }
           - { name: stack_desc_infra, widget: text, i18n: true }
           - { name: stack_desc_misc, widget: text, i18n: true }
-          - { name: stack_note, widget: text, i18n: true }
           - name: project
             widget: object
             i18n: true
