@@ -1,0 +1,9 @@
+Faça push de tudo. mescle tudo para main.
+
+1. Na página do blog eu quero um ícone no lugar do texto "RSS feed". E padding correto em cada item da lista de posts.
+2. Em "Projects" quero Adicionar uma pesquisa centralizada no topo, no input deve ter autocomplete de tecnologias e sempre ter sugestões.
+3. Quero remover "Past stack" em pró de te que a seção "Stack" ja representa o passado e o presente, distribua as tecnologias e normalize visualmente. Quero as mais horizontal e menos vertical, deixe uma estrutura padronizada e responsiva. Outra coisa, prefiro "Frontend" invez de "Front-end", backend tambem.
+4. Os campos opcionais do formulário não precisam estar visíveis até que o campo email esteja preenchido. Widget de captcha da cloudflare não funciona localhost, faça funcionar ou desative quando NODE_ENV não for possivel.
+5. remova o language switcher no footer da página e volte com o rodapé que tem as informações tecnicas que tinha antes.
+
+faça push de tudo para main.
