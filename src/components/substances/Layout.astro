@@ -139,7 +139,8 @@ const canonical = alternates ? absolute(locale) : new URL(path, Astro.site).href
   /* A página ocupa a tela toda, com respiro lateral que cresce com ela
      (--gutter). Textos longos limitam a própria coluna (Article, .center). */
   .shell {
-    --measure: 72rem;
+    /* Larga para telas ultrawide; seções de leitura limitam a própria coluna. */
+    --measure: 120rem;
     inline-size: min(calc(100% - 2 * var(--gutter)), var(--measure));
     /* Página curta: o conteúdo cresce e o rodapé fica no fim da tela. */
     display: flex;

@@ -107,7 +107,14 @@ const Parts = { inicio: HeroSection, projetos: ProjectBrowser, sobre: AboutSecti
   /* Ritmo vertical único: toda seção tem o mesmo respiro (--space-7 em cima
      e embaixo), título centralizado, linha de apoio opcional e --space-6 até
      o conteúdo. */
+  /* Leitura (início, sobre, contato) em 72rem; grades (projetos, stack)
+     usam a largura toda da página, até 120rem. */
   .part {
+    inline-size: min(100%, 72rem);
+    margin-inline: auto;
+    &:is(#projetos, #stack) {
+      inline-size: 100%;
+    }
     scroll-margin-block-start: 5rem;
     padding-block: var(--space-7);
     &:first-child {
