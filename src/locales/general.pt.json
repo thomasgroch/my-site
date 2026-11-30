@@ -1,6 +1,6 @@
 {
   "site_name": "Thomas Dev",
-  "meta_description_home": "Desenvolvedor web que constrói soluções web incríveis",
+  "meta_description_home": "Desenvolvedor agêntico: construo software com agentes de IA, do código à infraestrutura",
   "meta_description_stack": "Tecnologias que uso no front-end, back-end, banco de dados e infraestrutura.",
   "meta_description_contact": "Fale com Thomas Dev: envie uma mensagem e receba retorno em breve.",
   "meta_description_projects": "Projetos de Thomas Dev: sites, sistemas e infraestrutura, com estudo de caso de cada um.",
@@ -16,8 +16,8 @@
   "nav_blog": "Blog",
   "nav_open_menu": "Abrir menu",
   "nav_home": "Início",
-  "role_profile": "Desenvolvedor web",
-  "profile_description": "Transformo problemas de negócio em software simples de manter. Trabalho de ponta a ponta, do código à infraestrutura, com foco em resultado prático e sem complicar o que pode ser simples.\nDesenvolvedor web autônomo em Curitiba.",
+  "role_profile": "Desenvolvedor agêntico",
+  "profile_description": "Transformo problemas de negócio em software simples de manter. Trabalho de ponta a ponta, do código à infraestrutura, com foco em resultado prático e sem complicar o que pode ser simples.\nDesenvolvedor agêntico autônomo em Curitiba.",
   "hero_kicker": "Olá, eu sou",
   "hero_cta_projects": "Ver projetos",
   "hero_cta_contact": "Fale comigo",
@@ -32,7 +32,6 @@
   "stack_desc_db": "",
   "stack_desc_infra": "Uso programação declarativa para definir a orquestração de containers e configurações entre serviços da aplicação.",
   "stack_desc_misc": "Adquiri conhecimentos adjacentes a minha área ajudando pessoas da equipe e me envolvendo em como as tecnologias da aplicação se conectam.",
-  "stack_note": "Possuo conhecimento da API de taxonomias (sistema de hierarquia) de templates de posts (Custom Post Types) do WordPress.",
   "project": {
     "type_0": "Acadêmico",
     "type_1": "Profissional",
@@ -59,10 +58,10 @@
   "footer_source": "código-fonte",
   "meta_description_about": "Quem é Thomas Dev: desenvolvedor web autônomo em Curitiba, com experiência em software, infraestrutura e gestão de projetos.",
   "about": {
-    "subtitle": "Desenvolvedor web autônomo · Curitiba",
+    "subtitle": "Desenvolvedor agêntico autônomo · Curitiba",
     "text": "Olá, aqui é o Thomas. Sou desenvolvedor web autônomo e moro em Curitiba. A curiosidade por tecnologia veio cedo: passei a infância desmontando computadores, montei meu primeiro PC antes dos 10 anos e, pouco depois, comecei a construir para a web. Nunca mais parei.\nJá passei por hardware, infraestrutura e software, e atuei como gerente de projetos e analista de sistemas em projetos em Santa Catarina, São Paulo, Rio de Janeiro e no exterior, para marcas como Sephora, Reserva e Hero99. É no software que me sinto em casa.\nSempre me interessei por open source. Gosto de aprender com outras pessoas e de ajudá-las a resolver problemas, com objetividade e uma dose de diversão. Acredito numa web livre, em que todos possam experimentar, aprender e criar, e numa tecnologia mais verde e sustentável. Para mim, um bom site carrega rápido e resolve o problema.\nNo tempo livre, jogo video game, assisto a filmes e séries, leio e ouço muita música. Se quiser conversar sobre Vue, Laravel, Linux ou qualquer assunto parecido, fique à vontade para entrar em contato.",
     "timeline_title": "Histórico",
-    "timeline": "2000 | Primeiros passos no desenvolvimento web, na época do HTML puro e do CGI\n2002 | Primeira versão do site pessoal\n2009–2018 | Projetos como desenvolvedor, analista de sistemas e gerente de projetos de TI, em Santa Catarina, São Paulo, Rio de Janeiro e para outros países\n2019+ | Projetos pessoais open source com Rust, TypeScript, Ansible e GitOps\nHoje | Desenvolvedor web autônomo, em Curitiba",
+    "timeline": "2000 | Primeiros passos no desenvolvimento web, na época do HTML puro e do CGI\n2002 | Primeira versão do site pessoal\n2009–2018 | Projetos como desenvolvedor, analista de sistemas e gerente de projetos de TI, em Santa Catarina, São Paulo, Rio de Janeiro e para outros países\n2019+ | Projetos pessoais open source com Rust, TypeScript, Ansible e GitOps\nHoje | Desenvolvedor agêntico autônomo, em Curitiba",
     "education_title": "Formação",
     "education": "2011 | Graduação em Sistemas para Internet, Instituto Tecnológico SENAC RJ\n2008 | Técnico em Redes de Computadores, Instituto Tecnológico SENAC RJ\nIdiomas | Português nativo · inglês fluente",
     "lets_talk": "Vamos conversar"
