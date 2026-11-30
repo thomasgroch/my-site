@@ -104,14 +104,25 @@ const Parts = { inicio: HeroSection, projetos: ProjectBrowser, sobre: AboutSecti
 </Layout>
 
 <style>
+  /* Ritmo vertical único: toda seção tem o mesmo respiro (--space-7 em cima
+     e embaixo), título centralizado, linha de apoio opcional e --space-6 até
+     o conteúdo. */
   .part {
-    scroll-margin-block-start: 6rem;
+    scroll-margin-block-start: 5rem;
     padding-block: var(--space-7);
     &:first-child {
       padding-block: 0;
     }
-    > :global(h2) {
+    :global(:is(.part > h2, .pf > h2)) {
+      margin-block-end: var(--space-6);
       font-size: clamp(2rem, 4vw, 2.75rem);
+      text-align: center;
+    }
+    :global(:is(.part > h2, .pf > h2):has(+ .lead)) {
+      margin-block-end: var(--space-2);
+    }
+    :global(.lead) {
+      margin-block-end: var(--space-6);
     }
   }
 </style>

@@ -41,14 +41,9 @@ const note = t('general.stack_note')
 {note && <p class="muted note">{note}</p>}
 
 <style>
-  .lead {
-    max-inline-size: 42rem;
-    margin-block: var(--space-2) var(--space-6);
-    color: var(--color-text-muted);
-  }
   .rows {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-5);
   }
   .row {
     display: grid;
@@ -61,7 +56,8 @@ const note = t('general.stack_note')
     line-height: 1.5;
   }
   .note {
-    margin-block-start: var(--space-4);
+    margin-block-start: var(--space-5);
+    text-align: center;
   }
   @media (min-width: 52em) {
     .row {
