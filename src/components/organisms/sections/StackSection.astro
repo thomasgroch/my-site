@@ -3,7 +3,7 @@ import StackList from '@/components/organisms/StackList.astro'
 import { getCollection } from 'astro:content'
 import { createTranslator } from '@/i18n'
 
-// Stack: um painel de vidro por grupo de tecnologias.
+// Stack: uma faixa de vidro por área, título à esquerda e logos em linha.
 const { locale } = Astro.props
 const t = createTranslator(locale)
 
@@ -11,12 +11,12 @@ const entries = await getCollection('stack')
 const group = (name) =>
   entries
     .filter((entry) => entry.data.group === name)
-    .sort((a, b) => a.data.order - b.data.order)
+    .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name))
     .map((entry) => entry.data)
 
 const groups = [
-  { key: 'back', title: t('general.stack_back'), description: t('general.stack_desc_back') },
   { key: 'front', title: t('general.stack_front'), description: t('general.stack_desc_front') },
+  { key: 'back', title: t('general.stack_back'), description: t('general.stack_desc_back') },
   { key: 'database', title: t('general.stack_db'), description: t('general.stack_desc_db') },
   { key: 'infra', title: t('general.stack_infra'), description: t('general.stack_desc_infra') },
   { key: 'misc', title: t('general.stack_misc'), description: t('general.stack_desc_misc') },
@@ -27,22 +27,18 @@ const note = t('general.stack_note')
 <h2 class="gradient">{t('general.nav_stack')}</h2>
 {intro && <p class="lead">{intro}</p>}
 
-<div class="grid groups">
+<div class="rows">
   {groups.map((g) => (
-    <div class="glass group" data-hover>
-      <h3>{g.title}</h3>
-      {g.description && <p class="muted">{g.description}</p>}
+    <div class="glass row" data-hover>
+      <div class="head">
+        <h3>{g.title}</h3>
+        {g.description && <p class="muted">{g.description}</p>}
+      </div>
       <StackList stack={group(g.key)} />
     </div>
   ))}
 </div>
 {note && <p class="muted note">{note}</p>}
-
-<div class="glass group history">
-  <h3>{t('general.stack_history')}</h3>
-  <p class="muted">{t('general.stack_history_description')}</p>
-  <StackList stack={group('history')} muted />
-</div>
 
 <style>
   .lead {
@@ -50,21 +46,28 @@ const note = t('general.stack_note')
     margin-block: var(--space-2) var(--space-6);
     color: var(--color-text-muted);
   }
-  .groups {
-    --min: 22rem;
-    gap: var(--space-5);
+  .rows {
+    display: grid;
+    gap: var(--space-4);
   }
-  .group {
-    padding: var(--space-6);
-    > p {
-      margin-block: var(--space-2) var(--space-3);
-      font-size: var(--text-xs);
-    }
+  .row {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+  .head p {
+    margin-block-start: var(--space-2);
+    font-size: var(--text-xs);
+    line-height: 1.5;
   }
   .note {
     margin-block-start: var(--space-4);
   }
-  .history {
-    margin-block-start: var(--space-5);
+  @media (min-width: 52em) {
+    .row {
+      grid-template-columns: 16rem 1fr;
+      align-items: center;
+      gap: var(--space-6);
+    }
   }
 </style>

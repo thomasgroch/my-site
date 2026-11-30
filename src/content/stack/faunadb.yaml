@@ -1,5 +1,5 @@
 name: "FaunaDB"
-group: "history"
+group: "database"
 href: "https://fauna.com/"
 logo: "../../assets/stack/faunadb/logo.webp"
-order: 1
+order: 99

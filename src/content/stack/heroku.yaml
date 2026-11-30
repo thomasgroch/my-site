@@ -1,5 +1,5 @@
 name: "Heroku"
-group: "history"
+group: "infra"
 href: "https://heroku.com/"
 logo: "../../assets/stack/heroku/logo.webp"
-order: 3
+order: 99

@@ -1,15 +1,14 @@
 ---
 import StackCard from '@/components/molecules/StackCard.astro'
-const { stack = [], muted = false } = Astro.props
+const { stack = [] } = Astro.props
 ---
 <ul class="cluster logos">
-  {stack.map((item) => <StackCard item={item} muted={muted} />)}
+  {stack.map((item) => <StackCard item={item} />)}
 </ul>
 
 <style>
   .logos {
-    --gap: 0;
-    justify-content: center;
+    --gap: var(--space-2);
     list-style: none;
     padding: 0;
   }

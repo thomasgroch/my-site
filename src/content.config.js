@@ -63,7 +63,7 @@ const stack = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: text,
-      group: z.enum(['back', 'front', 'database', 'infra', 'misc', 'history']),
+      group: z.enum(['back', 'front', 'database', 'infra', 'misc']),
       href: url,
       logo: image(),
       order,

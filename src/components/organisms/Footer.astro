@@ -1,28 +1,26 @@
 ---
 import SocialLinks from '@/components/molecules/SocialLinks.astro'
 import { getEntry } from 'astro:content'
-import { createTranslator, localePath, LOCALES, LOCALE_NAMES, LOCALE_TAGS } from '@/i18n'
+import { execSync } from 'node:child_process'
+import { createTranslator, localePath } from '@/i18n'
 
 const { locale = 'pt', path = '/', alternates = true } = Astro.props
+const menuLocale = alternates ? locale : 'en'
 const t = createTranslator(locale)
 const { data: basics } = await getEntry('resume', 'basics')
-// A página 404 é uma só para todos os idiomas: o seletor leva para a home.
-const switchPath = path === '/404' ? '/' : path
 
-// Variáveis que o Netlify expõe durante o build.
-const { COMMIT_REF, BRANCH, NODE_VERSION } = process.env
+// Variáveis que o Netlify expõe durante o build; fora dele, lidas do git e do Node.
+const git = (cmd) => {
+  try { return execSync(`git ${cmd}`, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() } catch { return undefined }
+}
+const COMMIT_REF = process.env.COMMIT_REF || git('rev-parse HEAD')
+const BRANCH = process.env.BRANCH || git('rev-parse --abbrev-ref HEAD')
+const NODE_VERSION = process.env.NODE_VERSION || process.versions.node
+const builtAt = new Date().toISOString().slice(0, 10)
 const repository = process.env.REPOSITORY_URL || basics.websiteRepo
 ---
 <footer class="foot stack muted">
   {path !== '/' && <SocialLinks profiles={basics.profiles} />}
-
-  {alternates && <nav aria-label={t('general.language')} class="cluster languages">
-    {LOCALES.map((code) => (
-      <a href={localePath(code, switchPath)} hreflang={LOCALE_TAGS[code]} lang={LOCALE_TAGS[code]} aria-current={code === locale ? 'true' : undefined}>
-        {LOCALE_NAMES[code]}
-      </a>
-    ))}
-  </nav>}
 
   <p>© 2002 - {new Date().getFullYear()} Thomas Dev · <a href={repository}>{t('general.footer_source')}</a></p>
 
@@ -31,6 +29,7 @@ const repository = process.env.REPOSITORY_URL || basics.websiteRepo
       {NODE_VERSION && <span>{t('general.footer_build_with_node')} {NODE_VERSION} · </span>}
       <a href={`${repository}/commit/${COMMIT_REF}`}>#{COMMIT_REF.substring(0, 7)}</a>
       {BRANCH && <span> on <a href={`${repository}/tree/${BRANCH}`}>{BRANCH}</a></span>}
+      <span> · <time datetime={builtAt}>{builtAt}</time> · <a href={localePath(menuLocale, '/meta')}>/meta</a></span>
     </p>
   )}
 </footer>
@@ -40,22 +39,5 @@ const repository = process.env.REPOSITORY_URL || basics.websiteRepo
     padding-block: var(--space-6) 6rem;
     text-align: center;
     font-size: var(--text-base);
-  }
-  .languages {
-    justify-content: center;
-    a {
-      border: 1px solid var(--color-line);
-      border-radius: var(--radius-sm);
-      padding: var(--space-1) var(--space-3);
-      text-decoration: none;
-      &:hover {
-        border-color: var(--color-accent);
-        color: var(--color-accent);
-      }
-      &[aria-current] {
-        border-color: var(--color-accent);
-        color: var(--color-accent-strong);
-      }
-    }
   }
 </style>

@@ -187,7 +187,7 @@ collections:
     public_folder: ../../assets/stack/{{filename}}
     fields:
       - { name: name, label: Nome, widget: string }
-      - { name: group, label: Grupo, widget: select, default: misc, options: [back, front, database, infra, misc, history] }
+      - { name: group, label: Grupo, widget: select, default: misc, options: [back, front, database, infra, misc] }
       - { name: href, label: Link, widget: string, type: url }
       - { name: logo, label: Logo, widget: image }
       - { name: order, label: Ordem, widget: number, value_type: int, default: 0, required: false }
@@ -235,14 +235,12 @@ collections:
           - { name: stack_db, widget: string, i18n: true }
           - { name: stack_infra, widget: string, i18n: true }
           - { name: stack_misc, widget: string, i18n: true }
-          - { name: stack_history, widget: string, i18n: true }
           - { name: stack_desc_back, widget: string, i18n: true, required: false }
           - { name: stack_desc_front, widget: text, i18n: true }
           - { name: stack_desc_db, widget: string, i18n: true, required: false }
           - { name: stack_desc_infra, widget: text, i18n: true }
           - { name: stack_desc_misc, widget: text, i18n: true }
           - { name: stack_note, widget: text, i18n: true }
-          - { name: stack_history_description, widget: text, i18n: true }
           - name: project
             widget: object
             i18n: true
@@ -256,6 +254,7 @@ collections:
               - { name: repo, widget: string, i18n: true }
               - { name: site, widget: string, i18n: true }
               - { name: filters, widget: string, i18n: true }
+              - { name: search, widget: string, i18n: true }
               - { name: filter_stack, widget: string, i18n: true }
               - { name: filter_clear, widget: string, i18n: true }
               - { name: empty, widget: string, i18n: true }

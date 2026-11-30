@@ -1,5 +1,5 @@
 name: "Nobackend"
-group: "history"
+group: "back"
 href: "http://nobackend.org/"
 logo: "../../assets/stack/nobackend/logo.webp"
-order: 2
+order: 99

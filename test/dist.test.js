@@ -62,10 +62,10 @@ describe('idiomas', () => {
     expect(page('/index.html').body.textContent).toContain('Desenvolvedor web')
   })
 
-  it('o rodapé leva para a mesma página no outro idioma', () => {
-    const hrefs = (p) => [...page(p).querySelectorAll('nav a[hreflang]')].map((a) => a.getAttribute('href'))
-    expect(hrefs('/stack/index.html')).toEqual(['/stack', '/en/stack'])
-    expect(hrefs('/en/contato/index.html')).toEqual(['/contato', '/en/contato'])
+  it('o menu leva para a mesma página no outro idioma, e o rodapé não tem troca de idioma', () => {
+    expect(page('/stack/index.html').querySelector('.top a[hreflang]').getAttribute('href')).toBe('/en/stack')
+    expect(page('/en/contato/index.html').querySelector('.top a[hreflang]').getAttribute('href')).toBe('/contato')
+    expect(page('/stack/index.html').querySelector('footer a[hreflang]')).toBeNull()
   })
 
   it('canonical e hreflang apontam para as duas versões', () => {

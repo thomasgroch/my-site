@@ -51,6 +51,15 @@ if (isHome) {
 <section class="pf" aria-labelledby="pf-title">
   {isHome ? <h2 id="pf-title" class="gradient">{t('general.nav_projects')}</h2> : <h1 id="pf-title">{title}</h1>}
 
+  {isHome && (
+    <div class="search">
+      <label for="pf-q" class="visually-hidden">{t('general.project.search')}</label>
+      <input id="pf-q" class="field" type="search" list="pf-techs" autocomplete="off" placeholder={t('general.project.search')} />
+      <datalist id="pf-techs">{[...totals.keys()].sort().map((name) => <option value={name} />)}</datalist>
+      <p class="cluster suggest" aria-label={t('general.project.filter_stack')}></p>
+    </div>
+  )}
+
   <div class="layout">
     <aside class="side">
       <details open>
@@ -87,7 +96,7 @@ if (isHome) {
       {isHome && <p class="pf-empty glass" role="status">{t('general.project.empty')}</p>}
       <ul class="grid list" role="list">
         {projects.map((project, index) => (
-          <li class="pf-item" id={`pf-i-${project.id}`}>
+          <li class="pf-item" id={`pf-i-${project.id}`} data-text={[project.data.company, project.data.position[locale], project.data.summary[locale], ...(project.data.stack ?? [])].join(' ').toLowerCase()}>
             <ProjectCard item={project.data} id={project.id} locale={locale} eager={!isHome && index < 2} />
           </li>
         ))}
@@ -98,6 +107,50 @@ if (isHome) {
 
 {css && <style is:inline set:html={css}></style>}
 
+{isHome && (
+  <script is:inline define:vars={{ techs: [...totals].sort((a, b) => b[1] - a[1]).map(([name]) => name), ids: Object.fromEntries([...totals.keys()].map((n) => [n.toLowerCase(), id(n)])) }}>
+    ;(function () {
+      var q = document.getElementById('pf-q')
+      var box = document.querySelector('.search .suggest')
+      var items = document.querySelectorAll('.pf-item')
+      var empty = document.querySelector('.pf-empty')
+      // Escolher uma tecnologia marca o checkbox dela; o filtro CSS faz o resto.
+      var pick = function (name) {
+        var box = document.getElementById(ids[name.toLowerCase()])
+        if (!box) return false
+        box.checked = true
+        q.value = ''
+        update()
+        return true
+      }
+      var update = function () {
+        var text = q.value.trim().toLowerCase()
+        var shown = 0
+        items.forEach(function (li) {
+          li.hidden = !!text && li.dataset.text.indexOf(text) < 0
+          if (!li.hidden && getComputedStyle(li).display !== 'none') shown++
+        })
+        if (text) empty.style.display = shown ? 'none' : 'block'
+        else empty.style.display = ''
+        // Sempre há sugestões: as que casam com o texto, senão as mais usadas.
+        var match = techs.filter(function (n) { return n.toLowerCase().indexOf(text) >= 0 })
+        box.replaceChildren.apply(box, (match.length ? match : techs).slice(0, 8).map(function (name) {
+          var b = document.createElement('button')
+          b.type = 'button'
+          b.className = 'chip'
+          b.textContent = name
+          b.onclick = function () { pick(name) }
+          return b
+        }))
+      }
+      q.addEventListener('input', function () { if (!pick(q.value.trim())) update() })
+      document.querySelector('.pf .filters').addEventListener('change', update)
+      document.querySelector('.pf .filters').addEventListener('reset', function () { setTimeout(update) })
+      update()
+    })()
+  </script>
+)}
+
 <style>
   .pf {
     padding-block: var(--space-6);
@@ -107,6 +160,28 @@ if (isHome) {
     }
     > h1 {
       font-size: var(--text-2xl);
+    }
+  }
+  .search {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    max-inline-size: 36rem;
+    margin: 0 auto var(--space-6);
+    input {
+      border-radius: var(--radius-full);
+      padding-inline: 1.5em;
+      text-align: center;
+    }
+  }
+  .suggest {
+    justify-content: center;
+    min-block-size: 2rem;
+    :global(.chip) {
+      cursor: pointer;
+      &:hover {
+        border-color: var(--color-line-strong);
+      }
     }
   }
   .layout {

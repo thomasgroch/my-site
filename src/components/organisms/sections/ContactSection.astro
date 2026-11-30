@@ -9,6 +9,9 @@ const action = '/api/contact'
 // Chave pública do widget Turnstile; o segredo fica em TURNSTILE_SECRET_KEY.
 const turnstileSiteKey = '0x4AAAAAAFwrxvs-Iq9BJkBW'
 const optional = `(${t('contact.optional')})`
+// O Turnstile não funciona em localhost; no dev o widget some e a função, sem
+// TURNSTILE_SECRET_KEY, aceita o envio sem verificar.
+const captcha = import.meta.env.PROD
 ---
 <h2 class="gradient">{t('general.nav_contact')}</h2>
 <div class="contact stack">
@@ -38,20 +41,21 @@ const optional = `(${t('contact.optional')})`
       <input class="field" id="nome" name="nome" type="text" required maxlength="100" autocomplete="name" />
     </div>
 
-    <div class="grid pair">
-      <div>
-        <label class="label" for="email">{t('contact.email')}</label>
-        <input class="field" id="email" name="email" type="email" required maxlength="254" autocomplete="email" />
-      </div>
+    <div>
+      <label class="label" for="email">{t('contact.email')}</label>
+      <input class="field" id="email" name="email" type="email" required maxlength="254" autocomplete="email" />
+    </div>
+
+    <!-- Opcionais: só aparecem depois de um e-mail válido (CSS, :has). -->
+    <div class="grid pair extra">
       <div>
         <label class="label" for="telefone">{t('contact.telephone')} <small>{optional}</small></label>
         <input class="field" id="telefone" name="telefone" type="tel" maxlength="30" autocomplete="tel" />
       </div>
-    </div>
-
-    <div>
-      <label class="label" for="cidade">{t('contact.city')} <small>{optional}</small></label>
-      <input class="field" id="cidade" name="cidade" type="text" maxlength="100" autocomplete="address-level2" />
+      <div>
+        <label class="label" for="cidade">{t('contact.city')} <small>{optional}</small></label>
+        <input class="field" id="cidade" name="cidade" type="text" maxlength="100" autocomplete="address-level2" />
+      </div>
     </div>
 
     <div>
@@ -60,7 +64,7 @@ const optional = `(${t('contact.optional')})`
       <p class="hint">{t('contact.span_message')}</p>
     </div>
 
-    <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language={locale}></div>
+    {captcha && <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language={locale}></div>}
 
     <div id="form-status" aria-live="polite"></div>
 
@@ -71,7 +75,7 @@ const optional = `(${t('contact.optional')})`
   </form>
 </div>
 
-<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{captcha && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
   // htmx só é carregado nesta página: envia o formulário sem recarregar e
   // troca a resposta HTML da função no lugar certo (ver functions/contact.mjs).
@@ -102,6 +106,9 @@ const optional = `(${t('contact.optional')})`
 .pair {
   --min: 12rem;
   gap: 1.25rem;
+}
+.form:has(#email:invalid) .extra {
+  display: none;
 }
 .label small {
   font-size: var(--text-base);

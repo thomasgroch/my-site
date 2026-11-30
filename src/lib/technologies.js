@@ -7,8 +7,8 @@
 // então tecnologia nova entra primeiro neste arquivo.
 
 export const TECH_GROUPS = [
-  { id: 'front', label: { pt: 'Front-end', en: 'Front-end' } },
-  { id: 'back', label: { pt: 'Back-end', en: 'Back-end' } },
+  { id: 'front', label: { pt: 'Frontend', en: 'Frontend' } },
+  { id: 'back', label: { pt: 'Backend', en: 'Backend' } },
   { id: 'data', label: { pt: 'Banco de dados', en: 'Databases' } },
   { id: 'infra', label: { pt: 'Infraestrutura', en: 'Infrastructure' } },
   { id: 'misc', label: { pt: 'Outros', en: 'Other' } },
