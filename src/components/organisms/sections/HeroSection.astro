@@ -13,7 +13,7 @@ const bio = t('general.profile_description').split('\n').map((s) => s.trim()).fi
   <p class="kicker">{t('general.hero_kicker')}</p>
   <h1 class="gradient">{basics.name}</h1>
   <p class="role">
-    {t('general.role_profile')}
+    {t('general.role_profile')} · <span class="chip">{basics.label}</span>
   </p>
   <div class="bio stack">
     {bio.map((paragraph) => <p>{paragraph}</p>)}

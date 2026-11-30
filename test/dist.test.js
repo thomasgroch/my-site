@@ -58,8 +58,8 @@ describe('idiomas', () => {
   })
 
   it('a home em inglês mostra o conteúdo traduzido', () => {
-    expect(page('/en/index.html').body.textContent).toContain('Agentic developer')
-    expect(page('/index.html').body.textContent).toContain('Desenvolvedor agêntico')
+    expect(page('/en/index.html').body.textContent).toContain('Agentic software developer')
+    expect(page('/index.html').body.textContent).toContain('Desenvolvedor de software agêntico')
   })
 
   it('o menu leva para a mesma página no outro idioma, e o rodapé não tem troca de idioma', () => {
