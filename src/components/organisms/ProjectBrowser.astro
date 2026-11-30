@@ -54,8 +54,7 @@ if (isHome) {
   {isHome && (
     <div class="search">
       <label for="pf-q" class="visually-hidden">{t('general.project.search')}</label>
-      <input id="pf-q" type="search" list="pf-techs" autocomplete="off" placeholder={t('general.project.search')} />
-      <datalist id="pf-techs">{[...totals.keys()].sort().map((name) => <option value={name} />)}</datalist>
+      <input id="pf-q" type="search" autocomplete="off" placeholder={t('general.project.search')} />
       <p class="cluster suggest" aria-label={t('general.project.filter_stack')}></p>
     </div>
   )}
