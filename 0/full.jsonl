@@ -1,0 +1,114 @@
+{
+  "info": {
+    "id": "ses_ddb37df6cffevGJGWVMOQ9XSOU",
+    "slug": "misty-pixel",
+    "projectID": "1d1896974dfbed9527fbd958c7b54756843b4d01",
+    "directory": "/Volumes/life/code/pro/my-site",
+    "path": "",
+    "title": "Detalhes técnicos do modelo",
+    "agent": "Sisyphus - ultraworker",
+    "model": {
+      "id": "qwen3.8-27b",
+      "providerID": "llamampere"
+    },
+    "version": "1.19.6",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1795913425043,
+      "updated": 1795913425706
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1795913425097
+        },
+        "agent": "Sisyphus - ultraworker",
+        "model": {
+          "providerID": "llamampere",
+          "modelID": "qwen3.8-27b"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_224c820c9001KK5gl3QXpis3BW",
+        "sessionID": "ses_ddb37df6cffevGJGWVMOQ9XSOU"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Que modelo você é? Quero detalhes tecnicos",
+          "id": "prt_224c820ca00124BdKh39wvvwVa",
+          "sessionID": "ses_ddb37df6cffevGJGWVMOQ9XSOU",
+          "messageID": "msg_224c820c9001KK5gl3QXpis3BW"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_224c820c9001KK5gl3QXpis3BW",
+        "role": "assistant",
+        "mode": "Sisyphus - ultraworker",
+        "agent": "Sisyphus - ultraworker",
+        "path": {
+          "cwd": "/Volumes/life/code/pro/my-site",
+          "root": "/Volumes/life/code/pro/my-site"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "modelID": "qwen3.8-27b",
+        "providerID": "llamampere",
+        "time": {
+          "created": 1795913425596,
+          "completed": 1795913431018
+        },
+        "error": {
+          "name": "ContextOverflowError",
+          "data": {
+            "message": "request (50999 tokens) exceeds the available context size (40448 tokens), try increasing it",
+            "responseBody": "{\"error\":{\"code\":400,\"message\":\"request (50999 tokens) exceeds the available context size (40448 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":50999,\"n_ctx\":40448}}"
+          }
+        },
+        "finish": "error",
+        "id": "msg_224c822bc001ct29XXfyJXbP72",
+        "sessionID": "ses_ddb37df6cffevGJGWVMOQ9XSOU"
+      },
+      "parts": [
+        {
+          "type": "patch",
+          "hash": "25c968b9ddaf55a282d95b975f4dc9a9598f5e89",
+          "files": [
+            "/Volumes/life/code/pro/my-site/.omo/run-continuation/ses_ddb37df6cffevGJGWVMOQ9XSOU.json"
+          ],
+          "id": "prt_224c837e80016CVQEmvFbDp0bu",
+          "sessionID": "ses_ddb37df6cffevGJGWVMOQ9XSOU",
+          "messageID": "msg_224c822bc001ct29XXfyJXbP72"
+        }
+      ]
+    }
+  ]
+}
