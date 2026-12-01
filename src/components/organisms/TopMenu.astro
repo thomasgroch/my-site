@@ -78,7 +78,7 @@ const langPath = alternates ? (path === '/404' ? '/' : path) : '/'
     margin-block: var(--space-4);
     border-radius: var(--radius-lg);
     padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5);
-    background: rgb(15 23 42 / 0.55);
+    background: var(--topbar-bg);
     font-size: var(--text-xs);
   }
   .brand {
@@ -116,11 +116,11 @@ const langPath = alternates ? (path === '/404' ? '/' : path) : '/'
       transition: color 150ms, background 150ms;
       &:hover {
         color: var(--color-text);
-        background: rgb(255 255 255 / 0.06);
+        background: var(--overlay-2);
       }
       &[aria-current] {
         color: var(--color-text);
-        background: rgb(255 255 255 / 0.1);
+        background: var(--overlay-3);
       }
     }
   }
@@ -134,7 +134,7 @@ const langPath = alternates ? (path === '/404' ? '/' : path) : '/'
     text-decoration: none;
     &:hover {
       border-color: var(--color-line-strong);
-      background: rgb(255 255 255 / 0.1);
+      background: var(--overlay-3);
     }
   }
   @media (min-width: 52em) {

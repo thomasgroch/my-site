@@ -29,6 +29,7 @@ a {
   text-decoration-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
   text-underline-offset: 4px;
   &:hover {
+    color: var(--color-hover);
     text-decoration-color: var(--color-accent);
   }
 }

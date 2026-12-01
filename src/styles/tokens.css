@@ -21,6 +21,21 @@
   /* Gradiente dos títulos: azul, verde e violeta. */
   --gradient-brand: linear-gradient(135deg, #60a5fa 0%, #34d399 50%, #a78bfa 100%);
 
+  /* Texto sobre o gradiente/acento (botões primários, aba ativa). */
+  --color-on-accent: #0f172a;
+  /* Hover de links e ícones. Troque aqui para mudar o realce do site todo. */
+  --color-hover: currentColor;
+  /* Véus brancos para hover/ativo sobre vidro (fraco → forte). */
+  --overlay-1: rgb(255 255 255 / 0.04);
+  --overlay-2: rgb(255 255 255 / 0.06);
+  --overlay-3: rgb(255 255 255 / 0.1);
+  /* Barra do menu. */
+  --topbar-bg: rgb(15 23 42 / 0.55);
+  /* Fundo: as três manchas desfocadas (Layout.astro). */
+  --blob-1: #3b82f6;
+  --blob-2: #8b5cf6;
+  --blob-3: #10b981;
+
   /* Vidro: fundo quase transparente, desfoque e borda clara. */
   --glass-bg: var(--color-surface);
   --glass-blur: blur(10px);

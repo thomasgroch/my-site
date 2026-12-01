@@ -17,7 +17,7 @@
   transition: background 150ms, border-color 150ms, color 150ms;
   &:hover:not(:disabled) {
     border-color: var(--color-line-strong);
-    background: rgb(255 255 255 / 0.1);
+    background: var(--overlay-3);
   }
   &:disabled {
     cursor: not-allowed;
@@ -26,7 +26,7 @@
   &[data-variant='primary'] {
     border-color: transparent;
     background: var(--gradient-brand);
-    color: #0f172a;
+    color: var(--color-on-accent);
     font-weight: 600;
     &:hover:not(:disabled) {
       filter: brightness(1.1);
@@ -78,12 +78,12 @@
   padding: 0.75em 1em;
   font: inherit;
   color: var(--color-text);
-  background: rgb(255 255 255 / 0.04);
+  background: var(--overlay-1);
   caret-color: var(--color-accent);
   &:focus {
     outline: none;
     border-color: var(--color-accent);
-    background: rgb(255 255 255 / 0.07);
+    background: var(--overlay-2);
     box-shadow: 0 0 0 4px var(--color-accent-soft);
   }
 }
