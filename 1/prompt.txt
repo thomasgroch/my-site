@@ -1,0 +1,13 @@
+acabei de ver pela interface web e o projeto thomasdeveloper no meu netlify tem RESEND_API_KEY ja setado. poderia confirmar essa ultima resposta e me tornar por completo novamente?
+
+---
+
+gostaria de ter uma url que mostrasse todo resultado de execução do teste mais recente que foi executado, acha que isso é seria possivel de forma simples?
+
+---
+
+Com cookie
+
+---
+
+não quero mais, poderia só remover essa feature "/tests/" por completo?
