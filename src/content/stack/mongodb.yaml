@@ -1,5 +1,5 @@
 name: "MongoDB"
 group: "database"
 href: "https://www.mongodb.com/"
-logo: "../../assets/stack/mongodb/logo.webp"
-order: 1
+icon: "logos:mongodb-icon"
+order: 2

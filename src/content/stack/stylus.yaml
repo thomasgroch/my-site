@@ -1,5 +1,5 @@
 name: "Stylus"
 group: "front"
 href: "https://stylus-lang.com"
-logo: "../../assets/stack/stylus/logo.webp"
-order: 99
+icon: "logos:stylus"
+order: 2

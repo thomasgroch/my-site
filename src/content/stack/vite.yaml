@@ -1,5 +1,5 @@
 name: "Vite"
 group: "front"
 href: "https://vite.dev"
-logo: "../../assets/stack/vite/logo.webp"
-order: 3
+icon: "logos:vitejs"
+order: 6

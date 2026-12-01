@@ -1,5 +1,0 @@
-name: "Heroku CLI"
-group: "infra"
-href: "https://heroku.com/"
-logo: "../../assets/stack/heroku/logo.webp"
-order: 99

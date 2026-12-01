@@ -1,5 +1,5 @@
 name: "VisualParadigm"
 group: "misc"
 href: "https://www.visual-paradigm.com/"
-logo: "../../assets/stack/visualparadigm/logo.webp"
-order: 1
+icon: "simple-icons:visualparadigm"
+order: 6

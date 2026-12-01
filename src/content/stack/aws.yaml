@@ -1,5 +1,5 @@
 name: "AWS"
 group: "infra"
 href: "https://aws.amazon.com/"
-logo: "../../assets/stack/aws/logo.webp"
+icon: "logos:aws"
 order: 2

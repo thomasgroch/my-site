@@ -1,5 +1,5 @@
 name: "MariaDB"
 group: "database"
 href: "https://mariadb.com"
-logo: "../../assets/stack/mariadb/logo.webp"
-order: 0
+icon: "logos:mariadb-icon"
+order: 1

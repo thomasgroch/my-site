@@ -1,5 +1,5 @@
 name: "Windows OS"
 group: "misc"
 href: "https://www.microsoft.com/windows/"
-logo: "../../assets/stack/windows/logo.webp"
+icon: "logos:microsoft-windows-icon"
 order: 4

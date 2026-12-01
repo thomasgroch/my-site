@@ -60,12 +60,12 @@ const projects = defineCollection({
 
 const stack = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/stack' }),
-  schema: ({ image }) =>
+  schema: () =>
     z.object({
       name: text,
       group: z.enum(['back', 'front', 'database', 'infra', 'misc']),
       href: url,
-      logo: image(),
+      icon: z.string(),
       order,
     }),
 })

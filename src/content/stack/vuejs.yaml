@@ -1,5 +1,5 @@
 name: "Vue.js"
 group: "front"
 href: "https://vuejs.org"
-logo: "../../assets/stack/vuejs/logo.webp"
-order: 4
+icon: "logos:vue"
+order: 3

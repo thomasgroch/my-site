@@ -1,5 +1,5 @@
 name: "MacOS"
 group: "misc"
 href: "https://www.apple.com/macos/"
-logo: "../../assets/stack/macos/logo.webp"
+icon: "logos:macos"
 order: 3

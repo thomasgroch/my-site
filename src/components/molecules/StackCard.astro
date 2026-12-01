@@ -1,20 +1,12 @@
 ---
-// `item` é uma entrada validada da coleção `stack`. O logo vem do
-// Simpleicons CDN: https://cdn.simpleicons.org/{nome-minúsculo}
-// Se o ícone não for encontrado (404), o logo é ocultado e só o nome aparece.
+// `item` é uma entrada validada da coleção `stack`. `icon` é um nome do
+// Iconify (https://icon-sets.iconify.design), ex.: "logos:docker-icon".
 const { item } = Astro.props
-const logoUrl = `https://cdn.simpleicons.org/${item.name.toLowerCase()}`
 ---
 <li class="tool">
   <a href={item.href} target="_blank" rel="noopener noreferrer">
     <span class="logo">
-      <img
-        src={logoUrl}
-        alt={item.name}
-        width={64}
-        height={64}
-        onerror="this.parentElement.style.display='none'"
-      />
+      <img src={`https://api.iconify.design/${item.icon.replace(':', '/')}.svg`} alt="" width={64} height={64} />
     </span>
     <span class="name">{item.name}</span>
   </a>

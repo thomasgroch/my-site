@@ -1,5 +1,5 @@
 name: "AdonisJS"
 group: "back"
 href: "https://adonisjs.com"
-logo: "../../assets/stack/adonisjs/logo.webp"
-order: 4
+icon: "logos:adonisjs-icon"
+order: 6
