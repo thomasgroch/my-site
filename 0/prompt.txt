@@ -1,0 +1,17 @@
+Quero incluir "Curitiba, Brasil" no rodapé depois de "Thomas Dev"
+
+---
+
+Quero que centralize o botão de "Enviar" do formulario de contato
+
+---
+
+é que o span.sending muted ocupa espaço e empurra o "Enviar" para esquerda. O que era para ser esse outro elemento? Ele se encontra invisivel e ocupando espaço
+
+---
+
+sending muted não deveria ficar em cima do botão e não ocupar espaço quando não está ativo? (responda em portugues com poucas palavras)
+
+---
+
+nao coloque posição absoluta, fica ruim na responsividade de mobile. use flexbox

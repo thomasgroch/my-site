@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "01M8R343025VX8E0X1JKV5S4VM",
+  "session_id": "ses_dcfe11c7bffeB14g7OPRDknMtV",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-01T06:02:01.672241Z",
+  "branch": "main",
+  "checkpoints_count": 5,
+  "save_step_count": 5,
+  "files_touched": [
+    "src/components/organisms/Footer.astro",
+    "src/components/organisms/sections/ContactSection.astro",
+    "src/locales/general.en.json",
+    "src/locales/general.pt.json"
+  ],
+  "agent": "OpenCode",
+  "model": "auto",
+  "turn_id": "5950d1a04ff6",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 811162,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 1929,
+    "api_call_count": 16
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 5
+  }
+}
