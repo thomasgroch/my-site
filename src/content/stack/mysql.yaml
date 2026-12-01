@@ -1,0 +1,4 @@
+name: "MySQL"
+group: "database"
+icon: "logos:mysql-icon"
+order: 1

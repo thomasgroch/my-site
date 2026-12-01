@@ -8,7 +8,6 @@ import MetaRoute from '@/components/substances/MetaRoute.astro'
 import AboutRoute from '@/components/substances/AboutRoute.astro'
 import ProjectRoute from '@/components/substances/ProjectRoute.astro'
 import TechRoute from '@/components/substances/TechRoute.astro'
-import { techSlug } from '@/lib/technologies.js'
 import { getCollection } from 'astro:content'
 import { LOCALES, DEFAULT_LOCALE } from '@/i18n'
 
@@ -18,7 +17,7 @@ export async function getStaticPaths() {
   const pages = ['', 'projetos', 'stack', 'contato', 'meta', 'sobre']
   // Cada projeto ganha a sua página: /projetos/<arquivo> e /en/projetos/<arquivo>.
   const projects = await getCollection('projects')
-  const techs = [...new Set(projects.flatMap((project) => project.data.stack ?? []))]
+  const techs = (await getCollection('stack')).map((entry) => entry.id)
   const path = (locale, page) => [locale === DEFAULT_LOCALE ? '' : locale, page].filter(Boolean).join('/') || undefined
   return LOCALES.flatMap((locale) => [
     ...pages.map((page) => ({ params: { route: path(locale, page) }, props: { locale, page } })),
@@ -26,9 +25,9 @@ export async function getStaticPaths() {
       params: { route: path(locale, `projetos/${project.id}`) },
       props: { locale, page: 'project', project },
     })),
-    // Cada tecnologia usada em algum projeto: /projetos/stack/<tecnologia>.
+    // Cada tag do catálogo: /projetos/stack/<tag>.
     ...techs.map((tech) => ({
-      params: { route: path(locale, `projetos/stack/${techSlug(tech)}`) },
+      params: { route: path(locale, `projetos/stack/${tech}`) },
       props: { locale, page: 'tech', tech },
     })),
   ])

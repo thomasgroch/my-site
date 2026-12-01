@@ -1,5 +1,4 @@
 name: "Windows OS"
 group: "misc"
-href: "https://www.microsoft.com/windows/"
 icon: "logos:microsoft-windows-icon"
-order: 4
+order: 3

@@ -1,5 +1,4 @@
 name: "Docker"
 group: "infra"
-href: "https://docker.com"
 icon: "logos:docker-icon"
 order: 0

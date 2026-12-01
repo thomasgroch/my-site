@@ -3,10 +3,10 @@ import PostMeta from '@/components/molecules/PostMeta.astro'
 
 // Lista de posts do /blog e do /blog/drafts (este inclui os rascunhos e só
 // aparece com o cookie `draft`, ver netlify/edge-functions/drafts.js).
-const { posts, drafts = false } = Astro.props
+const { posts, drafts = false, title = 'Blog' } = Astro.props
 ---
 <section class="posts center">
-  <h1>Blog</h1>
+  <h1>{title}</h1>
   {drafts && <p class="muted">Drafts included, because you have the draft cookie.</p>}
 
   {posts.length === 0 ? (

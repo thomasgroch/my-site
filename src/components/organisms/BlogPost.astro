@@ -4,6 +4,7 @@ import { tableOfContents } from '@/lib/blog.js'
 import PostMeta from '@/components/molecules/PostMeta.astro'
 import Listen from '@/components/organisms/Listen.astro'
 import Article from '@/components/organisms/Article.astro'
+import TagList from '@/components/molecules/TagList.astro'
 
 // Um post do blog: a moldura comum (Article) com capa, série, sumário,
 // narração e o link para a próxima parte.
@@ -17,11 +18,7 @@ const toc = tableOfContents(headings)
 <Article title={title} description={description} back={{ href: '/blog', label: 'All posts' }}>
   <Fragment slot="meta">
     <PostMeta post={post} />
-    {tags.length > 0 && (
-      <ul class="cluster tags">
-        {tags.map((tag) => <li class="chip">{tag}</li>)}
-      </ul>
-    )}
+    <TagList tags={tags} />
   </Fragment>
 
   <Fragment slot="before">

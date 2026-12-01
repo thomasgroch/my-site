@@ -1,5 +1,4 @@
 name: "Next.js"
 group: "front"
-href: "https://nextjs.org/"
 icon: "logos:nextjs-icon"
-order: 4
+order: 7

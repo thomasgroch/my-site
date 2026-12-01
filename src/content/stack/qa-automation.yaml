@@ -1,0 +1,4 @@
+name: "QA Automation"
+group: "misc"
+icon: "logos:selenium"
+order: 1

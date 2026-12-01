@@ -1,5 +1,4 @@
 name: "Redis"
 group: "database"
-href: "https://redis.io"
 icon: "logos:redis"
-order: 3
+order: 4

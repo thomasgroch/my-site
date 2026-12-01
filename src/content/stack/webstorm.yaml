@@ -1,5 +1,4 @@
 name: "WebStorm"
 group: "misc"
-href: "https://www.jetbrains.com/webstorm/"
 icon: "logos:webstorm"
-order: 5
+order: 4

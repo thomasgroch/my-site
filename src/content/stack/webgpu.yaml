@@ -1,0 +1,4 @@
+name: "WebGPU"
+group: "front"
+icon: "logos:webgpu"
+order: 11

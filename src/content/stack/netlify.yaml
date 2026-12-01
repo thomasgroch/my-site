@@ -1,0 +1,4 @@
+name: "Netlify"
+group: "infra"
+icon: "logos:netlify-icon"
+order: 6

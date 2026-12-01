@@ -1,5 +1,4 @@
 name: "vinext"
 group: "front"
-href: "https://github.com/cloudflare/vinext"
 icon: "logos:vitejs"
-order: 5
+order: 8

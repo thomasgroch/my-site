@@ -1,5 +1,4 @@
 name: "AWS"
 group: "infra"
-href: "https://aws.amazon.com/"
 icon: "logos:aws"
-order: 2
+order: 7

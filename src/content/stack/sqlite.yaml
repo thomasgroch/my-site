@@ -1,5 +1,4 @@
 name: "SQLite"
 group: "database"
-href: "https://sqlite.org/"
 icon: "logos:sqlite"
-order: 5
+order: 6

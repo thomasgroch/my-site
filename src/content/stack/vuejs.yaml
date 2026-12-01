@@ -1,5 +1,4 @@
 name: "Vue.js"
 group: "front"
-href: "https://vuejs.org"
 icon: "logos:vue"
-order: 3
+order: 6

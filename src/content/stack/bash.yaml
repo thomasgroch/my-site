@@ -1,5 +1,4 @@
 name: "Bash"
 group: "misc"
-href: "https://www.gnu.org/software/bash/"
 icon: "logos:bash-icon"
 order: 0

@@ -1,0 +1,4 @@
+name: "WebAssembly"
+group: "front"
+icon: "logos:webassembly"
+order: 4

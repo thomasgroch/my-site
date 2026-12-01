@@ -1,17 +1,21 @@
 ---
 import Layout from '@/components/substances/Layout.astro'
 import ProjectBrowser from '@/components/organisms/ProjectBrowser.astro'
+import PostList from '@/components/organisms/PostList.astro'
+import { byNewest, isListed } from '@/lib/blog.js'
 import { createTranslator } from '@/i18n'
-import { techSlug } from '@/lib/technologies.js'
-import { getCollection } from 'astro:content'
+import { getCollection, getEntry } from 'astro:content'
 
-// Página de uma tecnologia: os projetos que a usam, com título e descrição
-// próprios para buscadores. A mesma lista da home, com a barra em modo link.
+// Página de uma tag do catálogo: os projetos (a mesma lista da home, com a
+// barra em modo link) e os posts que a usam. É o que liga projetos e blog.
 const { locale, tech } = Astro.props
 const t = createTranslator(locale)
-const count = (await getCollection('projects')).filter((p) => p.data.stack?.includes(tech)).length
-const title = t('general.project.tech_title', { name: tech })
+const count = (await getCollection('projects')).filter((p) => p.data.tags.includes(tech)).length
+const posts = (await getCollection('blog', (p) => isListed(p) && p.data.tags.includes(tech))).sort(byNewest)
+const { name } = (await getEntry('stack', tech)).data
+const title = t('general.project.tech_title', { name })
 ---
-<Layout locale={locale} path={`/projetos/stack/${techSlug(tech)}`} title={title} description={t('general.project.tech_description', { name: tech, count })}>
-  <ProjectBrowser locale={locale} tech={tech} title={title} />
+<Layout locale={locale} path={`/projetos/stack/${tech}`} title={title} description={t('general.project.tech_description', { name, count })}>
+  {count > 0 ? <ProjectBrowser locale={locale} tech={tech} title={title} /> : <h1>{title}</h1>}
+  {posts.length > 0 && <PostList posts={posts} title="Posts" />}
 </Layout>

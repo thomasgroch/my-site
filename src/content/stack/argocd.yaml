@@ -1,0 +1,4 @@
+name: "Argo CD"
+group: "infra"
+icon: "logos:argo-icon"
+order: 2

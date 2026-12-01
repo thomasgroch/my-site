@@ -1,0 +1,4 @@
+name: "LLM"
+group: "misc"
+icon: "mdi:robot-outline"
+order: 6

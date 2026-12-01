@@ -1,0 +1,4 @@
+name: "Ansible"
+group: "infra"
+icon: "logos:ansible"
+order: 3

@@ -1,0 +1,14 @@
+---
+import { getEntry } from 'astro:content'
+import { localePath } from '@/i18n'
+
+// Tags (ids da coleção `stack`) de um projeto ou post, cada uma levando à
+// página da tag, que lista os projetos e os posts que a usam.
+const { tags = [], locale = 'pt' } = Astro.props
+const entries = await Promise.all(tags.map((tag) => getEntry('stack', tag)))
+---
+{entries.length > 0 && (
+  <ul class="cluster tags">
+    {entries.map((tag) => <li><a class="chip" href={localePath(locale, `/projetos/stack/${tag.id}`)}>{tag.data.name}</a></li>)}
+  </ul>
+)}

@@ -2,7 +2,7 @@
 import ProjectCard from '@/components/molecules/ProjectCard.astro'
 import { getCollection } from 'astro:content'
 import { createTranslator, localePath } from '@/i18n'
-import { TECH_GROUPS, techOf, techSlug } from '@/lib/technologies.js'
+import { STACK_GROUPS } from '@/content.config.js'
 
 // Lista de projetos com barra lateral de tecnologias, em dois modos:
 //
@@ -20,29 +20,41 @@ const isHome = !tech
 const all = (await getCollection('projects')).sort(
   (a, b) => b.data.startDate.localeCompare(a.data.startDate) || a.data.order - b.data.order
 )
-const projects = isHome ? all : all.filter((p) => p.data.stack?.includes(tech))
+const projects = isHome ? all : all.filter((p) => p.data.tags.includes(tech))
 
 // Só tecnologias usadas em algum projeto, agrupadas; dentro do grupo, as mais
 // usadas primeiro.
+// Chaves são os ids da coleção `stack`.
+const catalog = new Map((await getCollection('stack')).map((entry) => [entry.id, entry.data]))
 const totals = new Map()
-for (const name of all.flatMap((p) => p.data.stack ?? [])) totals.set(name, (totals.get(name) ?? 0) + 1)
-const id = (name) => `pf-s-${techSlug(name)}`
-const href = (name) => localePath(locale, `/projetos/stack/${techSlug(name)}`)
-const groups = TECH_GROUPS.map((group) => ({
-  ...group,
+for (const slug of all.flatMap((p) => p.data.tags)) totals.set(slug, (totals.get(slug) ?? 0) + 1)
+const id = (slug) => `pf-s-${slug}`
+const href = (slug) => localePath(locale, `/projetos/stack/${slug}`)
+const groups = STACK_GROUPS.map((key) => ({
+  label: t(`general.stack_${key}`),
   items: [...totals]
-    .filter(([name]) => techOf(name).group === group.id)
-    .map(([name, total]) => ({ name, total }))
+    .filter(([slug]) => catalog.get(slug).group === key)
+    .map(([slug, total]) => ({ slug, name: catalog.get(slug).name, total }))
     .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)),
 })).filter((group) => group.items.length)
+
+// Na home, a modalidade entra no filtro como mais um grupo, com o mesmo
+// mecanismo: cada projeto "tem" a chave mode-<valor>.
+const keys = (p) => [...p.data.tags, `mode-${p.data.mode}`]
+if (isHome) {
+  const modes = ['onsite', 'hybrid', 'remote']
+    .map((mode) => ({ slug: `mode-${mode}`, name: t(`general.project.mode_${mode}`), total: all.filter((p) => p.data.mode === mode).length }))
+    .filter((item) => item.total)
+  if (modes.length) groups.push({ label: t('general.project.mode'), items: modes })
+}
 
 // Filtro da home: para cada projeto, os seletores das tecnologias que ele NÃO
 // usa. Se uma delas está marcada, o projeto some; se todos somem, o aviso
 // aparece. Gerado no build porque depende do conteúdo.
 let css = ''
 if (isHome) {
-  const names = [...totals.keys()]
-  const missing = (p) => names.filter((n) => !p.data.stack?.includes(n)).map((n) => `#${id(n)}:checked`)
+  const slugs = groups.flatMap((group) => group.items.map((item) => item.slug))
+  const missing = (p) => slugs.filter((n) => !keys(p).includes(n)).map((n) => `#${id(n)}:checked`)
   const hide = all.filter((p) => missing(p).length).map((p) => `.pf:has(${missing(p).join(',')}) #pf-i-${p.id}`)
   const empty = `.pf:has(.pf-stack:checked)${all.map((p) => `:has(${missing(p).join(',') || '#pf-none'})`).join('')} .pf-empty`
   css = `${hide.join(',\n')} { display: none; }\n${empty} { display: block; }`
@@ -67,17 +79,17 @@ if (isHome) {
           {isHome ? <p class="muted hint">{t('general.project.filter_hint')}</p> : <p><a href={localePath(locale, '/projetos')}>{t('general.project.all')}</a></p>}
           {groups.map((group) => (
             <fieldset>
-              <legend>{group.label[locale]}</legend>
+              <legend>{group.label}</legend>
               <ul class="chips" role="list">
                 {group.items.map((item) => (
                   <li class="chip-toggle">
                     {isHome ? (
                       <label>
-                        <input type="checkbox" class="pf-stack" id={id(item.name)} />
+                        <input type="checkbox" class="pf-stack" id={id(item.slug)} />
                         {item.name} <span class="n">{item.total}</span>
                       </label>
                     ) : (
-                      <a href={href(item.name)} aria-current={item.name === tech ? 'page' : undefined}>
+                      <a href={href(item.slug)} aria-current={item.slug === tech ? 'page' : undefined}>
                         {item.name} <span class="n">{item.total}</span>
                       </a>
                     )}
@@ -93,9 +105,9 @@ if (isHome) {
 
     <div>
       {isHome && <p class="pf-empty glass" role="status">{t('general.project.empty')}</p>}
-      <ul class="grid list" role="list">
+      <ul class="list" role="list">
         {projects.map((project, index) => (
-          <li class="pf-item" id={`pf-i-${project.id}`} data-text={[project.data.company, project.data.position[locale], project.data.summary[locale], ...(project.data.stack ?? [])].join(' ').toLowerCase()}>
+          <li class="pf-item" id={`pf-i-${project.id}`} data-text={[project.data.company, project.data.position[locale], project.data.summary[locale], ...project.data.tags.map((slug) => catalog.get(slug).name)].join(' ').toLowerCase()}>
             <ProjectCard item={project.data} id={project.id} locale={locale} eager={!isHome && index < 2} />
           </li>
         ))}
@@ -107,7 +119,7 @@ if (isHome) {
 {css && <style is:inline set:html={css}></style>}
 
 {isHome && (
-  <script is:inline define:vars={{ techs: [...totals].sort((a, b) => b[1] - a[1]).map(([name]) => name), ids: Object.fromEntries([...totals.keys()].map((n) => [n.toLowerCase(), id(n)])) }}>
+  <script is:inline define:vars={{ techs: [...totals].sort((a, b) => b[1] - a[1]).map(([slug]) => catalog.get(slug).name), ids: Object.fromEntries([...totals.keys()].map((slug) => [catalog.get(slug).name.toLowerCase(), id(slug)])) }}>
     ;(function () {
       var q = document.getElementById('pf-q')
       var box = document.querySelector('.search .suggest')
@@ -295,14 +307,18 @@ if (isHome) {
     text-align: center;
     color: var(--color-text-muted);
   }
+  /* Cards de largura fixa: poucos resultados não esticam até a borda; no
+     celular o card encolhe até caber. */
   .list {
-    --min: 20rem;
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-6);
     margin: 0;
     padding: 0;
     list-style: none;
     > .pf-item {
       display: grid;
+      flex: 0 1 22rem;
     }
   }
   /* Em telas largas a barra fica ao lado e acompanha a rolagem. */

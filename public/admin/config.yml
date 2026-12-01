@@ -95,7 +95,7 @@ collections:
       - { name: updatedDate, label: Updated, widget: datetime, type: date, format: YYYY-MM-DD, required: false }
       - { name: draft, label: Draft, widget: boolean, default: true, hint: 'Drafts are published unlisted: the URL works (noindex), but they stay out of the list, feed and sitemap.' }
       - { name: lang, label: Language, widget: select, options: [en, pt], default: en, hint: 'Language of the text. Posts in pt get an audio narration (npm run narrate).' }
-      - { name: tags, label: Tags, widget: list, field: { name: tag, label: Tag, widget: string }, required: false }
+      - &tags { name: tags, label: Tags, widget: relation, collection: stack, value_field: '{{slug}}', search_fields: [name], display_fields: [name], multiple: true, required: false }
       - { name: series, label: Series, widget: string, required: false, hint: Posts with the same series name link to each other. }
       - { name: seriesPart, label: Part, widget: number, value_type: int, min: 1, required: false, hint: 'Position in the series, starting at 1.' }
       - { name: cover, label: Cover, widget: image, required: false }
@@ -138,16 +138,14 @@ collections:
         fields:
           - { name: pt, label: Português, widget: string }
           - { name: en, label: English, widget: string }
-      # O valor é o índice das chaves general.project.type_N.
-      - name: type
-        label: Tipo
+      - name: mode
+        label: Modalidade
         widget: select
-        default: '1'
+        required: false
         options:
-          - { label: Acadêmico, value: '0' }
-          - { label: Profissional, value: '1' }
-          - { label: Freelancer, value: '2' }
-          - { label: Pessoal, value: '3' }
+          - { label: Presencial, value: onsite }
+          - { label: Híbrido, value: hybrid }
+          - { label: Remoto, value: remote }
       - { name: startDate, label: Ano de início, widget: string, pattern: ['^\d{4}$', 'Use só o ano, com quatro dígitos'] }
       - { name: website, label: Site, widget: string, type: url, required: false }
       - { name: image, label: Imagem, widget: image, required: false }
@@ -157,7 +155,7 @@ collections:
         fields:
           - { name: pt, label: Português, widget: text }
           - { name: en, label: English, widget: text }
-      - { name: stack, label: Tecnologias, widget: list, required: false, hint: 'Use os nomes de src/lib/technologies.js; tecnologia nova entra lá primeiro.' }
+      - *tags  # o mesmo campo dos posts
       - { name: order, label: Ordem, widget: number, value_type: int, default: 0, required: false, hint: 'Desempate entre projetos do mesmo ano: menor aparece antes.' }
       # Só o modo raw: o rich text reescreveria o MDX.
       - name: body
@@ -166,8 +164,9 @@ collections:
         modes: [raw]
         hint: 'Em português, como um post: ## O desafio, ## O que foi feito, ## Meu papel, ## Resultado.'
 
+  # Catálogo único de tags (tecnologias e temas) de projetos e posts.
   - name: stack
-    label: Stack
+    label: Tags
     icon: layers
     folder: src/content/stack
     extension: yaml
@@ -182,14 +181,10 @@ collections:
       groups:
         - { name: group, label: Grupo, field: group }
       default: group
-    thumbnail: logo
-    media_folder: ../../assets/stack/{{filename}}
-    public_folder: ../../assets/stack/{{filename}}
     fields:
       - { name: name, label: Nome, widget: string }
-      - { name: group, label: Grupo, widget: select, default: misc, options: [back, front, database, infra, misc] }
-      - { name: href, label: Link, widget: string, type: url }
-      - { name: logo, label: Logo, widget: image }
+      - { name: group, label: Grupo, widget: select, default: misc, options: [front, back, database, infra, misc, topics] }
+      - { name: icon, label: Ícone, widget: string, hint: 'Nome do Iconify, ex.: logos:docker-icon (https://icon-sets.iconify.design).' }
       - { name: order, label: Ordem, widget: number, value_type: int, default: 0, required: false }
 
   - divider: true
@@ -232,17 +227,18 @@ collections:
           - { name: stack_intro, widget: text, i18n: true }
           - { name: stack_back, widget: string, i18n: true }
           - { name: stack_front, widget: string, i18n: true }
-          - { name: stack_db, widget: string, i18n: true }
+          - { name: stack_database, widget: string, i18n: true }
           - { name: stack_infra, widget: string, i18n: true }
           - { name: stack_misc, widget: string, i18n: true }
+          - { name: stack_topics, widget: string, i18n: true }
           - name: project
             widget: object
             i18n: true
             fields:
-              - { name: type_0, widget: string, i18n: true }
-              - { name: type_1, widget: string, i18n: true }
-              - { name: type_2, widget: string, i18n: true }
-              - { name: type_3, widget: string, i18n: true }
+              - { name: mode, widget: string, i18n: true }
+              - { name: mode_onsite, widget: string, i18n: true }
+              - { name: mode_hybrid, widget: string, i18n: true }
+              - { name: mode_remote, widget: string, i18n: true }
               - { name: back, widget: string, i18n: true }
               - { name: stack, widget: string, i18n: true }
               - { name: repo, widget: string, i18n: true }

@@ -1,5 +1,4 @@
 name: "TailwindCSS"
 group: "front"
-href: "https://tailwindcss.com"
 icon: "logos:tailwindcss-icon"
-order: 7
+order: 10

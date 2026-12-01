@@ -1,0 +1,4 @@
+name: "Kubernetes"
+group: "infra"
+icon: "logos:kubernetes"
+order: 1

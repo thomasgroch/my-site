@@ -1,0 +1,4 @@
+name: "Games"
+group: "topics"
+icon: "mdi:gamepad-variant-outline"
+order: 4

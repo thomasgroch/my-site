@@ -1,5 +1,4 @@
 name: "MacOS"
 group: "misc"
-href: "https://www.apple.com/macos/"
 icon: "logos:macos"
-order: 3
+order: 2

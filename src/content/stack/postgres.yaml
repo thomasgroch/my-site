@@ -1,5 +1,4 @@
 name: "PostgreSQL"
 group: "database"
-href: "https://www.postgresql.org/"
 icon: "logos:postgresql"
-order: 4
+order: 5

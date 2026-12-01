@@ -13,12 +13,11 @@ const group = (name) =>
   entries
     .filter((entry) => entry.data.group === name)
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name))
-    .map((entry) => entry.data)
 
 const groups = [
   { key: 'front', title: t('general.stack_front'), wide: true },
   { key: 'back', title: t('general.stack_back'), wide: true },
-  { key: 'database', title: t('general.stack_db') },
+  { key: 'database', title: t('general.stack_database') },
   { key: 'infra', title: t('general.stack_infra') },
   { key: 'misc', title: t('general.stack_misc') },
 ]
@@ -31,7 +30,7 @@ const intro = t('general.stack_intro')
   {groups.map((g) => (
     <div class="glass cell" data-hover data-wide={g.wide ? '' : undefined}>
       <h3>{g.title}</h3>
-      <StackList stack={group(g.key)} />
+      <StackList stack={group(g.key)} locale={locale} />
     </div>
   ))}
 </div>

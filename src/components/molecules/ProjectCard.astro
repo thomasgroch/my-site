@@ -5,7 +5,7 @@ import { createTranslator, localePath } from '@/i18n'
 // `item` é uma entrada validada da coleção `projects` (src/content.config.js).
 const { item, id, locale = 'pt', eager = false } = Astro.props
 const t = createTranslator(locale)
-const type = t(`general.project.type_${item.type}`)
+const mode = item.mode && t(`general.project.mode_${item.mode}`)
 const page = localePath(locale, `/projetos/${id}`)
 ---
 <article class="project glass" data-hover>
@@ -19,7 +19,7 @@ const page = localePath(locale, `/projetos/${id}`)
     <p class="muted position">{item.position[locale]}</p>
     <p>{item.summary[locale]}</p>
     <p class="cluster foot">
-      <span class="chip">{type}</span>
+      {mode && <span class="chip">{mode}</span>}
       <time datetime={item.startDate}>{item.startDate}</time>
     </p>
   </div>

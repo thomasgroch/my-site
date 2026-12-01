@@ -1,5 +1,4 @@
 name: "MariaDB"
 group: "database"
-href: "https://mariadb.com"
 icon: "logos:mariadb-icon"
-order: 1
+order: 2

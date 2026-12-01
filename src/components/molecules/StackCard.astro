@@ -1,14 +1,17 @@
 ---
-// `item` é uma entrada validada da coleção `stack`. `icon` é um nome do
-// Iconify (https://icon-sets.iconify.design), ex.: "logos:docker-icon".
-const { item } = Astro.props
+import { localePath } from '@/i18n'
+
+// `item` é uma entrada da coleção `stack`; leva à página da tag. `icon` é um
+// nome do Iconify (https://icon-sets.iconify.design), ex.: "logos:docker-icon".
+const { item, locale } = Astro.props
+const { name, icon } = item.data
 ---
 <li class="tool">
-  <a href={item.href} target="_blank" rel="noopener noreferrer">
+  <a href={localePath(locale, `/projetos/stack/${item.id}`)}>
     <span class="logo">
-      <img src={`https://api.iconify.design/${item.icon.replace(':', '/')}.svg`} alt="" width={64} height={64} />
+      <img src={`https://api.iconify.design/${icon.replace(':', '/')}.svg`} alt="" width={64} height={64} />
     </span>
-    <span class="name">{item.name}</span>
+    <span class="name">{name}</span>
   </a>
 </li>
 

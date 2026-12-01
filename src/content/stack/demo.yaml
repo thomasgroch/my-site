@@ -1,0 +1,4 @@
+name: "Demo"
+group: "topics"
+icon: "mdi:play-box-outline"
+order: 3

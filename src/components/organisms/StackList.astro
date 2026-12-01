@@ -1,9 +1,9 @@
 ---
 import StackCard from '@/components/molecules/StackCard.astro'
-const { stack = [] } = Astro.props
+const { stack = [], locale } = Astro.props
 ---
 <ul class="cluster logos">
-  {stack.map((item) => <StackCard item={item} />)}
+  {stack.map((item) => <StackCard item={item} locale={locale} />)}
 </ul>
 
 <style>

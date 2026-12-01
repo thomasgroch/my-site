@@ -1,5 +1,4 @@
 name: "Git"
-group: "misc"
-href: "https://git-scm.com/"
+group: "infra"
 icon: "logos:git-icon"
-order: 1
+order: 9

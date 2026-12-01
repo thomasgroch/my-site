@@ -1,5 +1,4 @@
 name: "Lambda"
 group: "back"
-href: "https://aws.amazon.com/lambda/"
 icon: "logos:aws-lambda"
-order: 8
+order: 9

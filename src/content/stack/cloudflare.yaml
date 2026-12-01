@@ -1,5 +1,4 @@
 name: "Cloudflare"
 group: "infra"
-href: "https://www.cloudflare.com/"
 icon: "logos:cloudflare-icon"
-order: 1
+order: 5

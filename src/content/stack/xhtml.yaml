@@ -1,5 +1,4 @@
 name: "XHTML"
 group: "front"
-href: "https://www.w3.org/TR/xhtml1/"
 icon: "logos:html-5"
-order: 0
+order: 1

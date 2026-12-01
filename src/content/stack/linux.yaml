@@ -1,5 +1,4 @@
 name: "Linux"
-group: "misc"
-href: "https://www.linux.org/"
+group: "infra"
 icon: "logos:linux-tux"
-order: 2
+order: 8

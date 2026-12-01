@@ -1,5 +1,4 @@
 name: "Vite"
 group: "front"
-href: "https://vite.dev"
 icon: "logos:vitejs"
-order: 6
+order: 9

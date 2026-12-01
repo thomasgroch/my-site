@@ -1,5 +1,4 @@
 name: "MongoDB"
 group: "database"
-href: "https://www.mongodb.com/"
 icon: "logos:mongodb-icon"
-order: 2
+order: 3

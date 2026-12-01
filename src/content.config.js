@@ -9,10 +9,9 @@
 // - Texto que o visitante lê vem nos dois idiomas, { pt, en }, sempre.
 // - Imagem fica em src/assets/<coleção>/<entrada>/<campo>.<ext>, o caminho
 //   que o painel grava.
-import { defineCollection } from 'astro:content'
+import { defineCollection, reference } from 'astro:content'
 import { file, glob } from 'astro/loaders'
 import { z } from 'astro/zod'
-import { canonicalTech } from './lib/technologies.js'
 
 // Campo vazio pode chegar como '' ou null. Os dois contam como ausente.
 const blank = (value) => (value === '' || value === null ? undefined : value)
@@ -22,6 +21,8 @@ const text = z.string().trim().min(1)
 const url = z.string().url()
 const translated = z.object({ pt: text, en: text })
 const order = z.preprocess(blank, z.number().int().default(0))
+// Ids da coleção `stack`; id inexistente derruba o build. Iguais em projetos e posts.
+const tags = z.array(reference('stack')).default([]).transform((refs) => [...new Set(refs.map((ref) => ref.id))])
 
 const projects = defineCollection({
   // Cada projeto é um post: metadados no frontmatter e o estudo de caso, em
@@ -32,39 +33,28 @@ const projects = defineCollection({
     z.object({
       company: text,
       position: translated,
-      // Índice das chaves general.project.type_N. O seletor do painel grava texto.
-      type: z.coerce.number().int().min(0).max(3),
+      // Chave general.project.mode_<valor>; também vira filtro na home.
+      mode: optional(z.enum(['onsite', 'hybrid', 'remote'])),
       startDate: z.string().regex(/^\d{4}$/, 'use só o ano, com quatro dígitos'),
       website: optional(url),
       image: z.preprocess(blank, image().optional()),
       summary: translated,
-      // Grafias diferentes viram o nome do catálogo (src/lib/technologies.js);
-      // nome fora do catálogo derruba o build.
-      stack: z.preprocess(
-        blank,
-        z
-          .array(
-            text.transform((name, ctx) => {
-              const canonical = canonicalTech(name)
-              if (!canonical) ctx.addIssue({ code: 'custom', message: `"${name}" não está em src/lib/technologies.js` })
-              return canonical ?? name
-            })
-          )
-          .transform((names) => [...new Set(names)])
-          .optional()
-      ),
+      tags,
       // Desempate entre projetos do mesmo ano: menor aparece antes.
       order,
     }),
 })
 
+// Catálogo único de tags: tecnologias e temas. Projetos (`stack`) e posts
+// (`tags`) apontam para ele, e é por ele que um se relaciona com o outro. A
+// página /stack mostra as tecnologias; o filtro, as que algum projeto usa. Grupos na ordem em que aparecem.
+export const STACK_GROUPS = ['front', 'back', 'database', 'infra', 'misc', 'topics']
 const stack = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/stack' }),
   schema: () =>
     z.object({
       name: text,
-      group: z.enum(['back', 'front', 'database', 'infra', 'misc']),
-      href: url,
+      group: z.enum(STACK_GROUPS),
       icon: z.string(),
       order,
     }),
@@ -123,7 +113,7 @@ const blog = defineCollection({
       // Idioma do texto. Decide a voz da narração (scripts/narrate.mjs); por
       // ora só `pt` tem voz.
       lang: z.enum(['en', 'pt']).default('en'),
-      tags: z.array(text).default([]),
+      tags,
       // Série: posts com o mesmo `series` ganham navegação entre si, na ordem
       // de `seriesPart` (ver seriesOf em src/lib/blog.js).
       series: optional(text),

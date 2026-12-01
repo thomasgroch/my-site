@@ -1,0 +1,4 @@
+name: "CI/CD"
+group: "infra"
+icon: "mdi:sync"
+order: 4
