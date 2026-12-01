@@ -14,6 +14,7 @@ beforeEach(() => {
   vi.unstubAllEnvs()
   vi.stubEnv('RESEND_API_KEY', 'test-key')
   vi.stubEnv('TURNSTILE_SECRET_KEY', '')
+  vi.stubEnv('CONTEXT', '')
   globalThis.fetch = vi.fn(async () => new Response('{"id":"<x@example.test>"}', { status: 200 }))
 })
 
