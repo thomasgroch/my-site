@@ -20,7 +20,8 @@ export default async function handler(request) {
     return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } })
   }
 
-  const form = await request.formData()
+  const form = await request.formData().catch(() => null)
+  if (!form) return new Response('Bad Request', { status: 400 })
   const line = (name) => String(form.get(name) ?? '').replace(/\s+/g, ' ').trim()
   const locale = CONTACT_LOCALES.includes(line('locale')) ? line('locale') : 'pt'
   const messages = contactMessages[locale]
@@ -63,10 +64,10 @@ export default async function handler(request) {
   return success()
 }
 
-// Sem segredo (dev, testes) não há verificação. Falha da Cloudflare recusa o envio.
+// Sem segredo (dev, testes) não há verificação; em produção, recusa. Falha da Cloudflare recusa o envio.
 async function humanVerified(token, request) {
   const secret = process.env.TURNSTILE_SECRET_KEY
-  if (!secret) return true
+  if (!secret) return process.env.CONTEXT !== 'production'
   if (!token) return false
   const body = new URLSearchParams({ secret, response: String(token) })
   const ip = request.headers.get('x-nf-client-connection-ip')
@@ -84,7 +85,9 @@ async function sendMail(fields) {
   const { RESEND_API_KEY, RESEND_FROM = 'Thomas Dev <contact@thomasdev.xyz>' } = process.env
 
   // Sem chave (dev, testes, preview sem env): registra e segue como sucesso.
+  // Em produção isso perderia mensagens em silêncio, então vira erro.
   if (!RESEND_API_KEY) {
+    if (process.env.CONTEXT === 'production') throw new Error('RESEND_API_KEY ausente')
     console.log('[contact] RESEND_API_KEY ausente; e-mail não enviado:', fields.subject)
     return
   }

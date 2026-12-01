@@ -16,7 +16,7 @@ export default async function handler(request) {
   if (!validSignature(request.headers, body)) return new Response('Unauthorized', { status: 401 })
 
   const event = JSON.parse(body)
-  if (event.type !== 'email.received') return new Response(null, { status: 204 })
+  if (event.type !== 'email.received' || !event.data?.email_id) return new Response(null, { status: 204 })
 
   try {
     await forward(event.data.email_id)

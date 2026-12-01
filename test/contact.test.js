@@ -138,4 +138,26 @@ describe('função de contato', () => {
     expect(res.status).toBe(200)
     expect(fetch).not.toHaveBeenCalled()
   })
+
+  it('em produção, sem chave do Resend responde erro', async () => {
+    vi.stubEnv('CONTEXT', 'production')
+    vi.stubEnv('RESEND_API_KEY', '')
+    vi.stubEnv('TURNSTILE_SECRET_KEY', 'segredo')
+    fetch.mockResolvedValueOnce(new Response('{"success":true}'))
+    const res = await post({ ...valid, 'cf-turnstile-response': 'ok' })
+    expect(res.status).toBe(502)
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('em produção, sem segredo do Turnstile recusa', async () => {
+    vi.stubEnv('CONTEXT', 'production')
+    const res = await post(valid)
+    expect(res.status).toBe(403)
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('corpo que não é formulário vira 400', async () => {
+    const res = await handler(new Request('http://localhost/api/contact', { method: 'POST', body: '{}', headers: { 'Content-Type': 'application/json' } }))
+    expect(res.status).toBe(400)
+  })
 })
