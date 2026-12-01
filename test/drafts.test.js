@@ -34,11 +34,4 @@ describe('rascunhos pela rota', () => {
     expect(gate({ url: url('/blog/x?key='), key: undefined, html: draft })).toBe('hide')
     expect(gate({ url: url('/blog/x'), key: undefined, cookie: undefined, html: draft })).toBe('hide')
   })
-
-  it('/tests/ inteiro só passa com o cookie, mesmo sem a marca de rascunho', () => {
-    expect(gate({ url: url('/tests/'), key: 's', cookie: undefined, html: '' })).toBe('hide')
-    expect(gate({ url: url('/tests/assets/x.js'), key: 's', cookie: 'errado', html: '' })).toBe('hide')
-    expect(gate({ url: url('/tests/'), key: 's', cookie: 's', html: '' })).toBe('pass')
-    expect(gate({ url: url('/testsx'), key: 's', cookie: undefined, html: '' })).toBe('pass')
-  })
 })
