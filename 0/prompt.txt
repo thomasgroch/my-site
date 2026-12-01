@@ -1,0 +1,86 @@
+quero que compare quais tecnologias então no "filtro por stack" mas não estão nessa listagem de "stack".
+
+---
+
+1. add
+2. faça ser React e add na stack tambem.
+3. add
+4. remova a tag, deixe como php
+5. add
+6. add
+7. add
+8. add
+9. add
+10. remova
+11. add
+12. add
+13. troque para "QA Automation" e add
+14. deletei o projeto thomasgroch/infrastructure-as-code, delete do site tambem.
+
+coloque GraphQL como database na stack tambem.
+Linux e Git como infra na stack.
+Cloudflare normalize para só Cloudflare.
+
+gostaria que os filtros/stacks/tags fosse uma coisa só. (tags do blog)
+Qualquer dúvida me pergunte.
+
+---
+
+1. Não quero armazenar Profissional/Pessoal. Só remova isso completamente.
+2. Quero mostrar/filtrar por Presencial/hibrido/presencial.
+3. quero remover alguns projetos: [SaaS Subscription Simulator](http://localhost:3000/projetos/sss), OmniRoute (GitOps),Rick and Morty GraphQL.
+4. ajuste o css do botão "ver no GitHub ↗" das páginas dos projetos colocando um padding top.
+
+commit e push de tudo.
+
+---
+
+Não seria uma questão de restrição, seria mais uma questão de normalização da estrutura.
+Não quero repetir a estrutura/dados entre filtros/stacks/tags, tecnicamente são as mesmas coisas.
+as categorias de tags tambem seriam como os grupos/categorias de stacks/filtros, são os mesmos(frontend/Infraestrutura/etc).
+
+pois quero relacionar os projetos com os posts do blog pelas stacks que o projeto tem. Faz sentido? Confirme comigo o entendimento antes de refatorar. (Tente falar resumidamente com o menor número de palavras possíveis e use emojis para facilitar a leitura.)
+
+---
+
+A) Entram no catálogo. Considere que o Astro já tem uma certa convenção e funcionamento de um sistema de tags. Quero fácil manutenção futura e seguir uma convenção para ter o menor número de linhas de código possível.
+Qualquer dúvida me pergunte.
+
+---
+
+1. os links nas stacks deve levar para /projetos/stack/... e não para o link externo.
+2. a forma que projetos e posts funcionam é bem similar, garanta que estamos com uma estrutura única que trata ambos da mesma forma tirando o maximo de proveito das convensões do Astro e organização de sistema de arquivos.
+3. garanta que todo impacto da mudança se reflita corretamente na area adminstrativa simplificando o funcionamento. /public/admin/config.yml
+
+---
+
+tem algum problema ainda
+
+<pasted_content id="c6cb">
+[front] 18:46:23 [ERROR] TypeError: Cannot read properties of undefined (reading 'group')
+[front]     at eval (/Volumes/life/code/pro/my-site/src/components/organisms/ProjectBrowser.astro:36:1)
+[front]     at Array.filter (<anonymous>)
+[front]     at eval (/Volumes/life/code/pro/my-site/src/components/organisms/ProjectBrowser.astro:36:1)
+[front]     at Array.map (<anonymous>)
+[front]     at eval (/Volumes/life/code/pro/my-site/src/components/organisms/ProjectBrowser.astro:33:1)
+[front] 18:46:23 [ERROR] Cannot read properties of undefined (reading 'group')
+[front]   Stack trace:
+[front]     at /Volumes/life/code/pro/my-site/src/components/organisms/ProjectBrowser.astro:36:1
+[front]     [...] See full stack trace in the browser, or rerun with --verbose.
+</pasted_content id="c6cb">
+
+---
+
+Revise a listagem de projetos: os cards não devem ocupar toda a largura disponível quando houver poucos resultados. Utilize Flexbox para garantir larguras consistentes, limites adequados e responsividade. Simplifique e organize o código, priorizando clareza e boas práticas.
+
+---
+
+1. "Infrastructure as Code" é um projeto que quero que remova completamente.
+2. Faça a comparação inversa (o que está na stack e não está no filtro). Ela tem muitos itens porque o filtro só lista o que algum projeto. Retorne de forma enumerada e com sua sugestão para alimentar os projetos de mais informação/associações.
+
+Qualquer dúvida me pergunte.
+
+---
+
+Na dúvida associe, eu removo depois o que precisar. Aquilo que "precisa de projeto novo" crie um arquivo future-stack.md com uma lista simples de todas essas stack que eu poderia demonstrar no meu próximo projeto e não associe.
+e faça commit e push
