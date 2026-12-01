@@ -1,0 +1,58 @@
+Faça push de tudo. mescle tudo para main.
+
+1. Na página do blog eu quero um ícone no lugar do texto "RSS feed". E padding correto em cada item da lista de posts.
+2. Em "Projects" quero Adicionar uma pesquisa centralizada no topo, no input deve ter autocomplete de tecnologias e sempre ter sugestões.
+3. Quero remover "Past stack" em pró de te que a seção "Stack" ja representa o passado e o presente, distribua as tecnologias e normalize visualmente. Quero as mais horizontal e menos vertical, deixe uma estrutura padronizada e responsiva. Outra coisa, prefiro "Frontend" invez de "Front-end", backend tambem.
+4. Os campos opcionais do formulário não precisam estar visíveis até que o campo email esteja preenchido. Widget de captcha da cloudflare não funciona localhost, faça funcionar ou desative quando NODE_ENV não for possivel.
+5. remova o language switcher no footer da página e volte com o rodapé que tem as informações tecnicas que tinha antes.
+
+faça push de tudo para main.
+
+---
+
+Os títulos das seções podem estar centralizados.
+O espaço vertical é muito importante, procure normalizar e padronizar.
+Na página do Blog o icone pode estar no final da lista alinhado a direita linha.
+a lista de recomendações no input deve recomendar no maximo 4 itens por vez. E deve ser mais bonita tambem, ser uma extensão visual do input. Para não parecer algo a parte.
+
+---
+
+da para ver que estou tendo um menu de sugestão duplicado?
+
+---
+
+faça push de tudo.
+eu gosto da largura do site. Mas algumas seções (projects, stack) poderiam se beneficiar de maior largura. Poderia fazer responsivo, considerando ultra wide screens o site?
+
+---
+
+"role_profile": "Desenvolvedor web",
+acho q isso está muito repetitivo, "Desenvolvedor web · Web Developer". Agora, eu sou um desenvolvedor agêntico ou algo assim.
+
+Poderia corrigir isso?
+
+---
+
+não não, gosto de ter "web developer" como tinha antes, para denotar q minha expecialidade web. Desenvolvedor de software agêntico acho que é melhor que "Desenvolvedor agêntico"
+
+---
+
+tem alguma branch que não foi mesclada para main e poderia? quero meclar tudo e manter só a main
+
+---
+
+Poderia melhor diagramar as elementos do seção de stack? Qualquer dúvida me pergunte.
+
+---
+
+verifique porque o deploy no netlify não está atualizado embora esteja fazendo deploy da main.
+
+---
+
+<task-notification>
+<task-id>b0weh8o8h</task-id>
+<tool-use-id>toolu_01TdLT2KhrvET9JW6QT4X2XF</tool-use-id>
+<output-file>/private/tmp/claude-501/-Volumes-life-code-pro-my-site/3aed7dba-60ef-4fc0-a243-4218866c3a70/tasks/b0weh8o8h.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for the Netlify production deploy" completed (exit code 0)</summary>
+</task-notification>
