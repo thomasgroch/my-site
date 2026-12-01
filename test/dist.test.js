@@ -198,7 +198,7 @@ describe('página única', () => {
 
   it('o menu leva às URLs das seções', () => {
     const hrefs = [...page('/en/index.html').querySelectorAll('#main-nav a[data-section]')].map((a) => a.getAttribute('href'))
-    expect(hrefs).toEqual(['/en/projetos', '/en/sobre', '/en/stack', '/en/contato'])
+    expect(hrefs).toEqual(['/en/sobre', '/en/projetos', '/en/stack', '/en/contato'])
   })
 
   it('não sobrou nada do tema de terminal', () => {
