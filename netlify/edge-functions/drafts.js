@@ -1,5 +1,6 @@
 /* global Netlify */
-// Rascunhos do blog só abrem com o cookie `draft`. Roda em /blog/* (ver
+// Rascunhos do blog e o relatório de testes (/tests/) só abrem com o cookie
+// `draft`. Roda em /blog/* e /tests/* (ver
 // netlify.toml). A página de rascunho é reconhecida pela marca que o Layout
 // põe nela, <meta name="robots" content="noindex">; posts publicados passam
 // direto, sem ler o corpo mais de uma vez. Com o cookie, /blog/ vira a lista
@@ -22,6 +23,8 @@ const YEAR = 60 * 60 * 24 * 365
 export function gate({ url, cookie, key, html }) {
   if (key && url.searchParams.get('key') === key) return 'login'
   const authed = Boolean(key) && cookie === key
+  // /tests/ (relatório do Vitest) é privado por inteiro, inclusive os assets.
+  if (/^\/tests(\/|$)/.test(url.pathname)) return authed ? 'pass' : 'hide'
   if (authed && /^\/blog\/?$/.test(url.pathname)) return 'drafts'
   if (!html.includes(MARK)) return 'pass'
   return authed ? 'pass' : 'hide'
@@ -32,6 +35,7 @@ export default async (request, context) => {
   const url = new URL(request.url)
   const cookie = context.cookies.get(COOKIE)
   const first = gate({ url, key, cookie, html: '' })
+  if (first === 'hide') return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } })
   if (first === 'drafts') return context.rewrite('/blog/drafts/')
   if (first === 'login') {
     url.searchParams.delete('key')

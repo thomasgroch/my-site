@@ -24,6 +24,15 @@
   path = "/blog/*"
   function = "drafts"
 
+# Relatório do Vitest, gerado pelo `verify` dentro de dist/tests/.
+[[edge_functions]]
+  path = "/tests"
+  function = "drafts"
+
+[[edge_functions]]
+  path = "/tests/*"
+  function = "drafts"
+
 [dev]
   command = "npm run dev:front"
   targetPort = 3000
