@@ -1,4 +1,4 @@
-name: "Postgres"
+name: "PostgreSQL"
 group: "database"
 href: "https://www.postgresql.org/"
 logo: "../../assets/stack/postgres/logo.webp"
