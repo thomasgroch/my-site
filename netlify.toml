@@ -4,10 +4,6 @@
   # orçamento de peso. Qualquer um que falhe cancela a publicação, então o
   # deploy anterior continua no ar.
   command = "npm run verify"
-  # Não gasta build quando o commit só mexe em documentação. O "." é
-  # obrigatório: só com exclusões o pathspec não casa nada e todo build seria
-  # cancelado como "sem mudança".
-  ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!docs' ':!*.md'"
 
 [build.environment]
   # Astro 7 exige Node 22.12+.
