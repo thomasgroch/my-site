@@ -1,0 +1,46 @@
+porque /Volumes/life/code/pro/my-site/src/content/stack ainda aponta para "../../assets/" se eu pedi para usar somente [simpleicons](https://simpleicons.org/) ? (responda resumidamente)
+
+---
+
+/ponytail:ponytail ultra
+
+---
+
+Sim, migrar. Ror é ruby on rails. Garanta que tenha o código mais simples e com menor numero de linhas/arquivos. facil manutenção futura.
+
+---
+
+me retorne uma lista enumerada simples de todos icones que preciso revisar. (Vou pesquisar manualmente e substiuir ou remover)
+
+---
+
+bedrock, nobackend pode remover.  Mas os outros deveriam ter, acho q seria bom ter outro site alem do simpleicons para cobrir mais casos. Preciso listar tecnologias populares de IaaS / PaaS / FaaS ainda. quero organizar melhor isso, está um pouco desatualizado. Eu uso cloudflare.
+
+---
+
+Cloudflare e Workers
+
+---
+
+remova:
+
+* [Axios](https://axios-http.com/docs/intro/)
+* [Vue Router](https://router.vuejs.org/)
+* [Playwright](https://playwright.dev/)
+* jquery
+
+
+adicione
+sqllite
+nextjs
+vinext
+rush
+[Zig](https://en.wikipedia.org/wiki/Zig_%28programming_language%29)
+
+---
+
+arrume [Rust](https://rust-lang.org/) 
+adicione xhtml
+coloque linguagens primeiro e frameworks/ferramentas depois em cada categoria.
+Remova "Workers".
+faça commit e push
