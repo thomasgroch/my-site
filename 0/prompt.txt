@@ -1,0 +1,22 @@
+refatore a parte /stack para usar icones do simpleicons inves de imagens nos assets.
+<img src="https://cdn.simpleicons.org/github" />
+
+---
+
+procure os icones no simpleicons com termos parecidos. não é possivel que postgres não tenha icone. garanta que todos icones funcionam e faça push se conseguir 100%
+
+---
+
+Eu quero que você remova o contador, o número que tem a cada grupo na parte de "stack".
+
+---
+
+Eu quero que você remova o contador, o número que tem a cada grupo na parte de "stack" ao lado de "Frontend", "Backend" etc.
+
+---
+
+faça commit e push de toda alterações para main
+
+---
+
+faça commit e push
