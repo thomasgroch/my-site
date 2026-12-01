@@ -27,11 +27,6 @@
   "stack_db": "Databases",
   "stack_infra": "Infra",
   "stack_misc": "Tools",
-  "stack_desc_back": "I am familiar with templates engines used in backend frameworks.",
-  "stack_desc_front": "I design modern and resilient interfaces for web applications. I work meticulously to design components that are optimized for reuse, compatibility and lightness resulting in a solid interface that reacts in real time to every system state.",
-  "stack_desc_db": "I have analytical and operational knowledge of database.",
-  "stack_desc_infra": "I can orchestrate the basic settings to make an application available with these tools.",
-  "stack_desc_misc": "You can see above knowledge adjacent to the front-end field. Many of them were acquired by getting involved with the entire application stack, this helps me understand how people on the team connect.",
   "project": {
     "type_0": "Academic",
     "type_1": "Professional",
@@ -58,7 +53,6 @@
   "footer_source": "source code",
   "meta_description_about": "Who Thomas Dev is: an independent web developer in Curitiba, with experience in software, infrastructure and project management.",
   "about": {
-    "subtitle": "Independent agentic software developer · Curitiba",
     "text": "Hi, I'm Thomas. I'm an independent web developer based in Curitiba. My curiosity about technology started early: I spent my childhood taking computers apart, built my first PC before I was 10 and, not long after, started building for the web. I never stopped.\nI have worked across hardware, infrastructure and software, and as a project manager and systems analyst on projects in Santa Catarina, São Paulo, Rio de Janeiro and abroad, for brands such as Sephora, Reserva and Hero99. Software is where I feel at home.\nI have always been interested in open source. I like learning from other people and helping them solve problems, with objectivity and a bit of fun. I believe in a free web where everyone can experiment, learn and create, and in greener, more sustainable technology. To me, a good site loads fast and solves the problem.\nIn my free time I play video games, watch movies and series, read and listen to a lot of music. If you want to talk about Vue, Laravel, Linux or anything along those lines, feel free to get in touch.",
     "timeline_title": "History",
     "timeline": "2000 | First steps in web development, in the days of plain HTML and CGI\n2002 | First version of my personal site\n2009–2018 | Projects as a developer, systems analyst and IT project manager, in Santa Catarina, São Paulo, Rio de Janeiro and for other countries\n2019+ | Personal open source projects with Rust, TypeScript, Ansible and GitOps\nToday | Independent agentic software developer, in Curitiba",

@@ -14,7 +14,6 @@ const lists = [
 ]
 ---
 <h2 class="gradient">{t('general.nav_about')}</h2>
-<p class="lead">{t('general.about.subtitle')}</p>
 
 <div class="glass text stack">
   {lines.map((line) => (line.startsWith('## ') ? <h3>{line.slice(3)}</h3> : <p>{line}</p>))}

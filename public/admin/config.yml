@@ -235,11 +235,6 @@ collections:
           - { name: stack_db, widget: string, i18n: true }
           - { name: stack_infra, widget: string, i18n: true }
           - { name: stack_misc, widget: string, i18n: true }
-          - { name: stack_desc_back, widget: string, i18n: true, required: false }
-          - { name: stack_desc_front, widget: text, i18n: true }
-          - { name: stack_desc_db, widget: string, i18n: true, required: false }
-          - { name: stack_desc_infra, widget: text, i18n: true }
-          - { name: stack_desc_misc, widget: text, i18n: true }
           - name: project
             widget: object
             i18n: true
@@ -271,7 +266,6 @@ collections:
             widget: object
             i18n: true
             fields:
-              - { name: subtitle, widget: string, i18n: true }
               - { name: text, widget: text, i18n: true, hint: 'Um parágrafo por linha. Uma linha começando com "## " vira o título de uma seção.' }
               - { name: timeline_title, widget: string, i18n: true }
               - { name: timeline, widget: text, i18n: true, hint: 'Uma linha por item: quando | o quê' }

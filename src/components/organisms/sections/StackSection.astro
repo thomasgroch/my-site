@@ -3,7 +3,8 @@ import StackList from '@/components/organisms/StackList.astro'
 import { getCollection } from 'astro:content'
 import { createTranslator } from '@/i18n'
 
-// Stack: uma faixa de vidro por área, título à esquerda e logos em linha.
+// Stack em bento grid: Frontend e Backend em cards largos, as outras áreas em
+// cards menores na linha de baixo. Cada card só tem o título e os logos.
 const { locale } = Astro.props
 const t = createTranslator(locale)
 
@@ -15,53 +16,67 @@ const group = (name) =>
     .map((entry) => entry.data)
 
 const groups = [
-  { key: 'front', title: t('general.stack_front'), description: t('general.stack_desc_front') },
-  { key: 'back', title: t('general.stack_back'), description: t('general.stack_desc_back') },
-  { key: 'database', title: t('general.stack_db'), description: t('general.stack_desc_db') },
-  { key: 'infra', title: t('general.stack_infra'), description: t('general.stack_desc_infra') },
-  { key: 'misc', title: t('general.stack_misc'), description: t('general.stack_desc_misc') },
+  { key: 'front', title: t('general.stack_front'), wide: true },
+  { key: 'back', title: t('general.stack_back'), wide: true },
+  { key: 'database', title: t('general.stack_db') },
+  { key: 'infra', title: t('general.stack_infra') },
+  { key: 'misc', title: t('general.stack_misc') },
 ]
 const intro = t('general.stack_intro')
 ---
 <h2 class="gradient">{t('general.nav_stack')}</h2>
 {intro && <p class="lead">{intro}</p>}
 
-<div class="rows">
+<div class="bento">
   {groups.map((g) => (
-    <div class="glass row" data-hover>
-      <div class="head">
-        <h3>{g.title}</h3>
-        {g.description && <p class="muted">{g.description}</p>}
-      </div>
+    <div class="glass cell" data-hover data-wide={g.wide ? '' : undefined}>
+      <h3>{g.title} <span class="n">{group(g.key).length}</span></h3>
       <StackList stack={group(g.key)} />
     </div>
   ))}
 </div>
 
 <style>
-  .rows {
+  /* 1 coluna no celular, 2 no tablet, 6 frações na tela larga: os largos
+     ocupam 3 (metade) e os menores 2 (um terço). */
+  .bento {
     display: grid;
     gap: var(--space-5);
   }
-  .row {
+  .cell {
     display: grid;
+    align-content: start;
     gap: var(--space-4);
     padding: var(--space-5);
   }
-  .head p {
-    margin-block-start: var(--space-2);
+  h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .n {
+    font-family: var(--font-mono);
     font-size: var(--text-xs);
-    line-height: 1.5;
+    font-weight: 400;
+    color: var(--color-text-muted);
   }
-  .note {
-    margin-block-start: var(--space-5);
-    text-align: center;
+  @media (min-width: 40em) {
+    .bento {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .cell[data-wide] {
+      grid-column: span 2;
+    }
   }
-  @media (min-width: 52em) {
-    .row {
-      grid-template-columns: 16rem 1fr;
-      align-items: center;
-      gap: var(--space-6);
+  @media (min-width: 64em) {
+    .bento {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .cell {
+      grid-column: span 2;
+    }
+    .cell[data-wide] {
+      grid-column: span 3;
     }
   }
 </style>
