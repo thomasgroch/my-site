@@ -1,0 +1,493 @@
+The Netlify deploy errored, with the following guidance provided:
+
+The build fails because 6 unit tests in `test/contact.test.js` are failing. The common theme across all failures is that the contact form handler is returning **403** responses where the tests expect 200, 502, or a redirect — and the error message in [line 314-317](#L314-L317) reveals the cause:
+
+```
+I could not confirm you are human. Please try again.
+```
+
+This means **Cloudflare Turnstile validation is rejecting requests** during the test run. The contact handler is checking the Turnstile token even in test scenarios where it shouldn't be enforced (or the mock/secret isn't set up correctly), causing all submissions to fail with a 403 before reaching the Resend logic.
+
+The failures are:
+
+- [Line 286](#L286): `expected 403 to be 200` — Turnstile blocking a valid submission
+- [Line 300](#L300): `Cannot read properties of undefined` — `fetch` was never called because Turnstile rejected first
+- [Line 310-316](#L310-L316): Response contains Turnstile error instead of success message
+- [Line 327](#L327): Redirect goes to `#erro` instead of `#enviado` — same root cause
+- [Line 339](#L339): `expected 403 to be 502` — Turnstile rejects before Resend is even reached
+- [Line 353](#L353): `expected 403 to be 200` — same
+
+**Solution:**
+
+The tests need the Turnstile secret to be set to the [Cloudflare test secret](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) (`1x0000000000000000000000000000000AA`) so that validation always passes in CI. Set this environment variable in your Netlify site settings or in a `.env.test` / vitest setup file:
+
+```bash
+TURNSTILE_SECRET=REDACTED
+```
+
+You can add this to your Netlify build environment variables under **Site configuration → Environment variables**, or configure it in a vitest setup file so it's only applied during `test:unit`. For example, in your `vitest.config.*`:
+
+```js
+export default defineConfig({
+  test: {
+    env: {
+      TURNSTILE_SECRET: '1x0000000000000000000000000000000AA',
+    },
+  },
+})
+```
+
+This will allow Turnstile verification to pass during unit tests without disabling the check in production.
+
+The relevant error logs are:
+
+Line 242: 16:41:40   ▶ /_astro/image.BT5U1VNP_ZmaDAY.webp (reused cache entry) (+1ms) (19/19)
+Line 243: 16:41:40 ✓ Completed in 7ms.
+Line 244: 
+Line 245: 16:41:40 [build] ✓ Completed in 4.91s.
+Line 246: 16:41:40 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+Line 247: 16:41:40 [build] 109 page(s) built in 5.83s
+Line 248: 16:41:40 [build] Complete!
+Line 249: > my-site@2.0.0 test:unit
+Line 250: > vitest run
+Line 251:  RUN  v5.0.5 /opt/build/repo
+Line 252:  ❯ test/contact.test.js (20 tests | 6 failed) 66ms
+Line 253:    ❯ função de contato (20)
+Line 254:      ✓ só aceita POST 23ms
+Line 255:      ✓ exige nome, e-mail e mensagem 4ms
+Line 256:      ✓ valida o formato do e-mail 2ms
+Line 257:      ✓ honeypot preenchido finge sucesso e não envia nada 3ms
+Line 258:      × envia só a notificação pelo Resend e devolve a caixa de sucesso 10ms
+Line 259:      ✓ nunca envia e-mail ao endereço digitado 1ms
+Line 260:      ✓ recusa campo acima do tamanho máximo 1ms
+Line 261:      ✓ declara rota própria com limite por IP 0ms
+Line 262:      ✓ com Turnstile ativo, recusa envio sem token 1ms
+Line 267:      × sem htmx redireciona de volta com a âncora de sucesso 2ms
+Line 268:      ✓ sem htmx redireciona com a âncora de erro quando falta campo 1ms
+Line 269:      × falha do Resend vira 502 com mensagem amigável 2ms
+Line 270:      × sem chave do Resend responde sucesso sem chamar a API 4ms
+Line 271:      ✓ em produção, sem chave do Resend responde erro 1ms
+Line 272:      ✓ em produção, sem segredo do Turnstile recusa 1ms
+Line 273:      ✓ corpo que não é formulário vira 400 0ms
+Line 274:  ✓ test/dist.test.js (30 tests) 162ms
+Line 275:  ✓ test/inbound.test.js (6 tests) 42ms
+Line 276:  ✓ test/narration.test.js (11 tests) 9ms
+Line 277: Failed during stage 'building site': Build script returned non-zero exit code: 2
+Line 278:  ✓ test/blog.test.js (11 tests) 25ms
+Line 279:  ✓ test/i18n.test.js (13 tests) 8ms
+Line 280:  ✓ test/learner.test.js (5 tests) 10ms
+Line 281:  ✓ test/drafts.test.js (5 tests) 4ms
+Line 282:  ✓ test/admin.test.js (5 tests) 4ms
+Line 283:  ✓ test/lib.test.js (5 tests) 3ms
+Line 284: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+Line 285:  FAIL  test/contact.test.js > função de contato > envia só a notificação pelo Resend e devo
+Line 286: AssertionError: expected 403 to be 200 // Object.is equality
+Line 287: - Expected
+Line 288: + Received
+Line 289: - 200
+Line 290: + 403
+Line 291:  ❯ test/contact.test.js:47:24
+Line 292:      45|   it('envia só a notificação pelo Resend e devolve a caixa de sucesso'…
+Line 293:      46|     const res = await post(valid)
+Line 294:      47|     expect(res.status).toBe(200)
+Line 295:        |                        ^
+Line 296:      48|     expect(res.headers.get('HX-Retarget')).toBe('#contact-form')
+Line 297:      49|     expect(res.headers.get('HX-Reswap')).toBe('outerHTML')
+Line 298: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+Line 299:  FAIL  test/contact.test.js > função de contato > escapa HTML vindo do formulário
+Line 300: TypeError: Cannot read properties of undefined (reading '1')
+Line 301:  ❯ test/contact.test.js:104:50
+Line 302:     102|   it('escapa HTML vindo do formulário', async () => {
+Line 303:     103|     await post({ ...valid, nome: '<b>x</b>', mensagem: '<script>alert(…
+Line 304:     104|     const notify = JSON.parse(fetch.mock.calls[0][1].body).html
+Line 305:        |                                                  ^
+Line 306:     105|     expect(notify).not.toContain('<script>')
+Line 307:     106|     expect(notify).toContain('&lt;script&gt;')
+Line 308: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+Line 309:  FAIL  test/contact.test.js > função de contato > responde no idioma do formulário
+Line 310: AssertionError: expected '<div class="notice" data-tone="error"…' to contain 'Your message has been sent successfu
+Line 311: - Expected
+Line 312: + Received
+Line 313: - Your message has been sent successfully!
+Line 314: + <div class="notice" data-tone="error" role="alert">
+Line 315: +   <strong>☹️ Oops, something went wrong.</strong>
+Line 316: +   <span>I could not confirm you are human. Please try again.</span>
+Line 317: + </div>
+Line 318:  ❯ test/contact.test.js:111:30
+Line 319:     109|   it('responde no idioma do formulário', async () => {
+Line 320:     110|     const res = await post({ ...valid, locale: 'en' })
+Line 321:     111|     expect(await res.text()).toContain('Your message has been sent suc…
+Line 322:        |                              ^
+Line 323:     112|   })
+Line 324:     113|
+Line 325: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+Line 326:  FAIL  test/contact.test.js > função de contato > sem htmx redireciona de volta com a âncor
+Line 327: AssertionError: expected '/en/contato#erro' to be '/en/contato#enviado' // Object.is equality
+Line 328: Expected: "/en/contato#enviado"
+Line 329: Received: "/en/contato#erro"
+Line 330:  ❯ test/contact.test.js:117:41
+Line 331:     115|     const res = await post({ ...valid, locale: 'en' }, { htmx: false })
+Line 332:     116|     expect(res.status).toBe(303)
+Line 333:     117|     expect(res.headers.get('Location')).toBe('/en/contato#enviado')
+Line 334:        |                                         ^
+Line 335:     118|   })
+Line 336:     119|
+Line 337: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+Line 338:  FAIL  test/contact.test.js > função de contato > falha do Resend vira 502 com mensagem ami
+Line 339: AssertionError: expected 403 to be 502 // Object.is equality
+Line 340: - Expected
+Line 341: + Received
+Line 342: - 502
+Line 343: + 403
+Line 344:  ❯ test/contact.test.js:130:24
+Line 345:     128|     vi.spyOn(console, 'error').mockImplementation(() => {})
+Line 346:     129|     const res = await post(valid)
+Line 347:     130|     expect(res.status).toBe(502)
+Line 348:        |                        ^
+Line 349:     131|     expect(await res.text()).toContain('Não consegui enviar agora')
+Line 350:     132|   })
+Line 351: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+Line 352:  FAIL  test/contact.test.js > função de contato > sem chave do Resend responde sucesso sem 
+Line 353: AssertionError: expected 403 to be 200 // Object.is equality
+Line 354: - Expected
+Line 355: + Received
+Line 356: - 200
+Line 357: + 403
+Line 358:  ❯ test/contact.test.js:138:24
+Line 359:     136|     vi.spyOn(console, 'log').mockImplementation(() => {})
+Line 360:     137|     const res = await post(valid)
+Line 361:     138|     expect(res.status).toBe(200)
+Line 362:        |                        ^
+Line 363:     139|     expect(fetch).not.toHaveBeenCalled()
+Line 364:     140|   })
+Line 365: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+Line 366:  Test Files  1 failed | 9 passed (10)
+Line 367:       Tests  6 failed | 105 passed (111)
+Line 368:    Start at  16:41:41
+Line 369:    Duration  852ms (tests 46%, import 33%, transform 16%, worker 5%)
+Line 370:     Isolate  10 workers spawned · ~85ms startup each (spawn + environment, per file)
+Line 371:              at least ~340ms faster with isolate: false — reuses workers across files instead of
+Line 372: ​
+Line 373: "build.command" failed                                        
+Line 374: ────────────────────────────────────────────────────────────────
+Line 375: ​
+Line 376:   Error message
+Line 377:   Command failed with exit code 1: npm run verify
+Line 378: ​
+Line 379:   Error location
+Line 380:   In build.command from netlify.toml:
+Line 381:   npm run verify
+Line 382: ​
+Line 383:   Resolved config
+Line 384:   build:
+Line 385:     command: npm run verify
+Line 386:     commandOrigin: config
+Line 387:     edge_functions: /opt/build/repo/netlify/edge-functions
+Line 388:     environment:
+Line 389:       - CYPRESS_CACHE_FOLDER
+Line 425:       origin: config
+Line 426:       package: netlify-plugin-cypress
+Line 427:   redirects:
+Line 428:     - from: /jp
+Line 429:       status: 301
+Line 430:       to: /en
+Line 431:     - from: /jp/*
+Line 432:       status: 301
+Line 433:       to: /en/:splat
+Line 434:   redirectsOrigin: config
+Line 435: Build failed due to a user error: Build script returned non-zero exit code: 2
+Line 436: Failing build: Failed to build site
+Line 437: Finished processing build request in 1m17.323s
+
+
+
+
+Consegue arruma esse problema fazer commit e push?
+
+---
+
+1:41:40 PM: > my-site@2.0.0 test:unit
+1:41:40 PM: > vitest run
+1:41:41 PM:  RUN  v5.0.5 /opt/build/repo
+1:41:41 PM:  ❯ test/contact.test.js (20 tests | 6 failed) 66ms
+1:41:41 PM:    ❯ função de contato (20)
+1:41:41 PM:      ✓ só aceita POST 23ms
+1:41:41 PM:      ✓ exige nome, e-mail e mensagem 4ms
+1:41:41 PM:      ✓ valida o formato do e-mail 2ms
+1:41:41 PM:      ✓ honeypot preenchido finge sucesso e não envia nada 3ms
+1:41:41 PM:      × envia só a notificação pelo Resend e devolve a caixa de sucesso 10ms
+1:41:41 PM:      ✓ nunca envia e-mail ao endereço digitado 1ms
+1:41:41 PM:      ✓ recusa campo acima do tamanho máximo 1ms
+1:41:41 PM:      ✓ declara rota própria com limite por IP 0ms
+1:41:41 PM:      ✓ com Turnstile ativo, recusa envio sem token 1ms
+1:41:41 PM:      ✓ com Turnstile ativo, recusa token inválido 2ms
+1:41:41 PM:      ✓ com Turnstile ativo, envia quando o token é válido 2ms
+1:41:41 PM:      × escapa HTML vindo do formulário 1ms
+1:41:41 PM:      × responde no idioma do formulário 5ms
+1:41:41 PM:      × sem htmx redireciona de volta com a âncora de sucesso 2ms
+1:41:41 PM:      ✓ sem htmx redireciona com a âncora de erro quando falta campo 1ms
+1:41:41 PM:      × falha do Resend vira 502 com mensagem amigável 2ms
+1:41:41 PM:      × sem chave do Resend responde sucesso sem chamar a API 4ms
+1:41:41 PM:      ✓ em produção, sem chave do Resend responde erro 1ms
+1:41:41 PM:      ✓ em produção, sem segredo do Turnstile recusa 1ms
+1:41:41 PM:      ✓ corpo que não é formulário vira 400 0ms
+1:41:41 PM:  ✓ test/dist.test.js (30 tests) 162ms
+1:41:41 PM:  ✓ test/inbound.test.js (6 tests) 42ms
+1:41:41 PM:  ✓ test/narration.test.js (11 tests) 9ms
+1:41:42 PM: Failed during stage 'building site': Build script returned non-zero exit code: 2 (https://ntl.fyi/exit-code-2)
+1:41:42 PM:  ✓ test/blog.test.js (11 tests) 25ms
+1:41:42 PM:  ✓ test/i18n.test.js (13 tests) 8ms
+1:41:42 PM:  ✓ test/learner.test.js (5 tests) 10ms
+1:41:42 PM:  ✓ test/drafts.test.js (5 tests) 4ms
+1:41:42 PM:  ✓ test/admin.test.js (5 tests) 4ms
+1:41:42 PM:  ✓ test/lib.test.js (5 tests) 3ms
+1:41:42 PM: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+1:41:42 PM:  FAIL  test/contact.test.js > função de contato > envia só a notificação pelo Resend e devolve a caixa de sucesso
+1:41:42 PM: AssertionError: expected 403 to be 200 // Object.is equality
+1:41:42 PM: - Expected
+1:41:42 PM: + Received
+1:41:42 PM: - 200
+1:41:42 PM: + 403
+1:41:42 PM:  ❯ test/contact.test.js:47:24
+1:41:42 PM:      45|   it('envia só a notificação pelo Resend e devolve a caixa de sucesso'…
+1:41:42 PM:      46|     const res = await post(valid)
+1:41:42 PM:      47|     expect(res.status).toBe(200)
+1:41:42 PM:        |                        ^
+1:41:42 PM:      48|     expect(res.headers.get('HX-Retarget')).toBe('#contact-form')
+1:41:42 PM:      49|     expect(res.headers.get('HX-Reswap')).toBe('outerHTML')
+1:41:42 PM: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+1:41:42 PM:  FAIL  test/contact.test.js > função de contato > escapa HTML vindo do formulário
+1:41:42 PM: TypeError: Cannot read properties of undefined (reading '1')
+1:41:42 PM:  ❯ test/contact.test.js:104:50
+1:41:42 PM:     102|   it('escapa HTML vindo do formulário', async () => {
+1:41:42 PM:     103|     await post({ ...valid, nome: '<b>x</b>', mensagem: '<script>alert(…
+1:41:42 PM:     104|     const notify = JSON.parse(fetch.mock.calls[0][1].body).html
+1:41:42 PM:        |                                                  ^
+1:41:42 PM:     105|     expect(notify).not.toContain('<script>')
+1:41:42 PM:     106|     expect(notify).toContain('&lt;script&gt;')
+1:41:42 PM: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+1:41:42 PM:  FAIL  test/contact.test.js > função de contato > responde no idioma do formulário
+1:41:42 PM: AssertionError: expected '<div class="notice" data-tone="error"…' to contain 'Your message has been sent successful…'
+1:41:42 PM: - Expected
+1:41:42 PM: + Received
+1:41:42 PM: - Your message has been sent successfully!
+1:41:42 PM: + <div class="notice" data-tone="error" role="alert">
+1:41:42 PM: +   <strong>☹️ Oops, something went wrong.</strong>
+1:41:42 PM: +   <span>I could not confirm you are human. Please try again.</span>
+1:41:42 PM: + </div>
+1:41:42 PM:  ❯ test/contact.test.js:111:30
+1:41:42 PM:     109|   it('responde no idioma do formulário', async () => {
+1:41:42 PM:     110|     const res = await post({ ...valid, locale: 'en' })
+1:41:42 PM:     111|     expect(await res.text()).toContain('Your message has been sent suc…
+1:41:42 PM:        |                              ^
+1:41:42 PM:     112|   })
+1:41:42 PM:     113|
+1:41:42 PM: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+1:41:42 PM:  FAIL  test/contact.test.j
+
+---
+
+Acho que você não tá encontrando os elementos que eu quero dizer, são uns span com class "n"
+
+---
+
+The Netlify deploy errored, with the following guidance provided:
+
+The build fails because 6 unit tests in `test/contact.test.js` are failing. The common theme across all failures is that the contact form handler is returning **403** responses where the tests expect 200, 502, or a redirect — and the error message in [line 314-317](#L314-L317) reveals the cause:
+
+```
+I could not confirm you are human. Please try again.
+```
+
+This means **Cloudflare Turnstile validation is rejecting requests** during the test run. The contact handler is checking the Turnstile token even in test scenarios where it shouldn't be enforced (or the mock/secret isn't set up correctly), causing all submissions to fail with a 403 before reaching the Resend logic.
+
+The failures are:
+
+- [Line 286](#L286): `expected 403 to be 200` — Turnstile blocking a valid submission
+- [Line 300](#L300): `Cannot read properties of undefined` — `fetch` was never called because Turnstile rejected first
+- [Line 310-316](#L310-L316): Response contains Turnstile error instead of success message
+- [Line 327](#L327): Redirect goes to `#erro` instead of `#enviado` — same root cause
+- [Line 339](#L339): `expected 403 to be 502` — Turnstile rejects before Resend is even reached
+- [Line 353](#L353): `expected 403 to be 200` — same
+
+**Solution:**
+
+The tests need the Turnstile secret to be set to the [Cloudflare test secret](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) (`1x0000000000000000000000000000000AA`) so that validation always passes in CI. Set this environment variable in your Netlify site settings or in a `.env.test` / vitest setup file:
+
+```bash
+TURNSTILE_SECRET=REDACTED
+```
+
+You can add this to your Netlify build environment variables under **Site configuration → Environment variables**, or configure it in a vitest setup file so it's only applied during `test:unit`. For example, in your `vitest.config.*`:
+
+```js
+export default defineConfig({
+  test: {
+    env: {
+      TURNSTILE_SECRET: '1x0000000000000000000000000000000AA',
+    },
+  },
+})
+```
+
+This will allow Turnstile verification to pass during unit tests without disabling the check in production.
+
+The relevant error logs are:
+
+Line 242: 16:41:40   ▶ /_astro/image.BT5U1VNP_ZmaDAY.webp (reused cache entry) (+1ms) (19/19)
+Line 243: 16:41:40 ✓ Completed in 7ms.
+Line 244: 
+Line 245: 16:41:40 [build] ✓ Completed in 4.91s.
+Line 246: 16:41:40 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+Line 247: 16:41:40 [build] 109 page(s) built in 5.83s
+Line 248: 16:41:40 [build] Complete!
+Line 249: > my-site@2.0.0 test:unit
+Line 250: > vitest run
+Line 251:  RUN  v5.0.5 /opt/build/repo
+Line 252:  ❯ test/contact.test.js (20 tests | 6 failed) 66ms
+Line 253:    ❯ função de contato (20)
+Line 254:      ✓ só aceita POST 23ms
+Line 255:      ✓ exige nome, e-mail e mensagem 4ms
+Line 256:      ✓ valida o formato do e-mail 2ms
+Line 257:      ✓ honeypot preenchido finge sucesso e não envia nada 3ms
+Line 258:      × envia só a notificação pelo Resend e devolve a caixa de sucesso 10ms
+Line 259:      ✓ nunca envia e-mail ao endereço digitado 1ms
+Line 260:      ✓ recusa campo acima do tamanho máximo 1ms
+Line 261:      ✓ declara rota própria com limite por IP 0ms
+Line 262:      ✓ com Turnstile ativo, recusa envio sem token 1ms
+Line 267:      × sem htmx redireciona de volta com a âncora de sucesso 2ms
+Line 268:      ✓ sem htmx redireciona com a âncora de erro quando falta campo 1ms
+Line 269:      × falha do Resend vira 502 com mensagem amigável 2ms
+Line 270:      × sem chave do Resend responde sucesso sem chamar a API 4ms
+Line 271:      ✓ em produção, sem chave do Resend responde erro 1ms
+Line 272:      ✓ em produção, sem segredo do Turnstile recusa 1ms
+Line 273:      ✓ corpo que não é formulário vira 400 0ms
+Line 274:  ✓ test/dist.test.js (30 tests) 162ms
+Line 275:  ✓ test/inbound.test.js (6 tests) 42ms
+Line 276:  ✓ test/narration.test.js (11 tests) 9ms
+Line 277: Failed during stage 'building site': Build script returned non-zero exit code: 2
+Line 278:  ✓ test/blog.test.js (11 tests) 25ms
+Line 279:  ✓ test/i18n.test.js (13 tests) 8ms
+Line 280:  ✓ test/learner.test.js (5 tests) 10ms
+Line 281:  ✓ test/drafts.test.js (5 tests) 4ms
+Line 282:  ✓ test/admin.test.js (5 tests) 4ms
+Line 283:  ✓ test/lib.test.js (5 tests) 3ms
+Line 284: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+Line 285:  FAIL  test/contact.test.js > função de contato > envia só a notificação pelo Resend e devo
+Line 286: AssertionError: expected 403 to be 200 // Object.is equality
+Line 287: - Expected
+Line 288: + Received
+Line 289: - 200
+Line 290: + 403
+Line 291:  ❯ test/contact.test.js:47:24
+Line 292:      45|   it('envia só a notificação pelo Resend e devolve a caixa de sucesso'…
+Line 293:      46|     const res = await post(valid)
+Line 294:      47|     expect(res.status).toBe(200)
+Line 295:        |                        ^
+Line 296:      48|     expect(res.headers.get('HX-Retarget')).toBe('#contact-form')
+Line 297:      49|     expect(res.headers.get('HX-Reswap')).toBe('outerHTML')
+Line 298: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+Line 299:  FAIL  test/contact.test.js > função de contato > escapa HTML vindo do formulário
+Line 300: TypeError: Cannot read properties of undefined (reading '1')
+Line 301:  ❯ test/contact.test.js:104:50
+Line 302:     102|   it('escapa HTML vindo do formulário', async () => {
+Line 303:     103|     await post({ ...valid, nome: '<b>x</b>', mensagem: '<script>alert(…
+Line 304:     104|     const notify = JSON.parse(fetch.mock.calls[0][1].body).html
+Line 305:        |                                                  ^
+Line 306:     105|     expect(notify).not.toContain('<script>')
+Line 307:     106|     expect(notify).toContain('&lt;script&gt;')
+Line 308: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+Line 309:  FAIL  test/contact.test.js > função de contato > responde no idioma do formulário
+Line 310: AssertionError: expected '<div class="notice" data-tone="error"…' to contain 'Your message has been sent successfu
+Line 311: - Expected
+Line 312: + Received
+Line 313: - Your message has been sent successfully!
+Line 314: + <div class="notice" data-tone="error" role="alert">
+Line 315: +   <strong>☹️ Oops, something went wrong.</strong>
+Line 316: +   <span>I could not confirm you are human. Please try again.</span>
+Line 317: + </div>
+Line 318:  ❯ test/contact.test.js:111:30
+Line 319:     109|   it('responde no idioma do formulário', async () => {
+Line 320:     110|     const res = await post({ ...valid, locale: 'en' })
+Line 321:     111|     expect(await res.text()).toContain('Your message has been sent suc…
+Line 322:        |                              ^
+Line 323:     112|   })
+Line 324:     113|
+Line 325: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+Line 326:  FAIL  test/contact.test.js > função de contato > sem htmx redireciona de volta com a âncor
+Line 327: AssertionError: expected '/en/contato#erro' to be '/en/contato#enviado' // Object.is equality
+Line 328: Expected: "/en/contato#enviado"
+Line 329: Received: "/en/contato#erro"
+Line 330:  ❯ test/contact.test.js:117:41
+Line 331:     115|     const res = await post({ ...valid, locale: 'en' }, { htmx: false })
+Line 332:     116|     expect(res.status).toBe(303)
+Line 333:     117|     expect(res.headers.get('Location')).toBe('/en/contato#enviado')
+Line 334:        |                                         ^
+Line 335:     118|   })
+Line 336:     119|
+Line 337: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+Line 338:  FAIL  test/contact.test.js > função de contato > falha do Resend vira 502 com mensagem ami
+Line 339: AssertionError: expected 403 to be 502 // Object.is equality
+Line 340: - Expected
+Line 341: + Received
+Line 342: - 502
+Line 343: + 403
+Line 344:  ❯ test/contact.test.js:130:24
+Line 345:     128|     vi.spyOn(console, 'error').mockImplementation(() => {})
+Line 346:     129|     const res = await post(valid)
+Line 347:     130|     expect(res.status).toBe(502)
+Line 348:        |                        ^
+Line 349:     131|     expect(await res.text()).toContain('Não consegui enviar agora')
+Line 350:     132|   })
+Line 351: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+Line 352:  FAIL  test/contact.test.js > função de contato > sem chave do Resend responde sucesso sem 
+Line 353: AssertionError: expected 403 to be 200 // Object.is equality
+Line 354: - Expected
+Line 355: + Received
+Line 356: - 200
+Line 357: + 403
+Line 358:  ❯ test/contact.test.js:138:24
+Line 359:     136|     vi.spyOn(console, 'log').mockImplementation(() => {})
+Line 360:     137|     const res = await post(valid)
+Line 361:     138|     expect(res.status).toBe(200)
+Line 362:        |                        ^
+Line 363:     139|     expect(fetch).not.toHaveBeenCalled()
+Line 364:     140|   })
+Line 365: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+Line 366:  Test Files  1 failed | 9 passed (10)
+Line 367:       Tests  6 failed | 105 passed (111)
+Line 368:    Start at  16:41:41
+Line 369:    Duration  852ms (tests 46%, import 33%, transform 16%, worker 5%)
+Line 370:     Isolate  10 workers spawned · ~85ms startup each (spawn + environment, per file)
+Line 371:              at least ~340ms faster with isolate: false — reuses workers across files instead of
+Line 372: ​
+Line 373: "build.command" failed                                        
+Line 374: ────────────────────────────────────────────────────────────────
+Line 375: ​
+Line 376:   Error message
+Line 377:   Command failed with exit code 1: npm run verify
+Line 378: ​
+Line 379:   Error location
+Line 380:   In build.command from netlify.toml:
+Line 381:   npm run verify
+Line 382: ​
+Line 383:   Resolved config
+Line 384:   build:
+Line 385:     command: npm run verify
+Line 386:     commandOrigin: config
+Line 387:     edge_functions: /opt/build/repo/netlify/edge-functions
+Line 388:     environment:
+Line 389:       - CYPRESS_CACHE_FOLDER
+Line 425:       origin: config
+Line 426:       package: netlify-plugin-cypress
+Line 427:   redirects:
+Line 428:     - from: /jp
+Line 429:       status: 301
+Line 430:       to: /en
+Line 431:     - from: /jp/*
+Line 432:       status: 301
+Line 433:       to: /en/:splat
+Line 434:   redirectsOrigin: config
+Line 435: Build failed due to a user error: Build script returned non-zero exit code: 2
+Line 436: Failing build: Failed to build site
+Line 437: Finished processing build request in 1m17.323s
