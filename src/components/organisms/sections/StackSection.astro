@@ -30,7 +30,7 @@ const intro = t('general.stack_intro')
 <div class="bento">
   {groups.map((g) => (
     <div class="glass cell" data-hover data-wide={g.wide ? '' : undefined}>
-      <h3>{g.title} <span class="n">{group(g.key).length}</span></h3>
+      <h3>{g.title}</h3>
       <StackList stack={group(g.key)} />
     </div>
   ))}

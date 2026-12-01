@@ -1,14 +1,20 @@
 ---
-import { Image } from 'astro:assets'
-
-// `item` é uma entrada validada da coleção `stack`. O logo passa pelo
-// otimizador do Astro: sai em 64px, e 128px para telas 2x.
+// `item` é uma entrada validada da coleção `stack`. O logo vem do
+// Simpleicons CDN: https://cdn.simpleicons.org/{nome-minúsculo}
+// Se o ícone não for encontrado (404), o logo é ocultado e só o nome aparece.
 const { item } = Astro.props
+const logoUrl = `https://cdn.simpleicons.org/${item.name.toLowerCase()}`
 ---
 <li class="tool">
   <a href={item.href} target="_blank" rel="noopener noreferrer">
     <span class="logo">
-      <Image src={item.logo} alt="" width={64} densities={[1, 2]} />
+      <img
+        src={logoUrl}
+        alt={item.name}
+        width={64}
+        height={64}
+        onerror="this.parentElement.style.display='none'"
+      />
     </span>
     <span class="name">{item.name}</span>
   </a>
