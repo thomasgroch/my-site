@@ -1,0 +1,74 @@
+<pasted_content id="47a5">
+Redesign Visual — Identidade Tecnológica e Futurista
+Reformule a identidade visual do site, com foco especial na paleta de cores, background global e elementos visuais tridimensionais.
+O objetivo é criar um portfólio de desenvolvedor moderno, com uma identidade própria: alguém conectado à tecnologia atual, com visão de futuro, domínio técnico e sensibilidade estética.
+🎯 Direção criativa
+Busque o equilíbrio entre:
+
+* Futurista minimalista: visual contemporâneo, limpo e sofisticado.
+* Laboratório tecnológico: sensação de experimentação, engenharia e inovação.
+* Experimental e abstrato: elementos visuais inesperados, sem parecer um projeto artístico underground.
+* Minimalismo clean: hierarquia clara, espaços bem utilizados e conteúdo como protagonista.
+
+A identidade deve ser ousada, interessante e memorável, mas discreta o suficiente para transmitir profissionalismo a recrutadores, profissionais de tecnologia e potenciais clientes.
+🎨 Identidade visual
+Não se limite a uma paleta convencional. Proponha uma identidade cromática original e coerente com a direção criativa.
+Explore cores contemporâneas, contrastes sofisticados e possíveis acentos luminosos. Evite o clichê de interfaces inteiramente pretas com neon azul ou roxo.
+A paleta deve funcionar em conjunto com tipografia, componentes, superfícies e elementos tridimensionais.
+🪐 Background 3D
+Crie uma experiência visual tridimensional que combine, de maneira coerente:
+
+* Esferas abstratas e estruturas geométricas.
+* Formas orgânicas e fluidas.
+* Elementos que remetam a estruturas cósmicas ou sistemas complexos.
+* Profundidade, camadas e sensação espacial.
+
+O resultado deve parecer uma composição tecnológica autoral, não um wallpaper genérico ou uma demonstração de efeitos 3D.
+Explore reflexos metálicos, materiais sofisticados, iluminação difusa e atmosfera volumétrica.
+🎞️ Movimento e interação
+Priorize movimento orgânico, lento e fluido.
+Combine, quando fizer sentido:
+
+* Animações contínuas e sutis.
+* Reações discretas ao cursor.
+* Transições relacionadas à rolagem.
+* Mudanças suaves de iluminação, posição e profundidade.
+
+Evite animações excessivas, movimentos bruscos ou efeitos que disputem atenção com o conteúdo.
+O movimento deve dar vida ao ambiente, não prejudicar a leitura.
+📐 Escopo
+Aplique a reformulação ao background global e aos elementos pontuais que precisarem de ajustes.
+Preserve a estrutura de informação e a usabilidade existentes, mas permita ajustes em componentes, cores, superfícies, bordas, sombras e detalhes para garantir consistência visual.
+Não transforme o site inteiro em uma experiência 3D: o conteúdo, os projetos e as informações profissionais devem continuar sendo os protagonistas.
+⚙️ Requisitos técnicos
+Desempenho é prioridade absoluta.
+
+* Investigue a arquitetura e as tecnologias já utilizadas antes de implementar.
+* Explore WebGL, Three.js ou WebGPU somente quando trouxerem benefícios reais.
+* Prefira técnicas leves quando produzirem resultados visuais equivalentes.
+* Implemente carregamento progressivo e fallback para dispositivos sem suporte adequado.
+* Respeite `prefers-reduced-motion`.
+* Evite consumo excessivo de GPU, CPU, memória e bateria.
+* Garanta responsividade, acessibilidade, contraste e legibilidade.
+* Preserve uma boa experiência em dispositivos móveis e computadores menos potentes.
+
+🚫 O que evitar
+
+* Estética cyberpunk genérica.
+* Excesso de neon, glitch, partículas ou efeitos chamativos.
+* Aparência de template genérico de startup ou landing page de IA.
+* Visual excessivamente experimental que comprometa a credibilidade profissional.
+* Animações que prejudiquem navegação, leitura ou desempenho.
+* Sacrificar conteúdo e usabilidade em favor de efeitos visuais.
+
+✅ Critério de sucesso
+O resultado deve transmitir imediatamente:
+Desenvolvedor moderno. Engenharia e criatividade. Domínio tecnológico. Visão de futuro.
+Quero que alguém de RH considere o site profissional e fácil de navegar, enquanto alguém experiente em tecnologia perceba uma identidade visual autoral, tecnicamente interessante e bem executada.
+Não escolha a solução mais óbvia. Explore alternativas, proponha uma direção visual surpreendente e implemente uma experiência coesa, refinada e memorável.
+Ousado na identidade, discreto na execução e impecável no desempenho.
+</pasted_content id="47a5">
+
+---
+
+/ponytail:ponytail lite
