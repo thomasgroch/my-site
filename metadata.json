@@ -3,7 +3,7 @@
   "checkpoint_id": "01M8R8410916K6ZT2H7P90QPJ4",
   "strategy": "manual-commit",
   "branch": "main",
-  "checkpoints_count": 3,
+  "checkpoints_count": 6,
   "files_touched": [
     "src/components/molecules/StackCard.astro",
     "src/components/organisms/ProjectBrowser.astro",
@@ -27,14 +27,28 @@
       "compact_transcript": "/1/transcript.jsonl",
       "content_hash": "/1/content_hash.txt",
       "prompt": "/1/prompt.txt"
+    },
+    {
+      "metadata": "/2/metadata.json",
+      "transcript": "/2/full.jsonl",
+      "compact_transcript": "/2/transcript.jsonl",
+      "content_hash": "/2/content_hash.txt",
+      "prompt": "/2/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 52,
+    "input_tokens": 419062,
     "cache_creation_tokens": 71368,
-    "cache_read_tokens": 2434779,
-    "output_tokens": 15499,
-    "api_call_count": 26
+    "cache_read_tokens": 5938587,
+    "output_tokens": 28042,
+    "api_call_count": 75,
+    "subagent_tokens": {
+      "input_tokens": 0,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "output_tokens": 0,
+      "api_call_count": 1
+    }
   },
   "redaction": {
     "replacements": 51,

@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "01M8R8410916K6ZT2H7P90QPJ4",
+  "session_id": "ses_dcf9f141effeN218vofsQjveo8",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-01T07:29:19.939609Z",
+  "branch": "main",
+  "checkpoints_count": 3,
+  "save_step_count": 1,
+  "files_touched": [
+    "src/components/molecules/StackCard.astro",
+    "src/components/organisms/ProjectBrowser.astro",
+    "src/components/organisms/TopMenu.astro",
+    "src/styles/base.css",
+    "src/styles/tokens.css"
+  ],
+  "agent": "OpenCode",
+  "model": "auto:fast",
+  "turn_id": "1885672926d4",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 419010,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 3503808,
+    "output_tokens": 12543,
+    "api_call_count": 49,
+    "subagent_tokens": {
+      "input_tokens": 0,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "output_tokens": 0,
+      "api_call_count": 1
+    }
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}
