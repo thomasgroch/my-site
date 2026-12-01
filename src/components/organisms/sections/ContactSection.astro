@@ -126,15 +126,18 @@ const captcha = import.meta.env.PROD
 .actions {
   --gap: var(--space-4);
   justify-content: center;
+  align-items: center;
 }
+
 .sending {
   font-size: var(--text-base);
-}
-/* Estado de envio do htmx: o aviso só aparece enquanto a requisição roda. */
-.sending {
   opacity: 0;
   transition: opacity 150ms;
+  display: none;
+  overflow: visible;
+  white-space: nowrap;
 }
+
 .form.htmx-request .sending {
   opacity: 1;
 }

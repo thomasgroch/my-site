@@ -22,7 +22,7 @@ const repository = process.env.REPOSITORY_URL || basics.websiteRepo
 <footer class="foot stack muted">
   {path !== '/' && <SocialLinks profiles={basics.profiles} />}
 
-  <p>© 2002 - {new Date().getFullYear()} Thomas Dev · <a href={repository}>{t('general.footer_source')}</a></p>
+  <p>© 2002 - {new Date().getFullYear()} Thomas Dev · Curitiba, Brasil · <a href={repository}>{t('general.footer_source')}</a></p>
 
   {COMMIT_REF && (
     <p>
