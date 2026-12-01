@@ -1,0 +1,5 @@
+porque /Volumes/life/code/pro/my-site/src/content/stack ainda aponta para "../../assets/" se eu pedi para usar somente simpleicons ?
+
+---
+
+Analise todos os arquivos e me dê uma lista do que estiver fora do normal.
