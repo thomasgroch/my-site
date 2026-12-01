@@ -3,7 +3,7 @@
   "checkpoint_id": "01M8S6K2Q8H3E26D2A3FB5E0Y9",
   "strategy": "manual-commit",
   "branch": "main",
-  "checkpoints_count": 2,
+  "checkpoints_count": 3,
   "files_touched": [
     "src/components/organisms/sections/StackSection.astro"
   ],
@@ -14,6 +14,13 @@
       "compact_transcript": "/0/transcript.jsonl",
       "content_hash": "/0/content_hash.txt",
       "prompt": "/0/prompt.txt"
+    },
+    {
+      "metadata": "/1/metadata.json",
+      "transcript": "/1/full.jsonl",
+      "compact_transcript": "/1/transcript.jsonl",
+      "content_hash": "/1/content_hash.txt",
+      "prompt": "/1/prompt.txt"
     }
   ],
   "token_usage": {
@@ -24,15 +31,15 @@
     "api_call_count": 0
   },
   "redaction": {
-    "replacements": 32,
+    "replacements": 51,
     "layers": {
       "betterleaks": 0,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 3,
+      "credential_value": 6,
       "credentialed_uri": 0,
-      "entropy": 28,
-      "key_context": 1,
+      "entropy": 37,
+      "key_context": 8,
       "provider_token": 0,
       "shell_stdin": 0
     }
