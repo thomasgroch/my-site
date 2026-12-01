@@ -1,0 +1,10 @@
+/ponytail:ponytail-audit
+
+---
+
+Yes, fix 1-5
+
+---
+
+pode fazer commit e push. build deve falhar pela falta das envs, 
+verifique se todas chaves necessarias estão registrada no netlify env:list do projeto. Se possivel resolva. Se não me ajude resumidamente com uma lista enumerada do que fazer com emojis
