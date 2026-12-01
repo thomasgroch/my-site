@@ -1,0 +1,14 @@
+{
+  "tool_use_id": "call-7a1bf3f9-0385-4129-ba58-4147338154eb",
+  "agent_id": "ses_dcf6304faffemS3sXVbmbqvnuh",
+  "subagent_type": "sisyphus-junior",
+  "token_usage": {
+    "input_tokens": 0,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "api_call_count": 1
+  },
+  "started_at": "2026-12-01T04:58:43.892-03:00",
+  "completed_at": "2026-12-01T04:58:49.659472-03:00"
+}
