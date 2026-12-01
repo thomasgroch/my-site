@@ -19,17 +19,17 @@
     },
     "cost": 0,
     "tokens": {
-      "input": 2272941,
-      "output": 18276,
-      "reasoning": 10598,
+      "input": 2341896,
+      "output": 19162,
+      "reasoning": 10783,
       "cache": {
-        "read": 8186112,
+        "read": 8585280,
         "write": 0
       }
     },
     "time": {
       "created": 1796111915058,
-      "updated": 1796142101835
+      "updated": 1796142154908
     }
   },
   "messages": [
@@ -13347,19 +13347,22 @@
         },
         "cost": 0,
         "tokens": {
-          "input": 0,
-          "output": 0,
-          "reasoning": 0,
+          "total": 109258,
+          "input": 1147,
+          "output": 289,
+          "reasoning": 110,
           "cache": {
-            "read": 0,
-            "write": 0
+            "write": 0,
+            "read": 107712
           }
         },
         "modelID": "auto:fast",
         "providerID": "freellmapi",
         "time": {
-          "created": 1796142101831
+          "created": 1796142101831,
+          "completed": 1796142114914
         },
+        "finish": "tool-calls",
         "id": "msg_232697547001C6HWTLqizpDKzw",
         "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI"
       },
@@ -13387,21 +13390,372 @@
           "tool": "bash",
           "callID": "call-94411227-bfe9-4019-8602-afde0a3875b0",
           "state": {
-            "metadata": {
-              "output": ""
-            },
-            "status": "running",
+            "status": "completed",
             "input": {
               "command": "export CI=true DEBIAN_FRONTEND=noninteractive GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never HOMEBREW_NO_AUTO_UPDATE=1 GIT_EDITOR=: EDITOR=: VISUAL='' GIT_SEQUENCE_EDITOR=: GIT_MERGE_AUTOEDIT=no GIT_PAGER=cat PAGER=cat npm_config_yes=true PIP_NO_INPUT=1 YARN_ENABLE_IMMUTABLE_INSTALLS=false; git add src/components/molecules/StackCard.astro src/components/organisms/sections/StackSection.astro && git commit -m \"Refactor stack component to use Simpleicons CDN and remove group counters\n\n- StackCard.astro: Now uses https://cdn.simpleicons.org/{name.toLowerCase()} instead of local asset images\n- 4 YAML files updated with names matching working Simpleicons slugs (PostgreSQL, Fauna, Ruby, Vue.js)\n- onerror handler hides logos gracefully for techs without Simpleicons icons\n- StackSection.astro: Removed group count badges from section headers\n\nAll 111 tests pass, build completes successfully.\"",
               "workdir": "/Volumes/life/code/pro/my-site"
             },
+            "output": "[main cd19b34] Refactor stack component to use Simpleicons CDN and remove group counters\n 2 files changed, 13 insertions(+), 7 deletions(-)\n",
+            "metadata": {
+              "output": "[main cd19b34] Refactor stack component to use Simpleicons CDN and remove group counters\n 2 files changed, 13 insertions(+), 7 deletions(-)\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "export CI=true DEBIAN_FRONTEND=noninteractive GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never HOMEBREW_NO_AUTO_UPDATE=1 GIT_EDITOR=: EDITOR=: VISUAL='' GIT_SEQUENCE_EDITOR=: GIT_MERGE_AUTOEDIT=no GIT_PAGER=cat PAGER=cat npm_config_yes=true PIP_NO_INPUT=1 YARN_ENABLE_IMMUTABLE_INSTALLS=false; git add src/components/molecules/StackCard.astro src/components/organisms/sections/StackSection.astro && git commit -m \"Refactor stack component to use Simpleicons CDN and remove group counters\n\n- StackCard.astro: Now uses https://cdn.simpleicons.org/{name.toLowerCase()} instead of local asset images\n- 4 YAML files updated with names matching working Simpleicons slugs (PostgreSQL, Fauna, Ruby, Vue.js)\n- onerror handler hides logos gracefully for techs without Simpleicons icons\n- StackSection.astro: Removed group count badges from section headers\n\nAll 111 tests pass, build completes successfully.\"",
             "time": {
-              "start": 1796142106818
+              "start": 1796142106818,
+              "end": 1796142114809
             }
           },
           "id": "prt_2326988bd001AAk9Jaa0uOsbdo",
           "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
           "messageID": "msg_232697547001C6HWTLqizpDKzw"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "d9b24b74b4d7a75fa1382c3feec315d8ad27852a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 109258,
+            "input": 1147,
+            "output": 289,
+            "reasoning": 110,
+            "cache": {
+              "write": 0,
+              "read": 107712
+            }
+          },
+          "cost": 0,
+          "id": "prt_23269a82c0011DT1PgPpbM6CDo",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_232697547001C6HWTLqizpDKzw"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_23268b4ed001VIPCiZYtpIgBkV",
+        "role": "assistant",
+        "mode": "Sisyphus - ultraworker",
+        "agent": "Sisyphus - ultraworker",
+        "path": {
+          "cwd": "/Volumes/life/code/pro/my-site",
+          "root": "/Volumes/life/code/pro/my-site"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 109481,
+          "input": 1608,
+          "output": 153,
+          "reasoning": 8,
+          "cache": {
+            "write": 0,
+            "read": 107712
+          }
+        },
+        "modelID": "auto:fast",
+        "providerID": "freellmapi",
+        "time": {
+          "created": 1796142114924,
+          "completed": 1796142142608
+        },
+        "finish": "tool-calls",
+        "id": "msg_23269a86c001FojVFDahUN3zM2",
+        "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI"
+      },
+      "parts": [
+        {
+          "snapshot": "d9b24b74b4d7a75fa1382c3feec315d8ad27852a",
+          "type": "step-start",
+          "id": "prt_23269bc80001odM0YAw1Sz6fXZ",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_23269a86c001FojVFDahUN3zM2"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now I need to push to main.",
+          "time": {
+            "start": 1796142120068,
+            "end": 1796142120072
+          },
+          "id": "prt_23269bc84001AIE0FfdtOubsAY",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_23269a86c001FojVFDahUN3zM2"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call-8c36adc0-9238-425e-b1f2-26022e93b46c",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "export CI=true DEBIAN_FRONTEND=noninteractive GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never HOMEBREW_NO_AUTO_UPDATE=1 GIT_EDITOR=: EDITOR=: VISUAL='' GIT_SEQUENCE_EDITOR=: GIT_MERGE_AUTOEDIT=no GIT_PAGER=cat PAGER=cat npm_config_yes=true PIP_NO_INPUT=1 YARN_ENABLE_IMMUTABLE_INSTALLS=false; git push origin main",
+              "workdir": "/Volumes/life/code/pro/my-site"
+            },
+            "output": "[entire] Pushing 1 checkpoint ref(s) to origin..... done\n\n> my-site@2.0.0 verify\n> npm run lint && npm run build && npm run test:unit && npm run check:links && npm run check:css && npm run measure\n\n\n> my-site@2.0.0 lint\n> eslint .\n\n\n> my-site@2.0.0 build\n> astro build\n\n\u001b[2m13:22:09\u001b[22m \u001b[34m[content]\u001b[39m Syncing content\n\u001b[2m13:22:09\u001b[22m \u001b[34m[content]\u001b[39m Synced content\n\u001b[2m13:22:09\u001b[22m \u001b[34m[types]\u001b[39m Generated \u001b[2m702ms\u001b[22m\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m output: \u001b[34m\"static\"\u001b[39m\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m mode: \u001b[34m\"static\"\u001b[39m\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m directory: \u001b[34m/Volumes/life/code/pro/my-site/dist/\u001b[39m\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m Collecting build info...\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m \u001b[32m✓ Completed in 767ms.\u001b[39m\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m Building static entrypoints...\n\u001b[2m13:22:10\u001b[22m \u001b[34m[vite]\u001b[39m \u001b[32m✓ built in 1.10s\u001b[39m\n\u001b[33m\u001b[1m13:22:12\u001b[22m [WARN] [vite]\u001b[39m \u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n\u001b[2m13:22:12\u001b[22m \u001b[34m[vite]\u001b[39m \u001b[32m✓ built in 1.20s\u001b[39m\n\u001b[2m13:22:12\u001b[22m \u001b[34m[build]\u001b[39m Rearranging server assets...\n\n\u001b[42m\u001b[30m generating static routes \u001b[39m\u001b[49m\n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/404.html\u001b[22m \u001b[2m(+63ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/drafts/index.html\u001b[22m \u001b[2m(+53ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/como-eu-trabalho/index.html\u001b[22m \u001b[2m(+55ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/hello-world/index.html\u001b[22m \u001b[2m(+50ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/kitchen-sink/index.html\u001b[22m \u001b[2m(+57ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/llm-choices-in-the-browser/index.html\u001b[22m \u001b[2m(+59ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/llm-pac-man-ghost/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/llm-show-do-milhao/index.html\u001b[22m \u001b[2m(+53ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/llm-snake/index.html\u001b[22m \u001b[2m(+52ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/stack-backend/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/stack-banco-de-dados/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/stack-ferramentas/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/stack-frontend/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/stack-infra/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/rss.xml\u001b[22m \u001b[2m(+49ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/index.html\u001b[22m \u001b[2m(+50ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/stack/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/contato/index.html\u001b[22m \u001b[2m(+51ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/meta/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/sobre/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/arquitetura-abstrata/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/artexpressa/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/forpix/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/hero99/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/infrastructure-as-code/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/langowski/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/omniroute-deploy/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/reserva/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/resource-generator/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/rickandmortyapi-engaged/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/sephora-brasil/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/sss/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/tagbox/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/workana-widget/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/yume-vale/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/php/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/mysql/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/docker/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/linux/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/ci-cd/index.html\u001b[22m \u001b[2m(+54ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/git/index.html\u001b[22m \u001b[2m(+107ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/ansible/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/passbolt/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/selenium/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/mariadb/index.html\u001b[22m \u001b[2m(+41ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/kubernetes/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/argo-cd/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/vue-js/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/graphql/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/netlify/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/typescript/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/preact/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/vite/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/tailwind-css/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/cloudflare-pages/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/codeigniter/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/aws/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/vagrant/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/rust/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/bevy/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/webassembly/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/index.html\u001b[22m \u001b[2m(+49ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/stack/index.html\u001b[22m \u001b[2m(+50ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/contato/index.html\u001b[22m \u001b[2m(+118ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/meta/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/sobre/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/arquitetura-abstrata/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/artexpressa/index.html\u001b[22m \u001b[2m(+40ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/forpix/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/hero99/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/infrastructure-as-code/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/langowski/index.html\u001b[22m \u001b[2m(+41ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/omniroute-deploy/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/reserva/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/resource-generator/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/rickandmortyapi-engaged/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/sephora-brasil/index.html\u001b[22m \u001b[2m(+41ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/sss/index.html\u001b[22m \u001b[2m(+41ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/tagbox/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/workana-widget/index.html\u001b[22m \u001b[2m(+41ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/yume-vale/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/php/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/mysql/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/docker/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/linux/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/ci-cd/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/git/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/ansible/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/passbolt/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/selenium/index.html\u001b[22m \u001b[2m(+56ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/mariadb/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/kubernetes/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/argo-cd/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/vue-js/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/graphql/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/netlify/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/typescript/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/preact/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/vite/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/tailwind-css/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/cloudflare-pages/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/codeigniter/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/aws/index.html\u001b[22m \u001b[2m(+59ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/vagrant/index.html\u001b[22m \u001b[2m(+52ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/rust/index.html\u001b[22m \u001b[2m(+53ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/bevy/index.html\u001b[22m \u001b[2m(+53ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/webassembly/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m \u001b[32m✓ Completed in 5.19s.\n\u001b[39m\n\u001b[42m\u001b[30m generating optimized images \u001b[39m\u001b[49m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.ChMWo8c0_Z1PWbbB.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(1/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.7chTEPHA_CfKHn.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(2/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.C4MXBufZ_ZKogXh.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(3/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.B1Cpv0Iz_1jb4yA.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(4/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.CAUk0QN3_Z2tGvz.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(5/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.Bcg82kmH_Z13Ecim.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(6/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.BT5U1VNP_1f145j.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(7/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.TRUTaJbk_ZDdLbg.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(8/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.DHI3WF3__1czUx7.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(9/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.ChMWo8c0_S9T7N.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(10/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.B1Cpv0Iz_Z1IKG1p.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(11/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.Bcg82kmH_Z1Ve5JT.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(12/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.C4MXBufZ_1XHNl8.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(13/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.7chTEPHA_3tmxC.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(14/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.CAUk0QN3_1m489d.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(15/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.DHI3WF3__Z18u7Wp.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(16/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.BT5U1VNP_ZmaDAY.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(17/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.TRUTaJbk_Z1NLv2l.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(18/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.Bcg82kmH_MRYyv.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+1ms)\u001b[22m \u001b[2m(19/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m \u001b[32m✓ Completed in 7ms.\n\u001b[39m\n\u001b[2m13:22:17\u001b[22m \u001b[34m[build]\u001b[39m \u001b[32m✓ Completed in 7.57s.\u001b[39m\n\u001b[2m13:22:17\u001b[22m \u001b[34m[@astrojs/sitemap]\u001b[39m `sitemap-index.xml` created at `dist`\n\u001b[2m13:22:17\u001b[22m \u001b[34m[build]\u001b[39m 109 page(s) built in \u001b[1m8.39s\u001b[22m\n\u001b[2m13:22:17\u001b[22m \u001b[34m[build]\u001b[39m \u001b[1mComplete!\u001b[22m\n\n> my-site@2.0.0 test:unit\n> vitest run\n\n\n RUN  v5.0.5 /Volumes/life/code/pro/my-site\n\n\n Test Files  10 passed (10)\n      Tests  111 passed (111)\n   Start at  13:22:19\n   Duration  580ms (tests 43%, import 43%, transform 8%, worker 5%)\n\n\n> my-site@2.0.0 check:links\n> node scripts/check-links.mjs\n\npáginas: 110 | links internos quebrados: 0\n\n> my-site@2.0.0 check:css\n> node scripts/check-classes.mjs\n\nclasses usadas: 123 | ausentes no CSS: 0\n\n> my-site@2.0.0 measure\n> node scripts/measure.mjs\n\npágina              html     css      js     img   total  faixa\n/sobre/             78.7    30.3    35.8    87.8   232.6  laranja (+37 externo)\n/projetos/          78.6    30.3    35.8    87.8   232.5  laranja (+37 externo)\n/contato/           78.6    30.3    35.8    87.8   232.5  laranja (+37 externo)\n/stack/             78.6    30.3    35.8    87.8   232.5  laranja (+37 externo)\n/en/sobre/          77.8    30.3    35.8    87.8   231.8  laranja (+37 externo)\n/en/projetos/       77.8    30.3    35.8    87.8   231.7  laranja (+37 externo)\n/en/contato/        77.7    30.3    35.8    87.8   231.6  laranja (+37 externo)\n/en/stack/          77.7    30.3    35.8    87.8   231.6  laranja (+37 externo)\n/                   76.1    30.3    35.8    87.8   230.0  laranja (+37 externo)\n/en/                75.3    30.3    35.8    87.8   229.2  laranja (+37 externo)\n/projetos/stack/php/    24.8    30.3     0.0    78.3   133.3  laranja (+1 externo)\n/en/projetos/stack/php/    24.2    30.3     0.0    78.3   132.7  laranja (+1 externo)\n/blog/kitchen-sink/    33.8    21.6     4.6    52.1   112.1  laranja (+1 externo)\n/projetos/stack/git/    19.1    30.3     0.0    49.3    98.7  verde (+1 externo)\n/en/projetos/stack/git/    18.7    30.3     0.0    49.3    98.3  verde (+1 externo)\n/blog/llm-snake/    35.7    21.6    17.4     6.0    80.7  verde (+1 externo)\n/projetos/stack/mysql/    19.3    30.3     0.0    28.4    78.1  verde (+1 externo)\n/en/projetos/stack/mysql/    18.8    30.3     0.0    28.4    77.6  verde (+1 externo)\n/projetos/stack/codeigniter/    16.0    30.3     0.0    22.4    68.7  verde (+1 externo)\n/projetos/stack/vagrant/    16.0    30.3     0.0    22.4    68.6  verde (+1 externo)\n/projetos/stack/aws/    15.9    30.3     0.0    22.4    68.6  verde (+1 externo)\n/en/projetos/stack/codeigniter/    15.7    30.3     0.0    22.4    68.3  verde (+1 externo)\n/en/projetos/stack/vagrant/    15.6    30.3     0.0    22.4    68.3  verde (+1 externo)\n/en/projetos/stack/aws/    15.6    30.3     0.0    22.4    68.2  verde (+1 externo)\n/blog/llm-choices-in-the-browser/    30.4    21.6    10.2     6.0    68.2  verde (+1 externo)\n/blog/llm-pac-man-ghost/    21.2    21.6    17.6     6.0    66.4  verde (+1 externo)\n/projetos/stack/linux/    17.7    30.3     0.0    15.5    63.6  verde (+1 externo)\n/projetos/stack/docker/    17.7    30.3     0.0    15.5    63.6  verde (+1 externo)\n/en/projetos/stack/docker/    17.3    30.3     0.0    15.5    63.2  verde (+1 externo)\n/en/projetos/stack/linux/    17.3    30.3     0.0    15.5    63.2  verde (+1 externo)\n/blog/llm-show-do-milhao/    21.5    21.6    13.2     6.0    62.2  verde (+1 externo)\n/projetos/stack/ci-cd/    15.9    30.3     0.0    15.5    61.8  verde (+1 externo)\n/en/projetos/stack/ci-cd/    15.6    30.3     0.0    15.5    61.4  verde (+1 externo)\n/projetos/stack/mariadb/    16.0    30.3     0.0    11.8    58.1  verde (+1 externo)\n/en/projetos/stack/mariadb/    15.6    30.3     0.0    11.8    57.7  verde (+1 externo)\n/meta/              17.4    30.3     0.0     6.0    53.7  verde (+1 externo)\n/en/meta/           16.9    30.3     0.0     6.0    53.3  verde (+1 externo)\n/projetos/stack/kubernetes/    16.5    30.3     0.0     6.0    52.9  verde (+1 externo)\n/projetos/stack/argo-cd/    16.5    30.3     0.0     6.0    52.8  verde (+1 externo)\n/en/projetos/stack/kubernetes/    16.2    30.3     0.0     6.0    52.5  verde (+1 externo)\n/en/projetos/stack/argo-cd/    16.2    30.3     0.0     6.0    52.5  verde (+1 externo)\n/projetos/stack/cloudflare-pages/    15.7    30.3     0.0     6.0    52.1  verde (+1 externo)\n/projetos/stack/webassembly/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/tailwind-css/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/passbolt/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/selenium/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/typescript/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/ansible/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/preact/    15.6    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/bevy/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/projetos/stack/rust/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/projetos/stack/vite/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/projetos/stack/graphql/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/projetos/stack/netlify/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/projetos/stack/vue-js/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/en/projetos/stack/cloudflare-pages/    15.4    30.3     0.0     6.0    51.7  verde (+1 externo)\n/en/projetos/stack/tailwind-css/    15.4    30.3     0.0     6.0    51.7  verde (+1 externo)\n/en/projetos/stack/typescript/    15.4    30.3     0.0     6.0    51.7  verde (+1 externo)\n/en/projetos/stack/webassembly/    15.3    30.3     0.0     6.0    51.7  verde (+1 externo)\n/en/projetos/stack/preact/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/passbolt/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/selenium/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/ansible/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/vite/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/graphql/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/netlify/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/bevy/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/rust/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/vue-js/    15.2    30.3     0.0     6.0    51.6  verde (+1 externo)\n/blog/hello-world/    17.9    21.6     4.6     6.0    50.1  verde (+1 externo)\n/projetos/yume-vale/    11.1    30.3     1.9     6.0    49.4  verde (+1 externo)\n/projetos/infrastructure-as-code/    11.0    30.3     1.9     6.0    49.3  verde (+1 externo)\n/projetos/sss/      10.9    30.3     1.9     6.0    49.2  verde (+1 externo)\n/projetos/omniroute-deploy/    10.9    30.3     1.9     6.0    49.1  verde (+1 externo)\n/projetos/hero99/    10.8    30.3     1.9     6.0    49.1  verde (+1 externo)\n/en/projetos/yume-vale/    10.7    30.3     1.9     6.0    49.0  verde (+1 externo)\n/projetos/tagbox/    10.7    30.3     1.9     6.0    49.0  verde (+1 externo)\n/projetos/arquitetura-abstrata/    10.7    30.3     1.9     6.0    48.9  verde (+1 externo)\n/projetos/rickandmortyapi-engaged/    10.7    30.3     1.9     6.0    48.9  verde (+1 externo)\n/projetos/resource-generator/    10.6    30.3     1.9     6.0    48.9  verde (+1 externo)\n/projetos/workana-widget/    10.6    30.3     1.9     6.0    48.9  verde (+1 externo)\n/en/projetos/infrastructure-as-code/    10.6    30.3     1.9     6.0    48.9  verde (+1 externo)\n/en/projetos/sss/    10.6    30.3     1.9     6.0    48.9  verde (+1 externo)\n/projetos/sephora-brasil/    10.5    30.3     1.9     6.0    48.7  verde (+1 externo)\n/projetos/langowski/    10.5    30.3     1.9     6.0    48.7  verde (+1 externo)\n/en/projetos/omniroute-deploy/    10.5    30.3     1.9     6.0    48.7  verde (+1 externo)\n/projetos/forpix/    10.4    30.3     1.9     6.0    48.7  verde (+1 externo)\n/en/projetos/hero99/    10.4    30.3     1.9     6.0    48.7  verde (+1 externo)\n/projetos/reserva/    10.4    30.3     1.9     6.0    48.7  verde (+1 externo)\n/projetos/artexpressa/    10.3    30.3     1.9     6.0    48.6  verde (+1 externo)\n/en/projetos/tagbox/    10.3    30.3     1.9     6.0    48.6  verde (+1 externo)\n/en/projetos/rickandmortyapi-engaged/    10.3    30.3     1.9     6.0    48.5  verde (+1 externo)\n/en/projetos/resource-generator/    10.2    30.3     1.9     6.0    48.5  verde (+1 externo)\n/en/projetos/arquitetura-abstrata/    10.2    30.3     1.9     6.0    48.5  verde (+1 externo)\n/en/projetos/workana-widget/    10.2    30.3     1.9     6.0    48.4  verde (+1 externo)\n/en/projetos/langowski/    10.0    30.3     1.9     6.0    48.3  verde (+1 externo)\n/en/projetos/sephora-brasil/    10.0    30.3     1.9     6.0    48.3  verde (+1 externo)\n/en/projetos/reserva/    10.0    30.3     1.9     6.0    48.3  verde (+1 externo)\n/en/projetos/forpix/     9.9    30.3     1.9     6.0    48.2  verde (+1 externo)\n/blog/como-eu-trabalho/    15.9    21.6     4.6     6.0    48.1  verde (+1 externo)\n/en/projetos/artexpressa/     9.9    30.3     1.9     6.0    48.1  verde (+1 externo)\n/blog/stack-frontend/    13.6    21.6     4.6     6.0    45.8  verde (+1 externo)\n/blog/stack-ferramentas/    13.5    21.6     4.6     6.0    45.7  verde (+1 externo)\n/blog/stack-infra/    13.3    21.6     4.6     6.0    45.5  verde (+1 externo)\n/blog/stack-banco-de-dados/    13.3    21.6     4.6     6.0    45.5  verde (+1 externo)\n/blog/stack-backend/    13.2    21.6     4.6     6.0    45.4  verde (+1 externo)\n/blog/drafts/       17.5    16.7     0.0     6.0    40.2  verde (+1 externo)\n/404                 9.6    16.7     0.0     6.0    32.3  verde (+1 externo)\n/blog/               9.5    16.7     0.0     6.0    32.2  verde (+1 externo)\n/admin/              0.6     0.0     0.0     0.0     0.6  verde (+1 externo)\n\nNão contabilizado: o script de analytics do Umami, 4.6KB, carregado de cloud.umami.is.\nremote: \nremote: GitHub found 5 vulnerabilities on thomasgroch/my-site's default branch (1 critical, 3 moderate, 1 low). To find out more, visit:        \nremote:      https://github.com/thomasgroch/my-site/security/dependabot        \nremote: \nTo https://github.com/thomasgroch/my-site\n   5f3fe5f..cd19b34  main -> main\n",
+            "metadata": {
+              "output": "[entire] Pushing 1 checkpoint ref(s) to origin..... done\n\n> my-site@2.0.0 verify\n> npm run lint && npm run build && npm run test:unit && npm run check:links && npm run check:css && npm run measure\n\n\n> my-site@2.0.0 lint\n> eslint .\n\n\n> my-site@2.0.0 build\n> astro build\n\n\u001b[2m13:22:09\u001b[22m \u001b[34m[content]\u001b[39m Syncing content\n\u001b[2m13:22:09\u001b[22m \u001b[34m[content]\u001b[39m Synced content\n\u001b[2m13:22:09\u001b[22m \u001b[34m[types]\u001b[39m Generated \u001b[2m702ms\u001b[22m\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m output: \u001b[34m\"static\"\u001b[39m\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m mode: \u001b[34m\"static\"\u001b[39m\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m directory: \u001b[34m/Volumes/life/code/pro/my-site/dist/\u001b[39m\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m Collecting build info...\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m \u001b[32m✓ Completed in 767ms.\u001b[39m\n\u001b[2m13:22:09\u001b[22m \u001b[34m[build]\u001b[39m Building static entrypoints...\n\u001b[2m13:22:10\u001b[22m \u001b[34m[vite]\u001b[39m \u001b[32m✓ built in 1.10s\u001b[39m\n\u001b[33m\u001b[1m13:22:12\u001b[22m [WARN] [vite]\u001b[39m \u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n\u001b[2m13:22:12\u001b[22m \u001b[34m[vite]\u001b[39m \u001b[32m✓ built in 1.20s\u001b[39m\n\u001b[2m13:22:12\u001b[22m \u001b[34m[build]\u001b[39m Rearranging server assets...\n\n\u001b[42m\u001b[30m generating static routes \u001b[39m\u001b[49m\n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/404.html\u001b[22m \u001b[2m(+63ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/drafts/index.html\u001b[22m \u001b[2m(+53ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/como-eu-trabalho/index.html\u001b[22m \u001b[2m(+55ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/hello-world/index.html\u001b[22m \u001b[2m(+50ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/kitchen-sink/index.html\u001b[22m \u001b[2m(+57ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/llm-choices-in-the-browser/index.html\u001b[22m \u001b[2m(+59ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/llm-pac-man-ghost/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/llm-show-do-milhao/index.html\u001b[22m \u001b[2m(+53ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/llm-snake/index.html\u001b[22m \u001b[2m(+52ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/stack-backend/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/stack-banco-de-dados/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/stack-ferramentas/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/stack-frontend/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/stack-infra/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:12\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/blog/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/rss.xml\u001b[22m \u001b[2m(+49ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/index.html\u001b[22m \u001b[2m(+50ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/stack/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/contato/index.html\u001b[22m \u001b[2m(+51ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/meta/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/sobre/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/arquitetura-abstrata/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/artexpressa/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/forpix/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/hero99/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/infrastructure-as-code/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/langowski/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/omniroute-deploy/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/reserva/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/resource-generator/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/rickandmortyapi-engaged/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/sephora-brasil/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/sss/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/tagbox/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/workana-widget/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/yume-vale/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:13\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/php/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/mysql/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/docker/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/linux/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/ci-cd/index.html\u001b[22m \u001b[2m(+54ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/git/index.html\u001b[22m \u001b[2m(+107ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/ansible/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/passbolt/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/selenium/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/mariadb/index.html\u001b[22m \u001b[2m(+41ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/kubernetes/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/argo-cd/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/vue-js/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/graphql/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/netlify/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/typescript/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/preact/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/vite/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/tailwind-css/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/cloudflare-pages/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/codeigniter/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:14\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/aws/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/vagrant/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/rust/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/bevy/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/projetos/stack/webassembly/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/index.html\u001b[22m \u001b[2m(+49ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/stack/index.html\u001b[22m \u001b[2m(+50ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/contato/index.html\u001b[22m \u001b[2m(+118ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/meta/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/sobre/index.html\u001b[22m \u001b[2m(+47ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/arquitetura-abstrata/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/artexpressa/index.html\u001b[22m \u001b[2m(+40ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/forpix/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/hero99/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/infrastructure-as-code/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/langowski/index.html\u001b[22m \u001b[2m(+41ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/omniroute-deploy/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/reserva/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/resource-generator/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/rickandmortyapi-engaged/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:15\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/sephora-brasil/index.html\u001b[22m \u001b[2m(+41ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/sss/index.html\u001b[22m \u001b[2m(+41ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/tagbox/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/workana-widget/index.html\u001b[22m \u001b[2m(+41ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/yume-vale/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/php/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/mysql/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/docker/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/linux/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/ci-cd/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/git/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/ansible/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/passbolt/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/selenium/index.html\u001b[22m \u001b[2m(+56ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/mariadb/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/kubernetes/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/argo-cd/index.html\u001b[22m \u001b[2m(+46ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/vue-js/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/graphql/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/netlify/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/typescript/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/preact/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/vite/index.html\u001b[22m \u001b[2m(+42ms)\u001b[22m \n\u001b[2m13:22:16\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/tailwind-css/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/cloudflare-pages/index.html\u001b[22m \u001b[2m(+44ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/codeigniter/index.html\u001b[22m \u001b[2m(+45ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/aws/index.html\u001b[22m \u001b[2m(+59ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/vagrant/index.html\u001b[22m \u001b[2m(+52ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/rust/index.html\u001b[22m \u001b[2m(+53ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/bevy/index.html\u001b[22m \u001b[2m(+53ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m   \u001b[34m├─\u001b[39m \u001b[2m/en/projetos/stack/webassembly/index.html\u001b[22m \u001b[2m(+43ms)\u001b[22m \n\u001b[2m13:22:17\u001b[22m \u001b[32m✓ Completed in 5.19s.\n\u001b[39m\n\u001b[42m\u001b[30m generating optimized images \u001b[39m\u001b[49m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.ChMWo8c0_Z1PWbbB.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(1/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.7chTEPHA_CfKHn.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(2/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.C4MXBufZ_ZKogXh.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(3/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.B1Cpv0Iz_1jb4yA.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(4/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.CAUk0QN3_Z2tGvz.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(5/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.Bcg82kmH_Z13Ecim.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(6/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.BT5U1VNP_1f145j.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(7/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.TRUTaJbk_ZDdLbg.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(8/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.DHI3WF3__1czUx7.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(9/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.ChMWo8c0_S9T7N.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(10/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.B1Cpv0Iz_Z1IKG1p.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(11/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.Bcg82kmH_Z1Ve5JT.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(12/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.C4MXBufZ_1XHNl8.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(13/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.7chTEPHA_3tmxC.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(14/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.CAUk0QN3_1m489d.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(15/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.DHI3WF3__Z18u7Wp.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+2ms)\u001b[22m \u001b[2m(16/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.BT5U1VNP_ZmaDAY.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(17/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.TRUTaJbk_Z1NLv2l.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+3ms)\u001b[22m \u001b[2m(18/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m   \u001b[32m▶\u001b[39m /_astro/image.Bcg82kmH_MRYyv.webp \u001b[2m(reused cache entry)\u001b[22m \u001b[2m(+1ms)\u001b[22m \u001b[2m(19/19)\u001b[22m\n\u001b[2m13:22:17\u001b[22m \u001b[32m✓ Completed in 7ms.\n\u001b[39m\n\u001b[2m13:22:17\u001b[22m \u001b[34m[build]\u001b[39m \u001b[32m✓ Completed in 7.57s.\u001b[39m\n\u001b[2m13:22:17\u001b[22m \u001b[34m[@astrojs/sitemap]\u001b[39m `sitemap-index.xml` created at `dist`\n\u001b[2m13:22:17\u001b[22m \u001b[34m[build]\u001b[39m 109 page(s) built in \u001b[1m8.39s\u001b[22m\n\u001b[2m13:22:17\u001b[22m \u001b[34m[build]\u001b[39m \u001b[1mComplete!\u001b[22m\n\n> my-site@2.0.0 test:unit\n> vitest run\n\n\n RUN  v5.0.5 /Volumes/life/code/pro/my-site\n\n\n Test Files  10 passed (10)\n      Tests  111 passed (111)\n   Start at  13:22:19\n   Duration  580ms (tests 43%, import 43%, transform 8%, worker 5%)\n\n\n> my-site@2.0.0 check:links\n> node scripts/check-links.mjs\n\npáginas: 110 | links internos quebrados: 0\n\n> my-site@2.0.0 check:css\n> node scripts/check-classes.mjs\n\nclasses usadas: 123 | ausentes no CSS: 0\n\n> my-site@2.0.0 measure\n> node scripts/measure.mjs\n\npágina              html     css      js     img   total  faixa\n/sobre/             78.7    30.3    35.8    87.8   232.6  laranja (+37 externo)\n/projetos/          78.6    30.3    35.8    87.8   232.5  laranja (+37 externo)\n/contato/           78.6    30.3    35.8    87.8   232.5  laranja (+37 externo)\n/stack/             78.6    30.3    35.8    87.8   232.5  laranja (+37 externo)\n/en/sobre/          77.8    30.3    35.8    87.8   231.8  laranja (+37 externo)\n/en/projetos/       77.8    30.3    35.8    87.8   231.7  laranja (+37 externo)\n/en/contato/        77.7    30.3    35.8    87.8   231.6  laranja (+37 externo)\n/en/stack/          77.7    30.3    35.8    87.8   231.6  laranja (+37 externo)\n/                   76.1    30.3    35.8    87.8   230.0  laranja (+37 externo)\n/en/                75.3    30.3    35.8    87.8   229.2  laranja (+37 externo)\n/projetos/stack/php/    24.8    30.3     0.0    78.3   133.3  laranja (+1 externo)\n/en/projetos/stack/php/    24.2    30.3     0.0    78.3   132.7  laranja (+1 externo)\n/blog/kitchen-sink/    33.8    21.6     4.6    52.1   112.1  laranja (+1 externo)\n/projetos/stack/git/    19.1    30.3     0.0    49.3    98.7  verde (+1 externo)\n/en/projetos/stack/git/    18.7    30.3     0.0    49.3    98.3  verde (+1 externo)\n/blog/llm-snake/    35.7    21.6    17.4     6.0    80.7  verde (+1 externo)\n/projetos/stack/mysql/    19.3    30.3     0.0    28.4    78.1  verde (+1 externo)\n/en/projetos/stack/mysql/    18.8    30.3     0.0    28.4    77.6  verde (+1 externo)\n/projetos/stack/codeigniter/    16.0    30.3     0.0    22.4    68.7  verde (+1 externo)\n/projetos/stack/vagrant/    16.0    30.3     0.0    22.4    68.6  verde (+1 externo)\n/projetos/stack/aws/    15.9    30.3     0.0    22.4    68.6  verde (+1 externo)\n/en/projetos/stack/codeigniter/    15.7    30.3     0.0    22.4    68.3  verde (+1 externo)\n/en/projetos/stack/vagrant/    15.6    30.3     0.0    22.4    68.3  verde (+1 externo)\n/en/projetos/stack/aws/    15.6    30.3     0.0    22.4    68.2  verde (+1 externo)\n/blog/llm-choices-in-the-browser/    30.4    21.6    10.2     6.0    68.2  verde (+1 externo)\n/blog/llm-pac-man-ghost/    21.2    21.6    17.6     6.0    66.4  verde (+1 externo)\n/projetos/stack/linux/    17.7    30.3     0.0    15.5    63.6  verde (+1 externo)\n/projetos/stack/docker/    17.7    30.3     0.0    15.5    63.6  verde (+1 externo)\n/en/projetos/stack/docker/    17.3    30.3     0.0    15.5    63.2  verde (+1 externo)\n/en/projetos/stack/linux/    17.3    30.3     0.0    15.5    63.2  verde (+1 externo)\n/blog/llm-show-do-milhao/    21.5    21.6    13.2     6.0    62.2  verde (+1 externo)\n/projetos/stack/ci-cd/    15.9    30.3     0.0    15.5    61.8  verde (+1 externo)\n/en/projetos/stack/ci-cd/    15.6    30.3     0.0    15.5    61.4  verde (+1 externo)\n/projetos/stack/mariadb/    16.0    30.3     0.0    11.8    58.1  verde (+1 externo)\n/en/projetos/stack/mariadb/    15.6    30.3     0.0    11.8    57.7  verde (+1 externo)\n/meta/              17.4    30.3     0.0     6.0    53.7  verde (+1 externo)\n/en/meta/           16.9    30.3     0.0     6.0    53.3  verde (+1 externo)\n/projetos/stack/kubernetes/    16.5    30.3     0.0     6.0    52.9  verde (+1 externo)\n/projetos/stack/argo-cd/    16.5    30.3     0.0     6.0    52.8  verde (+1 externo)\n/en/projetos/stack/kubernetes/    16.2    30.3     0.0     6.0    52.5  verde (+1 externo)\n/en/projetos/stack/argo-cd/    16.2    30.3     0.0     6.0    52.5  verde (+1 externo)\n/projetos/stack/cloudflare-pages/    15.7    30.3     0.0     6.0    52.1  verde (+1 externo)\n/projetos/stack/webassembly/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/tailwind-css/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/passbolt/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/selenium/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/typescript/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/ansible/    15.7    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/preact/    15.6    30.3     0.0     6.0    52.0  verde (+1 externo)\n/projetos/stack/bevy/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/projetos/stack/rust/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/projetos/stack/vite/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/projetos/stack/graphql/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/projetos/stack/netlify/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/projetos/stack/vue-js/    15.6    30.3     0.0     6.0    51.9  verde (+1 externo)\n/en/projetos/stack/cloudflare-pages/    15.4    30.3     0.0     6.0    51.7  verde (+1 externo)\n/en/projetos/stack/tailwind-css/    15.4    30.3     0.0     6.0    51.7  verde (+1 externo)\n/en/projetos/stack/typescript/    15.4    30.3     0.0     6.0    51.7  verde (+1 externo)\n/en/projetos/stack/webassembly/    15.3    30.3     0.0     6.0    51.7  verde (+1 externo)\n/en/projetos/stack/preact/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/passbolt/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/selenium/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/ansible/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/vite/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/graphql/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/netlify/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/bevy/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/rust/    15.3    30.3     0.0     6.0    51.6  verde (+1 externo)\n/en/projetos/stack/vue-js/    15.2    30.3     0.0     6.0    51.6  verde (+1 externo)\n/blog/hello-world/    17.9    21.6     4.6     6.0    50.1  verde (+1 externo)\n/projetos/yume-vale/    11.1    30.3     1.9     6.0    49.4  verde (+1 externo)\n/projetos/infrastructure-as-code/    11.0    30.3     1.9     6.0    49.3  verde (+1 externo)\n/projetos/sss/      10.9    30.3     1.9     6.0    49.2  verde (+1 externo)\n/projetos/omniroute-deploy/    10.9    30.3     1.9     6.0    49.1  verde (+1 externo)\n/projetos/hero99/    10.8    30.3     1.9     6.0    49.1  verde (+1 externo)\n/en/projetos/yume-vale/    10.7    30.3     1.9     6.0    49.0  verde (+1 externo)\n/projetos/tagbox/    10.7    30.3     1.9     6.0    49.0  verde (+1 externo)\n/projetos/arquitetura-abstrata/    10.7    30.3     1.9     6.0    48.9  verde (+1 externo)\n/projetos/rickandmortyapi-engaged/    10.7    30.3     1.9     6.0    48.9  verde (+1 externo)\n/projetos/resource-generator/    10.6    30.3     1.9     6.0    48.9  verde (+1 externo)\n/projetos/workana-widget/    10.6    30.3     1.9     6.0    48.9  verde (+1 externo)\n/en/projetos/infrastructure-as-code/    10.6    30.3     1.9     6.0    48.9  verde (+1 externo)\n/en/projetos/sss/    10.6    30.3     1.9     6.0    48.9  verde (+1 externo)\n/projetos/sephora-brasil/    10.5    30.3     1.9     6.0    48.7  verde (+1 externo)\n/projetos/langowski/    10.5    30.3     1.9     6.0    48.7  verde (+1 externo)\n/en/projetos/omniroute-deploy/    10.5    30.3     1.9     6.0    48.7  verde (+1 externo)\n/projetos/forpix/    10.4    30.3     1.9     6.0    48.7  verde (+1 externo)\n/en/projetos/hero99/    10.4    30.3     1.9     6.0    48.7  verde (+1 externo)\n/projetos/reserva/    10.4    30.3     1.9     6.0    48.7  verde (+1 externo)\n/projetos/artexpressa/    10.3    30.3     1.9     6.0    48.6  verde (+1 externo)\n/en/projetos/tagbox/    10.3    30.3     1.9     6.0    48.6  verde (+1 externo)\n/en/projetos/rickandmortyapi-engaged/    10.3    30.3     1.9     6.0    48.5  verde (+1 externo)\n/en/projetos/resource-generator/    10.2    30.3     1.9     6.0    48.5  verde (+1 externo)\n/en/projetos/arquitetura-abstrata/    10.2    30.3     1.9     6.0    48.5  verde (+1 externo)\n/en/projetos/workana-widget/    10.2    30.3     1.9     6.0    48.4  verde (+1 externo)\n/en/projetos/langowski/    10.0    30.3     1.9     6.0    48.3  verde (+1 externo)\n/en/projetos/sephora-brasil/    10.0    30.3     1.9     6.0    48.3  verde (+1 externo)\n/en/projetos/reserva/    10.0    30.3     1.9     6.0    48.3  verde (+1 externo)\n/en/projetos/forpix/     9.9    30.3     1.9     6.0    48.2  verde (+1 externo)\n/blog/como-eu-trabalho/    15.9    21.6     4.6     6.0    48.1  verde (+1 externo)\n/en/projetos/artexpressa/     9.9    30.3     1.9     6.0    48.1  verde (+1 externo)\n/blog/stack-frontend/    13.6    21.6     4.6     6.0    45.8  verde (+1 externo)\n/blog/stack-ferramentas/    13.5    21.6     4.6     6.0    45.7  verde (+1 externo)\n/blog/stack-infra/    13.3    21.6     4.6     6.0    45.5  verde (+1 externo)\n/blog/stack-banco-de-dados/    13.3    21.6     4.6     6.0    45.5  verde (+1 externo)\n/blog/stack-backend/    13.2    21.6     4.6     6.0    45.4  verde (+1 externo)\n/blog/drafts/       17.5    16.7     0.0     6.0    40.2  verde (+1 externo)\n/404                 9.6    16.7     0.0     6.0    32.3  verde (+1 externo)\n/blog/               9.5    16.7     0.0     6.0    32.2  verde (+1 externo)\n/admin/              0.6     0.0     0.0     0.0     0.6  verde (+1 externo)\n\nNão contabilizado: o script de analytics do Umami, 4.6KB, carregado de cloud.umami.is.\nremote: \nremote: GitHub found 5 vulnerabilities on thomasgroch/my-site's default branch (1 critical, 3 moderate, 1 low). To find out more, visit:        \nremote:      https://github.com/thomasgroch/my-site/security/dependabot        \nremote: \nTo https://github.com/thomasgroch/my-site\n   5f3fe5f..cd19b34  main -> main\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "export CI=true DEBIAN_FRONTEND=noninteractive GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never HOMEBREW_NO_AUTO_UPDATE=1 GIT_EDITOR=: EDITOR=: VISUAL='' GIT_SEQUENCE_EDITOR=: GIT_MERGE_AUTOEDIT=no GIT_PAGER=cat PAGER=cat npm_config_yes=true PIP_NO_INPUT=1 YARN_ENABLE_IMMUTABLE_INSTALLS=false; git push origin main",
+            "time": {
+              "start": 1796142120079,
+              "end": 1796142142503
+            }
+          },
+          "id": "prt_23269bc8a001gPqQx2EK8iYtjZ",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_23269a86c001FojVFDahUN3zM2"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "d9b24b74b4d7a75fa1382c3feec315d8ad27852a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 109481,
+            "input": 1608,
+            "output": 153,
+            "reasoning": 8,
+            "cache": {
+              "write": 0,
+              "read": 107712
+            }
+          },
+          "cost": 0,
+          "id": "prt_2326a145b001uHjQ1n0MorTzrE",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_23269a86c001FojVFDahUN3zM2"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_23268b4ed001VIPCiZYtpIgBkV",
+        "role": "assistant",
+        "mode": "Sisyphus - ultraworker",
+        "agent": "Sisyphus - ultraworker",
+        "path": {
+          "cwd": "/Volumes/life/code/pro/my-site",
+          "root": "/Volumes/life/code/pro/my-site"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 125139,
+          "input": 65553,
+          "output": 395,
+          "reasoning": 55,
+          "cache": {
+            "write": 0,
+            "read": 59136
+          }
+        },
+        "modelID": "auto:fast",
+        "providerID": "freellmapi",
+        "time": {
+          "created": 1796142142617,
+          "completed": 1796142154878
+        },
+        "finish": "tool-calls",
+        "id": "msg_2326a1499001hLv070n5Ap5RZ5",
+        "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI"
+      },
+      "parts": [
+        {
+          "snapshot": "d9b24b74b4d7a75fa1382c3feec315d8ad27852a",
+          "type": "step-start",
+          "id": "prt_2326a33a8001Scig8nYzzz1FSM",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_2326a1499001hLv070n5Ap5RZ5"
+        },
+        {
+          "type": "reasoning",
+          "text": "The push was successful! The commit was pushed to main, and all checks passed (lint, build, test:unit, check:links, check:css, measure). There's a note about GitHub vulnerabilities but that's pre-existing.\n\nLet me provide a summary.",
+          "time": {
+            "start": 1796142150573,
+            "end": 1796142150581
+          },
+          "id": "prt_2326a33ad001IP6bfyrXNyyafO",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_2326a1499001hLv070n5Ap5RZ5"
+        },
+        {
+          "type": "text",
+          "text": "## Commit and Push Complete! ✅\n\nAll changes have been committed and pushed to `main`:\n\n**Commit**: `Refactor stack component to use Simpleicons CDN and remove group counters`\n\n**Changes included**:\n1. **`src/components/molecules/StackCard.astro`** - Uses Simpleicons CDN URLs instead of local asset images\n2. **`src/components/organisms/sections/StackSection.astro`** - Removed group count badges from section headers\n3. **4 YAML files** updated with names matching working Simpleicons slugs (postgres → PostgreSQL, faunadb → Fauna, ror → Ruby, vuejs → Vue.js)\n\n**Verification passed**:\n- ✅ Lint: passed\n- ✅ Build: passed (109 pages built)\n- ✅ Test:unit: 111 tests passed\n- ✅ Check:links: 0 broken internal links\n- ✅ Check:css: 0 missing CSS classes\n- ✅ Measure: all pages within 512KB budget\n\n**Note**: GitHub reported 5 pre-existing vulnerabilities (1 critical, 3 moderate, 1 low) - these are unrelated to my changes.",
+          "time": {
+            "start": 1796142150582,
+            "end": 1796142154700
+          },
+          "id": "prt_2326a33b6001GrO8l8biorxffm",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_2326a1499001hLv070n5Ap5RZ5"
+        },
+        {
+          "type": "tool",
+          "tool": "todowrite",
+          "callID": "call-22973270-0645-49e4-91a2-685c95027c1f",
+          "state": {
+            "status": "completed",
+            "input": {
+              "todos": [
+                {
+                  "content": "Modify StackCard.astro to use simpleicons CDN URLs instead of local asset images",
+                  "priority": "high",
+                  "status": "completed"
+                },
+                {
+                  "content": "Verify the change works by checking lsp_diagnostics and running build/tests",
+                  "priority": "high",
+                  "status": "completed"
+                },
+                {
+                  "content": "Remove counter numbers from StackSection groups",
+                  "priority": "medium",
+                  "status": "completed"
+                },
+                {
+                  "content": "Commit and push all changes to main",
+                  "priority": "high",
+                  "status": "completed"
+                }
+              ]
+            },
+            "output": "[\n  {\n    \"content\": \"Modify StackCard.astro to use simpleicons CDN URLs instead of local asset images\",\n    \"status\": \"completed\",\n    \"priority\": \"high\"\n  },\n  {\n    \"content\": \"Verify the change works by checking lsp_diagnostics and running build/tests\",\n    \"status\": \"completed\",\n    \"priority\": \"high\"\n  },\n  {\n    \"content\": \"Remove counter numbers from StackSection groups\",\n    \"status\": \"completed\",\n    \"priority\": \"medium\"\n  },\n  {\n    \"content\": \"Commit and push all changes to main\",\n    \"status\": \"completed\",\n    \"priority\": \"high\"\n  }\n]",
+            "metadata": {
+              "todos": [
+                {
+                  "content": "Modify StackCard.astro to use simpleicons CDN URLs instead of local asset images",
+                  "status": "completed",
+                  "priority": "high"
+                },
+                {
+                  "content": "Verify the change works by checking lsp_diagnostics and running build/tests",
+                  "status": "completed",
+                  "priority": "high"
+                },
+                {
+                  "content": "Remove counter numbers from StackSection groups",
+                  "status": "completed",
+                  "priority": "medium"
+                },
+                {
+                  "content": "Commit and push all changes to main",
+                  "status": "completed",
+                  "priority": "high"
+                }
+              ],
+              "truncated": false
+            },
+            "title": "0 todos",
+            "time": {
+              "start": 1796142154693,
+              "end": 1796142154779
+            }
+          },
+          "id": "prt_2326a43be001cXgqzDGrcjD0Lh",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_2326a1499001hLv070n5Ap5RZ5"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "d9b24b74b4d7a75fa1382c3feec315d8ad27852a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 125139,
+            "input": 65553,
+            "output": 395,
+            "reasoning": 55,
+            "cache": {
+              "write": 0,
+              "read": 59136
+            }
+          },
+          "cost": 0,
+          "id": "prt_2326a444b001i8d4uPBUSAz86Y",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_2326a1499001hLv070n5Ap5RZ5"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_23268b4ed001VIPCiZYtpIgBkV",
+        "role": "assistant",
+        "mode": "Sisyphus - ultraworker",
+        "agent": "Sisyphus - ultraworker",
+        "path": {
+          "cwd": "/Volumes/life/code/pro/my-site",
+          "root": "/Volumes/life/code/pro/my-site"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 125316,
+          "input": 647,
+          "output": 49,
+          "reasoning": 12,
+          "cache": {
+            "write": 0,
+            "read": 124608
+          }
+        },
+        "modelID": "auto:fast",
+        "providerID": "freellmapi",
+        "time": {
+          "created": 1796142154888,
+          "completed": 1796142158093
+        },
+        "finish": "stop",
+        "id": "msg_2326a4488001Fif6rauWAJVi4k",
+        "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI"
+      },
+      "parts": [
+        {
+          "snapshot": "d9b24b74b4d7a75fa1382c3feec315d8ad27852a",
+          "type": "step-start",
+          "id": "prt_2326a4f69001vtpGW62tsAPs94",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_2326a4488001Fif6rauWAJVi4k"
+        },
+        {
+          "type": "reasoning",
+          "text": "All tasks are complete. Let me provide the final summary.",
+          "time": {
+            "start": 1796142157676,
+            "end": 1796142157682
+          },
+          "id": "prt_2326a4f6c001qgkfTRG0q5UQhG",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_2326a4488001Fif6rauWAJVi4k"
+        },
+        {
+          "type": "text",
+          "text": "All tasks complete. The stack component has been fully refactored to use Simpleicons CDN and the group counters removed from the section headers. All changes are committed and pushed to main with all checks passing.",
+          "time": {
+            "start": 1796142157684,
+            "end": 1796142157985
+          },
+          "id": "prt_2326a4f74001e6263sSYobKzAT",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_2326a4488001Fif6rauWAJVi4k"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "d9b24b74b4d7a75fa1382c3feec315d8ad27852a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 125316,
+            "input": 647,
+            "output": 49,
+            "reasoning": 12,
+            "cache": {
+              "write": 0,
+              "read": 124608
+            }
+          },
+          "cost": 0,
+          "id": "prt_2326a50d6001RtmNAQvo0HHeBt",
+          "sessionID": "ses_dcf6327cdffe7iyAXUAuh9mwfI",
+          "messageID": "msg_2326a4488001Fif6rauWAJVi4k"
         }
       ]
     }
