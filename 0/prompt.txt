@@ -1,0 +1,7 @@
+quero q no menu tenha escrito só "Tdev".
+Que seja feito com fexbox, tailwindcss e responsivo.
+que na versão mobile tenha o menu sempre aberto (sem botão toggle abre/fecha)
+
+---
+
+quero que o menu no mobile seja flex-direction column
