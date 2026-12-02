@@ -3,7 +3,7 @@
   "checkpoint_id": "01M8T491GDF81RD5BDFY00J6ET",
   "strategy": "manual-commit",
   "branch": "main",
-  "checkpoints_count": 3,
+  "checkpoints_count": 5,
   "files_touched": [
     "public/admin/config.yml",
     "src/components/organisms/TopMenu.astro",
@@ -19,14 +19,21 @@
       "compact_transcript": "/0/transcript.jsonl",
       "content_hash": "/0/content_hash.txt",
       "prompt": "/0/prompt.txt"
+    },
+    {
+      "metadata": "/1/metadata.json",
+      "transcript": "/1/full.jsonl",
+      "compact_transcript": "/1/transcript.jsonl",
+      "content_hash": "/1/content_hash.txt",
+      "prompt": "/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 38,
+    "input_tokens": 698756,
     "cache_creation_tokens": 182333,
     "cache_read_tokens": 3150525,
-    "output_tokens": 7283,
-    "api_call_count": 17
+    "output_tokens": 8284,
+    "api_call_count": 30
   },
   "redaction": {
     "replacements": 75,
