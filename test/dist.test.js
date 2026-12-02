@@ -197,7 +197,7 @@ describe('página única', () => {
   })
 
   it('o menu leva às URLs das seções', () => {
-    const hrefs = [...page('/en/index.html').querySelectorAll('#main-nav a[data-section]')].map((a) => a.getAttribute('href'))
+    const hrefs = [...page('/en/index.html').querySelectorAll('.top .menu a[data-section]')].map((a) => a.getAttribute('href'))
     expect(hrefs).toEqual(['/en/sobre', '/en/projetos', '/en/stack', '/en/contato'])
   })
 
@@ -219,9 +219,9 @@ describe('blog', () => {
 
   it('está no menu dos dois idiomas, sempre em /blog', () => {
     for (const rota of ['/index.html', '/en/index.html', '/blog/index.html']) {
-      expect(page(rota).querySelector('#main-nav a[href="/blog"]'), rota).not.toBeNull()
+      expect(page(rota).querySelector('.top .menu a[href="/blog"]'), rota).not.toBeNull()
     }
-    expect(doc().querySelector('#main-nav a[href="/blog"]').getAttribute('aria-current')).toBe('page')
+    expect(doc().querySelector('.top .menu a[href="/blog"]').getAttribute('aria-current')).toBe('page')
   })
 
   it('anuncia o feed, e o feed existe e é válido', () => {
