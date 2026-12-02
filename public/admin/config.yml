@@ -217,7 +217,6 @@ collections:
           - { name: nav_projects, widget: string, i18n: true }
           - { name: nav_contact, widget: string, i18n: true }
           - { name: nav_blog, widget: string, i18n: true }
-          - { name: nav_open_menu, widget: string, i18n: true }
           - { name: nav_home, widget: string, i18n: true }
           - { name: role_profile, widget: string, i18n: true }
           - { name: profile_description, widget: text, i18n: true }

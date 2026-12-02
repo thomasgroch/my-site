@@ -99,15 +99,6 @@ const canonical = alternates ? absolute(locale) : new URL(path, Astro.site).href
     <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 
     <script is:inline>
-      // Delegação de eventos: um listener para o site inteiro, sem re-bind.
-      document.addEventListener('click', function (event) {
-        var menu = event.target.closest('[data-menu-toggle]')
-        if (menu) {
-          var open = document.getElementById('main-nav').toggleAttribute('data-open')
-          menu.setAttribute('aria-expanded', String(open))
-        }
-      })
-
       // Menu do blog no idioma do resto do site (ver TopMenu.astro).
       try {
         if (localStorage.getItem('site-locale') === 'en') {

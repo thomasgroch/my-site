@@ -81,8 +81,6 @@ const Parts = { inicio: HeroSection, projetos: ProjectBrowser, sobre: AboutSecti
         event.preventDefault()
         history.pushState({ section: s.id }, '', s.url)
         el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-        var nav = document.getElementById('main-nav')
-        if (nav) nav.removeAttribute('data-open')
       })
       addEventListener('popstate', function (event) {
         var id = (event.state && event.state.section) || spy.filter(function (s) { return s.url === location.pathname })[0]?.id
